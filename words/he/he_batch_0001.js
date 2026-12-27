@@ -1,322 +1,103 @@
-// he_batch_0001.js — Hebrew batch 1/1
-// 10 entries: he_0001 to he_0010
 window.VOCAB_DATA = window.VOCAB_DATA || {};
-window.VOCAB_DATA['hebrew'] = window.VOCAB_DATA['hebrew'] || [];
-
-window.VOCAB_DATA['hebrew'].push(
-  {
-  "id": "he_0001",
-  "category": "Core Greetings",
-  "pos": "interjection / noun",
-  "word": "שלום",
-  "meaning": "hello",
-  "ipa": "ʃaˈlom",
-  "romaji": "shalom",
-  "sentence1": "שלום.",
-  "sentence1_en": "Hello.",
-  "sentence1_hl": "<b>שלום</b>.",
-  "tip": "שלום 可表示「你好」，也有「和平」的意思；作問候語時不因對方性別而改變。",
-  "word_map": {
-    "שלום": "hello"
-  },
-  "forms": [
-    "שלום",
-    "שלום לך",
-    "שלום לכם",
-    "שלום לכן"
-  ],
-  "form_notes": {
-    "שלום": "basic greeting = \"hello\" 基本問候語",
-    "שלום לך": "hello to one person 對單一對象的問候",
-    "שלום לכם": "hello to a masculine or mixed group 對男性或混合群體",
-    "שלום לכן": "hello to a feminine group 對女性群體"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0002",
-  "category": "Core Politeness",
-  "pos": "interjection / noun",
-  "word": "תודה",
-  "meaning": "thank you",
-  "ipa": "toˈda",
-  "romaji": "toda",
-  "sentence1": "תודה.",
-  "sentence1_en": "Thank you.",
-  "sentence1_hl": "<b>תודה</b>.",
-  "sentence2": "תודה על העזרה.",
-  "sentence2_en": "Thank you for your help.",
-  "sentence3": "תודה שחיכית.",
-  "sentence3_en": "Thank you for waiting.",
-  "tip": "תודה 是「謝謝」；תודה על 後接名詞，表示「謝謝……」，而 תודה ש־ 後接完整子句。",
-  "word_map": {
-    "תודה": "thank you"
-  },
-  "forms": [
-    "תודה",
-    "תודה רבה",
-    "תודה לך",
-    "תודות"
-  ],
-  "form_notes": {
-    "תודה": "thank you / thanks 謝謝",
-    "תודה רבה": "thank you very much 非常感謝",
-    "תודה לך": "thank you addressed to one person 向單一對象道謝",
-    "תודות": "plural noun = thanks / acknowledgements 名詞複數"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0003",
-  "category": "Core Politeness",
-  "pos": "interjection",
-  "word": "בבקשה",
-  "meaning": "you are welcome",
-  "ipa": "be.va.kaˈʃa",
-  "romaji": "bevakasha",
-  "sentence1": "בבקשה.",
-  "sentence1_en": "You are welcome.",
-  "sentence1_hl": "<b>בבקשה</b>.",
-  "tip": "בבקשה 在回應道謝時表示「不客氣」；同一個詞也能在請求中表示「請」。",
-  "word_map": {
-    "בבקשה": "you are welcome"
-  },
-  "forms": [
-    "בבקשה",
-    "אין בעד מה",
-    "בשמחה",
-    "על לא דבר"
-  ],
-  "form_notes": {
-    "בבקשה": "you are welcome / please 依語境表示「不客氣」或「請」",
-    "אין בעד מה": "do not mention it = you are welcome 不用客氣",
-    "בשמחה": "with pleasure = gladly 很樂意",
-    "על לא דבר": "not at all = you are welcome 沒什麼"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0004",
-  "category": "Core Politeness",
-  "pos": "interjection / noun",
-  "word": "סליחה",
-  "meaning": "sorry",
-  "ipa": "sliˈχa",
-  "romaji": "slikha",
-  "sentence1": "סליחה.",
-  "sentence1_en": "Sorry.",
-  "sentence1_hl": "<b>סליחה</b>.",
-  "sentence2": "סליחה, אני מאחר.",
-  "sentence2_en": "I’m sorry I’m late.",
-  "sentence3": "סליחה, טעיתי.",
-  "sentence3_en": "Sorry, I made a mistake.",
-  "tip": "סליחה 可表示「對不起／抱歉」。第二句的 מאחר 是男性單數；女性說話者通常改用 מאחרת。",
-  "word_map": {
-    "סליחה": "sorry"
-  },
-  "forms": [
-    "סליחה",
-    "הסליחה",
-    "סליחות",
-    "סליחת"
-  ],
-  "form_notes": {
-    "סליחה": "apology / forgiveness 道歉或原諒",
-    "הסליחה": "definite singular = the forgiveness 加定冠詞的單數",
-    "סליחות": "plural = apologies / penitential prayers 複數形式",
-    "סליחת": "construct state = forgiveness of... 連接形"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0005",
-  "category": "Core Politeness",
-  "pos": "interjection / noun",
-  "word": "סליחה",
-  "meaning": "excuse me",
-  "ipa": "sliˈχa",
-  "romaji": "slikha",
-  "sentence1": "סליחה.",
-  "sentence1_en": "Excuse me.",
-  "sentence1_hl": "<b>סליחה</b>.",
-  "sentence2": "סליחה, אפשר לשאול שאלה?",
-  "sentence2_en": "Excuse me, can I ask a question?",
-  "sentence3": "סליחה, אפשר לעבור?",
-  "sentence3_en": "Excuse me, can I get through?",
-  "tip": "סליחה 也可在提問、請人讓路或引起注意前表示「不好意思／借過」。",
-  "word_map": {
-    "סליחה": "excuse me"
-  },
-  "forms": [
-    "סליחה",
-    "הסליחה",
-    "סליחות",
-    "סליחת"
-  ],
-  "form_notes": {
-    "סליחה": "excuse me / sorry 不好意思或對不起",
-    "הסליחה": "definite singular = the forgiveness 加定冠詞的單數",
-    "סליחות": "plural = apologies / penitential prayers 複數形式",
-    "סליחת": "construct state = forgiveness of... 連接形"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0006",
-  "category": "Core Greetings",
-  "pos": "farewell phrase",
-  "word": "להתראות",
-  "meaning": "goodbye",
-  "ipa": "le.hit.ʁaˈʔot",
-  "romaji": "lehitra'ot",
-  "sentence1": "להתראות.",
-  "sentence1_en": "Goodbye.",
-  "sentence1_hl": "<b>להתראות</b>.",
-  "tip": "להתראות 是最常用的「再見」，字面上帶有「再相見」的意思。",
-  "word_map": {
-    "להתראות": "goodbye"
-  },
-  "forms": [
-    "להתראות",
-    "נתראה",
-    "נתראה מחר",
-    "להתראות בקרוב"
-  ],
-  "form_notes": {
-    "להתראות": "fixed farewell = goodbye 固定告別語",
-    "נתראה": "we will see each other / see you 再見、我們會再見",
-    "נתראה מחר": "see you tomorrow 明天見",
-    "להתראות בקרוב": "see you soon 很快再見"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0007",
-  "category": "Core Politeness",
-  "pos": "interjection",
-  "word": "בבקשה",
-  "meaning": "please",
-  "ipa": "be.va.kaˈʃa",
-  "romaji": "bevakasha",
-  "sentence1": "חכה רגע, בבקשה.",
-  "sentence1_en": "Wait a minute, please.",
-  "sentence1_hl": "חכה רגע, <b>בבקשה</b>.",
-  "sentence2": "אפשר להחזיק את זה בשבילי, בבקשה?",
-  "sentence2_en": "Can you hold this for me, please?",
-  "sentence3": "פחות מתוק, בבקשה.",
-  "sentence3_en": "Less sweet, please.",
-  "tip": "בבקשה 放在請求中表示「請」。第一句的 חכה 是對男性單數說「等一下」；對女性單數通常用 חכי。",
-  "word_map": {
-    "חכה": "wait (masculine singular)",
-    "רגע": "a moment",
-    "בבקשה": "please"
-  },
-  "forms": [
-    "בבקשה",
-    "בבקשה ממך",
-    "בבקשה מכם",
-    "בבקשה מכן"
-  ],
-  "form_notes": {
-    "בבקשה": "please 請",
-    "בבקשה ממך": "please, addressed to one person 對單一對象",
-    "בבקשה מכם": "please, addressed to a masculine or mixed group 對男性或混合群體",
-    "בבקשה מכן": "please, addressed to a feminine group 對女性群體"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0008",
-  "category": "Core Greetings",
-  "pos": "phrase",
-  "word": "נעים להכיר",
-  "display_word": "נעים להכיר",
-  "meaning": "nice to meet you",
-  "ipa": "naˈim le.haˈkiʁ",
-  "romaji": "na'im lehakir",
-  "sentence1": "נעים להכיר.",
-  "sentence1_en": "Nice to meet you.",
-  "sentence1_hl": "<b>נעים להכיר</b>.",
-  "tip": "נעים להכיר 是初次見面時的固定說法，字面意思是「認識你很愉快」。",
-  "word_map": {
-    "נעים להכיר": "nice to meet you"
-  },
-  "forms": [
-    "נעים להכיר",
-    "נעים להכיר אותך",
-    "נעים להכיר אתכם",
-    "נעים להכיר אתכן"
-  ],
-  "form_notes": {
-    "נעים להכיר": "fixed greeting = nice to meet you 固定見面語",
-    "נעים להכיר אותך": "nice to meet you, singular 明說單一對象",
-    "נעים להכיר אתכם": "addressing a masculine or mixed group 對男性或混合群體",
-    "נעים להכיר אתכן": "addressing a feminine group 對女性群體"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0009",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "מה שלומך",
-  "display_word": "מה שלומך",
-  "meaning": "how are you?",
-  "ipa": "ma ʃlomˈχa / ma ʃloˈmeχ",
-  "romaji": "ma shlomkha / ma shlomekh",
-  "sentence1": "מה שלומך?",
-  "sentence1_en": "How are you?",
-  "sentence1_hl": "<b>מה שלומך</b>?",
-  "tip": "מה שלומך 是「你好嗎」。無母音符號時，對男性單數與女性單數的拼法相同，但讀音不同。",
-  "word_map": {
-    "מה": "what / how",
-    "שלומך": "your well-being"
-  },
-  "forms": [
-    "מה שלומך?",
-    "מה שלומכם?",
-    "מה שלומכן?",
-    "מה נשמע?"
-  ],
-  "form_notes": {
-    "מה שלומך?": "singular: masculine shlomkha / feminine shlomekh 單數問法",
-    "מה שלומכם?": "masculine or mixed plural 複數男性或混合群體",
-    "מה שלומכן?": "feminine plural 複數女性群體",
-    "מה נשמע?": "common informal alternative = how is it going 常見非正式說法"
-  },
-  "lang": "hebrew"
-},
-  {
-  "id": "he_0010",
-  "category": "Core Function Words",
-  "pos": "adverb / interjection",
-  "word": "כן",
-  "meaning": "yes",
-  "ipa": "ken",
-  "romaji": "ken",
-  "sentence1": "כן.",
-  "sentence1_en": "Yes.",
-  "sentence1_hl": "<b>כן</b>.",
-  "sentence2": "כן, בבקשה.",
-  "sentence2_en": "Yes, please.",
-  "sentence3": "כן, נכון.",
-  "sentence3_en": "Yes, that’s right.",
-  "tip": "כן 是一般的肯定回答「是／對」，也可放在句首確認後面的內容。",
-  "word_map": {
-    "כן": "yes"
-  },
-  "forms": [
-    "כן",
-    "כן, בבקשה",
-    "כן, נכון",
-    "אכן"
-  ],
-  "form_notes": {
-    "כן": "yes 是／對",
-    "כן, בבקשה": "yes, please 是的，請",
-    "כן, נכון": "yes, that is right 是的，沒錯",
-    "אכן": "indeed / indeed so 的確"
-  },
-  "lang": "hebrew"
-}
+(window.VOCAB_DATA["hebrew"] = window.VOCAB_DATA["hebrew"] || []).push(
+{"id":"he_0001","category":"Core Greetings","word":"שלום","lang":"hebrew","meaning":"hello","zh":"見面打招呼","ark":{"kind":"fixed_formula","noSolo":false,"id":"0001","lesson":1,"index":1,"okDist":true,"avoid":["2429","2731"],"segments":[[[0,4]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"שלום","modes":["definition","matching","spelling","characterTiles","listening"],"multi":true},"pos":"interjection / noun","ipa":"ʃaˈlom","romaji":"shalom","tip":"שלום 可表示「你好」，也有「和平」的意思；作問候語時不因對方性別而改變。","form_notes":{"שלום":"basic greeting = \"hello\" 基本問候語","שלום לך":"hello to one person 對單一對象的問候","שלום לכם":"hello to a masculine or mixed group 對男性或混合群體","שלום לכן":"hello to a feminine group 對女性群體"},"word_map":{"שלום":"hello"},"sentence1":"שלום.","sentence1_en":"Hello.","forms":["שלום","שלום לך","שלום לכם","שלום לכן"]},
+{"id":"he_0002","category":"Core Politeness","word":"תודה","lang":"hebrew","meaning":"thank you","zh":"表達感謝","ark":{"kind":"word","noSolo":false,"id":"0002","lesson":1,"index":2,"okDist":true,"avoid":["0003","0007","2664","2666"],"segments":[[[0,4]],[[0,4]],[[0,4]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"תודה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"pos":"interjection / noun","ipa":"toˈda","romaji":"toda","tip":"תודה 是「謝謝」；תודה על 後接名詞，表示「謝謝……」，而 תודה ש־ 後接完整子句。","form_notes":{"תודה":"thank you / thanks 謝謝","תודה רבה":"thank you very much 非常感謝","תודה לך":"thank you addressed to one person 向單一對象道謝","תודות":"plural noun = thanks / acknowledgements 名詞複數"},"word_map":{"תודה":"thank you"},"sentence1":"תודה.","sentence1_en":"Thank you.","sentence2":"תודה על העזרה.","sentence2_en":"Thank you for your help.","sentence3":"תודה שחיכית.","sentence3_en":"Thank you for waiting.","forms":["תודה","תודה רבה","תודה לך","תודות"]},
+{"id":"he_0003","category":"Core Politeness","word":"בבקשה","lang":"hebrew","meaning":"you are welcome","zh":"回應別人的感謝","ark":{"kind":"fixed_formula","noSolo":false,"id":"0003","lesson":1,"index":3,"okDist":true,"avoid":["0002","0007","0894","0895","0898","0899"],"segments":[[[0,5]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"בבקשה","modes":["definition","matching","spelling","characterTiles","listening"],"multi":true},"pos":"interjection","ipa":"be.va.kaˈʃa","romaji":"bevakasha","tip":"בבקשה 在回應道謝時表示「不客氣」；同一個詞也能在請求中表示「請」。","form_notes":{"בבקשה":"you are welcome / please 依語境表示「不客氣」或「請」","אין בעד מה":"do not mention it = you are welcome 不用客氣","בשמחה":"with pleasure = gladly 很樂意","על לא דבר":"not at all = you are welcome 沒什麼"},"word_map":{"בבקשה":"you are welcome"},"sentence1":"בבקשה.","sentence1_en":"You are welcome.","forms":["בבקשה","אין בעד מה","בשמחה","על לא דבר"]},
+{"id":"he_0004","category":"Core Politeness","word":"סליחה","lang":"hebrew","meaning":"sorry","zh":"道歉","ark":{"kind":"word","noSolo":false,"id":"0004","lesson":1,"index":4,"okDist":true,"avoid":["0005","2667"],"segments":[[[0,5]],[[0,5]],[[0,5]]],"cloze":[2,3],"unique":[2,3],"related":[],"tiles":[],"speak":"סליחה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"pos":"interjection / noun","ipa":"sliˈχa","romaji":"slikha","tip":"סליחה 可表示「對不起／抱歉」。第二句的 מאחר 是男性單數；女性說話者通常改用 מאחרת。","form_notes":{"סליחה":"apology / forgiveness 道歉或原諒","הסליחה":"definite singular = the forgiveness 加定冠詞的單數","סליחות":"plural = apologies / penitential prayers 複數形式","סליחת":"construct state = forgiveness of... 連接形"},"word_map":{"סליחה":"sorry"},"sentence1":"סליחה.","sentence1_en":"Sorry.","sentence2":"סליחה, אני מאחר.","sentence2_en":"I’m sorry I’m late.","sentence3":"סליחה, טעיתי.","sentence3_en":"Sorry, I made a mistake.","forms":["סליחה","הסליחה","סליחות","סליחת"]},
+{"id":"he_0005","category":"Core Politeness","word":"סליחה","lang":"hebrew","meaning":"excuse me","zh":"先引起注意、借過或開口詢問","ark":{"kind":"word","noSolo":false,"id":"0005","lesson":1,"index":5,"okDist":true,"avoid":["0004"],"segments":[[[0,5]],[[0,5]],[[0,5]]],"cloze":[2,3],"unique":[2,3],"related":[],"tiles":[],"speak":"סליחה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"pos":"interjection / noun","ipa":"sliˈχa","romaji":"slikha","tip":"סליחה 也可在提問、請人讓路或引起注意前表示「不好意思／借過」。","form_notes":{"סליחה":"excuse me / sorry 不好意思或對不起","הסליחה":"definite singular = the forgiveness 加定冠詞的單數","סליחות":"plural = apologies / penitential prayers 複數形式","סליחת":"construct state = forgiveness of... 連接形"},"word_map":{"סליחה":"excuse me"},"sentence1":"סליחה.","sentence1_en":"Excuse me.","sentence2":"סליחה, אפשר לשאול שאלה?","sentence2_en":"Excuse me, can I ask a question?","sentence3":"סליחה, אפשר לעבור?","sentence3_en":"Excuse me, can I get through?","forms":["סליחה","הסליחה","סליחות","סליחת"]},
+{"id":"he_0006","category":"Core Greetings","word":"להתראות","lang":"hebrew","meaning":"goodbye","zh":"道別","ark":{"kind":"fixed_formula","noSolo":false,"id":"0006","lesson":1,"index":6,"okDist":true,"avoid":["2242"],"segments":[[[0,7]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"להתראות","modes":["definition","matching","spelling","characterTiles","listening"],"multi":false},"pos":"farewell phrase","ipa":"le.hit.ʁaˈʔot","romaji":"lehitra'ot","tip":"להתראות 是最常用的「再見」，字面上帶有「再相見」的意思。","form_notes":{"להתראות":"fixed farewell = goodbye 固定告別語","נתראה":"we will see each other / see you 再見、我們會再見","נתראה מחר":"see you tomorrow 明天見","להתראות בקרוב":"see you soon 很快再見"},"word_map":{"להתראות":"goodbye"},"sentence1":"להתראות.","sentence1_en":"Goodbye.","forms":["להתראות","נתראה","נתראה מחר","להתראות בקרוב"]},
+{"id":"he_0007","category":"Core Politeness","word":"בבקשה","lang":"hebrew","meaning":"please","zh":"禮貌請求","ark":{"kind":"word","noSolo":false,"id":"0007","lesson":1,"index":7,"okDist":true,"avoid":["0002","0003","0970"],"segments":[[[9,14]],[[26,31]],[[11,16]]],"cloze":[1,2,3],"unique":[2,3],"related":[],"tiles":[],"speak":"בבקשה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"pos":"interjection","ipa":"be.va.kaˈʃa","romaji":"bevakasha","tip":"בבקשה 放在請求中表示「請」。第一句的 חכה 是對男性單數說「等一下」；對女性單數通常用 חכי。","form_notes":{"בבקשה":"please 請","בבקשה ממך":"please, addressed to one person 對單一對象","בבקשה מכם":"please, addressed to a masculine or mixed group 對男性或混合群體","בבקשה מכן":"please, addressed to a feminine group 對女性群體"},"word_map":{"חכה":"wait (masculine singular)","רגע":"a moment","בבקשה":"please"},"sentence1":"חכה רגע, בבקשה.","sentence1_en":"Wait a minute, please.","sentence2":"אפשר להחזיק את זה בשבילי, בבקשה?","sentence2_en":"Can you hold this for me, please?","sentence3":"פחות מתוק, בבקשה.","sentence3_en":"Less sweet, please.","forms":["בבקשה","בבקשה ממך","בבקשה מכם","בבקשה מכן"]},
+{"id":"he_0008","category":"Core Greetings","word":"נעים להכיר","lang":"hebrew","meaning":"nice to meet you","zh":"初次見面的招呼","ark":{"kind":"fixed_formula","noSolo":false,"id":"0008","lesson":1,"index":8,"okDist":true,"avoid":[],"segments":[[[0,10]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"נעים להכיר","modes":["definition","matching","spelling","listening"],"multi":false},"pos":"phrase","ipa":"naˈim le.haˈkiʁ","romaji":"na'im lehakir","tip":"נעים להכיר 是初次見面時的固定說法，字面意思是「認識你很愉快」。","form_notes":{"נעים להכיר":"fixed greeting = nice to meet you 固定見面語","נעים להכיר אותך":"nice to meet you, singular 明說單一對象","נעים להכיר אתכם":"addressing a masculine or mixed group 對男性或混合群體","נעים להכיר אתכן":"addressing a feminine group 對女性群體"},"word_map":{"נעים להכיר":"nice to meet you"},"sentence1":"נעים להכיר.","sentence1_en":"Nice to meet you.","forms":["נעים להכיר","נעים להכיר אותך","נעים להכיר אתכם","נעים להכיר אתכן"]},
+{"id":"he_0009","category":"Core Phrases","word":"מה שלומך","lang":"hebrew","meaning":"how are you?","zh":"問候對方近況","ark":{"kind":"fixed_formula","noSolo":false,"id":"0009","lesson":1,"index":9,"okDist":true,"avoid":[],"segments":[[[0,8]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"מה שלומך","modes":["definition","matching","spelling","listening"],"multi":false},"pos":"phrase","ipa":"ma ʃlomˈχa / ma ʃloˈmeχ","romaji":"ma shlomkha / ma shlomekh","tip":"מה שלומך 是「你好嗎」。無母音符號時，對男性單數與女性單數的拼法相同，但讀音不同。","form_notes":{"מה שלומך?":"singular: masculine shlomkha / feminine shlomekh 單數問法","מה שלומכם?":"masculine or mixed plural 複數男性或混合群體","מה שלומכן?":"feminine plural 複數女性群體","מה נשמע?":"common informal alternative = how is it going 常見非正式說法"},"word_map":{"מה":"what / how","שלומך":"your well-being"},"sentence1":"מה שלומך?","sentence1_en":"How are you?","forms":["מה שלומך?","מה שלומכם?","מה שלומכן?","מה נשמע?","מה שלומך"]},
+{"id":"he_0010","category":"Core Function Words","word":"כן","lang":"hebrew","meaning":"yes","zh":"肯定回答","ark":{"kind":"word","noSolo":false,"id":"0010","lesson":1,"index":10,"okDist":true,"avoid":["1317"],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"כן","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"pos":"adverb / interjection","ipa":"ken","romaji":"ken","tip":"כן 是一般的肯定回答「是／對」，也可放在句首確認後面的內容。","form_notes":{"כן":"yes 是／對","כן, בבקשה":"yes, please 是的，請","כן, נכון":"yes, that is right 是的，沒錯","אכן":"indeed / indeed so 的確"},"word_map":{"כן":"yes"},"sentence1":"כן.","sentence1_en":"Yes.","sentence2":"כן, בבקשה.","sentence2_en":"Yes, please.","sentence3":"כן, נכון.","sentence3_en":"Yes, that’s right.","forms":["כן","כן, בבקשה","כן, נכון","אכן"]},
+{"id":"he_0011","category":"核心","word":"לא","lang":"hebrew","meaning":"no","zh":"否定回答","ark":{"kind":"word","noSolo":false,"id":"0011","lesson":2,"index":1,"okDist":true,"avoid":["0031"],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[2],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לא","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"לא.","sentence1_en":"No.","sentence2":"לא, תודה.","sentence2_en":"No, thank you.","sentence3":"לא, זה לא שלי.","sentence3_en":"No, that’s not mine.","forms":["לא"],"tip":"婉拒可以說 לא, תודה。זה לא שלי 裡的 לא 放在 שלי 前，否定「是我的」。"},
+{"id":"he_0012","category":"核心","word":"טוב","lang":"hebrew","meaning":"good","zh":"正面評價品質／適合程度","ark":{"kind":"word","noSolo":false,"id":"0012","lesson":2,"index":2,"okDist":true,"avoid":["0560","0631"],"segments":[[[9,12]],[[8,11]],[[7,10]]],"cloze":[1,2,3],"unique":[2,3],"related":[],"tiles":[],"speak":"טוב","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"זה רעיון טוב.","sentence1_en":"That’s a good idea.","sentence2":"זה מקום טוב לחכות בו.","sentence2_en":"This is a good place to wait.","sentence3":"החיבור טוב כאן?","sentence3_en":"Is the connection good here?","forms":["טוב"],"tip":"רעיון טוב 裡形容詞放在名詞後。形容陰性名詞時用 טובה，如 הצעה טובה「好建議」。"},
+{"id":"he_0013","category":"核心","word":"רע","lang":"hebrew","meaning":"bad","zh":"負面評價","ark":{"kind":"word","noSolo":false,"id":"0013","lesson":2,"index":3,"okDist":true,"avoid":["2803"],"segments":[[[12,15]],[[8,10]],[[12,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"רע","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"עשיתי בחירה רעה.","sentence1_en":"I made a bad choice.","sentence2":"זה הרגל רע.","sentence2_en":"This is a bad habit.","sentence3":"יש לי חדשות רעות.","sentence3_en":"I have bad news.","forms":["רעה","רע","רעות"],"tip":"רע 跟在陽性名詞後，如 הרגל רע。בחירה 是陰性，用 בחירה רעה。חדשות 是複數，用 חדשות רעות。"},
+{"id":"he_0014","category":"核心","word":"אני","lang":"hebrew","meaning":"I","zh":"第一人稱單數說話者","ark":{"kind":"word","noSolo":false,"id":"0014","lesson":2,"index":4,"okDist":true,"avoid":[],"segments":[[[3,6]],[[0,3]],[[0,3]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"אני","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"גם אני יכול לעזור?","sentence1_en":"Can I help too?","sentence2":"אני התקשרתי קודם.","sentence2_en":"I called earlier.","sentence3":"אני אלך ראשון.","sentence3_en":"I’ll go first.","forms":["אני"],"tip":"גם אני 是「我也」。אני 男女都能用，後面的「能」由男性說是 יכול，女性說是 יכולה。"},
+{"id":"he_0015","category":"核心","word":"אתה","lang":"hebrew","meaning":"you","zh":"第二人稱單數受話者","ark":{"kind":"word","noSolo":false,"id":"0015","lesson":2,"index":5,"okDist":true,"avoid":[],"segments":[[[3,6]],[[0,3]],[[0,3]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"אתה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"מה אתה היית עושה?","sentence1_en":"What would you do?","sentence2":"אתה יכול לעשות את זה.","sentence2_en":"You can do it.","sentence3":"אתה צדקת.","sentence3_en":"You were right.","forms":["אתה"],"tip":"跟一位男性說「你」用 אתה，跟一位女性說則用 את。這裡看的是聽話者的性別。"},
+{"id":"he_0016","category":"基礎問候1","word":"איך קוראים לך","lang":"hebrew","meaning":"what is your name","zh":"詢問姓名","ark":{"kind":"fixed_formula","noSolo":false,"id":"0016","lesson":2,"index":6,"okDist":true,"avoid":[],"segments":[[[0,13]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"איך קוראים לך","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"איך קוראים לך?","sentence1_en":"What is your name?","forms":["איך קוראים לך"],"tip":"איך קוראים לך 字面上是「大家怎麼叫你」。回答用 קוראים לי 加自己的名字，לך 換成 לי。"},
+{"id":"he_0017","category":"基礎問候1","word":"שלי","lang":"hebrew","meaning":"my","zh":"說話者的所有關係","ark":{"kind":"word","noSolo":false,"id":"0017","lesson":2,"index":7,"okDist":true,"avoid":["0486"],"segments":[[[15,18]],[[7,10]],[[6,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שלי","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"ראית את התרמיל שלי?","sentence1_en":"Have you seen my backpack?","sentence2":"הטלפון שלי לא עובד.","sentence2_en":"My phone is not working.","sentence3":"הארנק שלי נעלם.","sentence3_en":"My wallet is missing.","forms":["שלי"],"tip":"「我的背包」是 התרמיל שלי，先說物品再加 שלי。換成其他物品，שלי 的形式也一樣。"},
+{"id":"he_0018","category":"基礎問候1","word":"שלך","lang":"hebrew","meaning":"your","zh":"對方的所有／關聯","ark":{"kind":"word","noSolo":false,"id":"0018","lesson":2,"index":8,"okDist":true,"avoid":["0485"],"segments":[[[8,11]],[[16,19]],[[25,28]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שלך","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"זה התיק שלך או שלי?","sentence1_en":"Is this your bag or mine?","sentence2":"חשבתי שזה המקום שלך.","sentence2_en":"I thought this was your seat.","sentence3":"הייתי רוצה לשמוע את הדעה שלך על זה.","sentence3_en":"I’d like your opinion on this.","forms":["שלך"],"tip":"שלך 放在名詞後，如 התיק שלך。對男性讀 shelkha，對女性讀 shelakh，沒有元音符號時拼法相同。"},
+{"id":"he_0019","category":"基礎問候1","word":"שם","lang":"hebrew","meaning":"name","zh":"人的姓名","ark":{"kind":"word","noSolo":false,"id":"0019","lesson":2,"index":9,"okDist":true,"avoid":["0096","0831"],"segments":[[[18,21]],[[15,18]],[[13,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שם","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"אפשר להגיד שוב את השם שלך?","sentence1_en":"Can you say your name again?","sentence2":"איך מאייתים את השם שלך?","sentence2_en":"How do you spell your name?","sentence3":"קשה לי לזכור שמות.","sentence3_en":"I’m not good at remembering names.","forms":["השם","שמות"],"tip":"שם 是「名字」，加 ה 成 השם。複數是 שמות，雖然結尾是 ות，這個名詞仍是陽性。"},
+{"id":"he_0020","category":"基礎問候1","word":"בן כמה אתה","lang":"hebrew","meaning":"how old are you","zh":"詢問年齡","ark":{"kind":"fixed_formula","noSolo":false,"id":"0020","lesson":2,"index":10,"okDist":true,"avoid":[],"segments":[[[0,10]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"בן כמה אתה","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"בן כמה אתה?","sentence1_en":"How old are you?","forms":["בן כמה אתה"],"tip":"問男性用 בן כמה אתה，問女性用 בת כמה את。בן 和 אתה 兩處都要跟著換。"},
+{"id":"he_0021","category":"基礎問候1","word":"אני בן 10","lang":"hebrew","meaning":"I'm 10 years old","zh":"表達自己的年齡","ark":{"kind":"fixed_formula","noSolo":false,"id":"0021","lesson":3,"index":1,"okDist":true,"avoid":[],"segments":[[[0,9]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"אני בן 10","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"אני בן 10.","sentence1_en":"I’m 10 years old.","forms":["אני בן 10"],"tip":"男性說 אני בן עשר，女性說 אני בת עשר。年齡前的 בן 或 בת 要配合說話者。"},
+{"id":"he_0022","category":"基礎問候1","word":"איך","lang":"hebrew","meaning":"how","zh":"詢問表達／發音／拼寫的方式","ark":{"kind":"word","noSolo":false,"id":"0022","lesson":3,"index":2,"okDist":true,"avoid":[],"segments":[[[0,3]],[[0,3]],[[0,3]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"איך","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"איך אומרים את זה?","sentence1_en":"How do I say this?","sentence2":"איך מבטאים את המילה הזאת?","sentence2_en":"How do I pronounce this word?","sentence3":"איך כותבים את השם שלך?","sentence3_en":"How do I spell your name?","forms":["איך"],"tip":"איך אומרים … 是請教「……怎麼說」。這裡的 אומרים 用複數，泛指大家的說法。"},
+{"id":"he_0023","category":"基礎問候1","word":"ו","lang":"hebrew","meaning":"and","zh":"連接並列名詞的和","ark":{"kind":"affix","noSolo":true,"id":"0023","lesson":3,"index":3,"okDist":false,"avoid":[],"segments":[[[13,18]],[[7,13]],[[5,11]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[],"speak":"ו","modes":["definition","matching"],"multi":false},"sentence1":"אני צריך מים ואוכל.","sentence1_en":"I need water and food.","sentence2":"הטלפון והארנק שלי נעלמו.","sentence2_en":"My phone and wallet are missing.","sentence3":"הדלת והחלון פתוחים.","sentence3_en":"The door and window are open.","forms":["ואוכל","והארנק","והחלון"],"tip":"ו 作連接詞時寫在下一個詞的開頭。「水和食物」寫成 מים ואוכל，ו 和 אוכל 之間不空格。讀音會隨後面的音改變。"},
+{"id":"he_0024","category":"基礎問候1","word":"או","lang":"hebrew","meaning":"or","zh":"選擇問句的或","ark":{"kind":"word","noSolo":false,"id":"0024","lesson":3,"index":4,"okDist":true,"avoid":[],"segments":[[[6,8]],[[13,15]],[[11,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"או","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"מזומן או כרטיס?","sentence1_en":"Cash or card?","sentence2":"אתה רוצה מים או תה?","sentence2_en":"Do you want water or tea?","sentence3":"ללכת שמאלה או ימינה?","sentence3_en":"Should I go left or right?","forms":["או"],"tip":"מזומן או כרטיס 是「現金還是卡」。או 要獨立書寫，和直接接在下一個詞前的 ו 不同。"},
+{"id":"he_0025","category":"基礎問候1","word":"אדוני","lang":"hebrew","meaning":"sir","zh":"禮貌稱呼成年男性","ark":{"kind":"address","noSolo":false,"id":"0025","lesson":3,"index":5,"okDist":true,"avoid":[],"segments":[[[0,5]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"אדוני","modes":["definition","matching","spelling","characterTiles","listening"],"multi":false},"sentence1":"אדוני!","sentence1_en":"Sir!","forms":["אדוני"],"tip":"אדוני 用來客氣地稱呼一位男性。想先引起注意，可以說 סליחה, אדוני。"},
+{"id":"he_0026","category":"基礎問候1","word":"גברתי","lang":"hebrew","meaning":"ma’am","zh":"禮貌稱呼成年女性","ark":{"kind":"address","noSolo":false,"id":"0026","lesson":3,"index":6,"okDist":true,"avoid":[],"segments":[[[0,5]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"גברתי","modes":["definition","matching","spelling","characterTiles","listening"],"multi":false},"sentence1":"גברתי!","sentence1_en":"Ma’am!","forms":["גברתי"],"tip":"גברתי 是對女性的正式稱呼。想先引起注意可說 סליחה, גברתי。"},
+{"id":"he_0027","category":"核心動詞","word":"רוצה","lang":"hebrew","meaning":"want","zh":"想要物品","ark":{"kind":"word","noSolo":false,"id":"0027","lesson":3,"index":7,"okDist":true,"avoid":[],"segments":[[[13,17]],[[4,8]],[[4,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"רוצה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"איזה מהם אתה רוצה?","sentence1_en":"Which one do you want?","sentence2":"אני רוצה את הקטן יותר.","sentence2_en":"I want the smaller one.","sentence3":"אתה רוצה גם את זה?","sentence3_en":"Do you want this one too?","forms":["רוצה"],"tip":"רוצה 的拼法男女相同。男性說 rotse，女性說 rotsa，後面直接接想要的東西。"},
+{"id":"he_0028","category":"核心動詞","word":"צריך","lang":"hebrew","meaning":"need","zh":"需要某物／協助","ark":{"kind":"word","noSolo":false,"id":"0028","lesson":3,"index":8,"okDist":true,"avoid":["1759"],"segments":[[[4,8]],[[4,8]],[[6,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":["1759.S1","1759.S2","1759.S3"],"tiles":[],"speak":"צריך","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני צריך עוד זמן.","sentence1_en":"I need more time.","sentence2":"אני צריך קצת קפה כדי להישאר ער.","sentence2_en":"I need some coffee to stay awake.","sentence3":"אנחנו צריכים מפתח כדי לפתוח את זה.","sentence3_en":"We need a key to open this.","forms":["צריך","צריכים"],"tip":"男性用 צריך，女性用 צריכה。後面接 עוד זמן 是需要更多時間，接動詞原形就表示需要做某事。"},
+{"id":"he_0029","category":"核心動詞","word":"לחשוב","lang":"hebrew","meaning":"think","zh":"思考／考慮","ark":{"kind":"word","noSolo":false,"id":"0029","lesson":3,"index":9,"okDist":true,"avoid":["2354","2654"],"segments":[[[13,18]],[[6,11]],[[10,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לחשוב","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני צריך זמן לחשוב.","sentence1_en":"I need time to think.","sentence2":"תן לי לחשוב רגע.","sentence2_en":"Let me think for a minute.","sentence3":"אני עדיין חושב.","sentence3_en":"I’m still thinking.","forms":["לחשוב","חושב"],"tip":"「思考某件事」可說 לחשוב על。זמן לחשוב 合起來是「思考的時間」。"},
+{"id":"he_0030","category":"核心問句詞","word":"אפשר","lang":"hebrew","meaning":"can","zh":"詢問許可的可以","ark":{"kind":"word","noSolo":false,"id":"0030","lesson":3,"index":10,"okDist":true,"avoid":["0531","0532","0559","1394","1830"],"segments":[[[0,4]],[[0,4]],[[0,4]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"אפשר","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"אפשר להשאיר את זה כאן?","sentence1_en":"Can I leave this here?","sentence2":"אפשר להשתמש בשולחן הזה?","sentence2_en":"Can I use this table?","sentence3":"אפשר לחכות בפנים?","sentence3_en":"Can I wait inside?","forms":["אפשר"],"tip":"אפשר 加動詞原形就能問「可以……嗎」。不需要先表明說話者是男性或女性。","sense":"permission"},
+{"id":"he_0031","category":"核心問句詞","word":"לא","lang":"hebrew","meaning":"not","zh":"用否定糾正物主、方向或地點的判斷","ark":{"kind":"word","noSolo":false,"id":"0031","lesson":4,"index":1,"okDist":true,"avoid":["0011"],"segments":[[[3,5]],[[3,5]],[[11,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לא","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"זה לא שלי.","sentence1_en":"This is not mine.","sentence2":"זה לא הכיוון הנכון.","sentence2_en":"That’s not the right direction.","sentence3":"תחנת הרכבת לא שם.","sentence3_en":"The train station is not there.","forms":["לא"],"tip":"זה לא שלי 把 לא 放在 שלי 前。說現在式「這不是我的」時不必另加「是」。"},
+{"id":"he_0032","category":"基礎動作1","word":"לאכול","lang":"hebrew","meaning":"eat","zh":"吃東西","ark":{"kind":"word","noSolo":false,"id":"0032","lesson":4,"index":2,"okDist":true,"avoid":[],"segments":[[[9,14]],[[5,10]],[[3,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לאכול","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני צריך לאכול משהו.","sentence1_en":"I need to eat something.","sentence2":"אפשר לאכול את זה?","sentence2_en":"Can I eat this?","sentence3":"מה אכלת לארוחת צהריים?","sentence3_en":"What did you eat for lunch?","forms":["לאכול","אכלת"],"tip":"לאכול 是原形。אכלת 表示「你吃了」，對男性讀 akhalta，對女性讀 akhalt。"},
+{"id":"he_0033","category":"基礎動作1","word":"לשתות","lang":"hebrew","meaning":"drink","zh":"喝飲料","ark":{"kind":"word","noSolo":false,"id":"0033","lesson":4,"index":3,"okDist":true,"avoid":["1809"],"segments":[[[12,17]],[[16,20]],[[7,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לשתות","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני לא יכול לשתות את זה. זה חם מדי.","sentence1_en":"I can’t drink this. It’s too hot.","sentence2":"מה אתה בדרך כלל שותה?","sentence2_en":"What do you usually drink?","sentence3":"אני לא שותה קפה בלילה.","sentence3_en":"I don’t drink coffee at night.","forms":["לשתות","שותה"],"tip":"לשתות 是原形。男性說 אני שותה 時 שותה 讀 shote，女性說則讀 shota。"},
+{"id":"he_0034","category":"基礎動作1","word":"לעשות פיפי","lang":"hebrew","meaning":"pee","zh":"小便","ark":{"kind":"phrase","noSolo":false,"id":"0034","lesson":4,"index":4,"okDist":true,"avoid":["0035","0867","0868"],"segments":[[[9,19]],[[0,9]],[[5,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לעשות פיפי","modes":["definition","matching","spelling","blank","listening"],"multi":false},"sentence1":"אני צריך לעשות פיפי.","sentence1_en":"I need to pee.","sentence2":"עשית פיפי לפני השינה?","sentence2_en":"Did you pee before bed?","sentence3":"הכלב עשה פיפי על הרצפה.","sentence3_en":"The dog peed on the floor.","forms":["לעשות פיפי","עשית פיפי","עשה פיפי"],"tip":"לעשות פיפי 是家人和小孩常用的口語。說要去洗手間可用 ללכת לשירותים。","sense":"verb"},
+{"id":"he_0035","category":"基礎動作1","word":"לעשות קקי","lang":"hebrew","meaning":"poop","zh":"大便","ark":{"kind":"phrase","noSolo":false,"id":"0035","lesson":4,"index":5,"okDist":true,"avoid":["0034","0867","0868"],"segments":[[[9,18]],[[11,18]],[[0,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לעשות קקי","modes":["definition","matching","spelling","blank","listening"],"multi":false},"sentence1":"אני צריך לעשות קקי.","sentence1_en":"I need to poop.","sentence2":"התינוק כבר עשה קקי?","sentence2_en":"Has the baby pooped yet?","sentence3":"עשית קקי היום בבית הספר?","sentence3_en":"Did you poop at school today?","forms":["לעשות קקי","עשה קקי","עשית קקי"],"tip":"לעשות קקי 常用來跟小孩談上大號。跟 לעשות פיפי 一樣，動作由 לעשות 表達。","sense":"verb"},
+{"id":"he_0036","category":"基礎動作1","word":"לישון","lang":"hebrew","meaning":"sleep","zh":"睡眠","ark":{"kind":"word","noSolo":false,"id":"0036","lesson":4,"index":6,"okDist":true,"avoid":["2075","2099"],"segments":[[[0,4]],[[10,15]],[[0,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לישון","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"ישנת טוב?","sentence1_en":"Did you sleep well?","sentence2":"לא הצלחתי לישון אתמול בלילה.","sentence2_en":"I couldn’t sleep last night.","sentence3":"ישנתי על הספה.","sentence3_en":"I slept on the sofa.","forms":["ישנת","לישון","ישנתי"],"tip":"לישון 是原形。「我想睡」說 אני רוצה לישון，現在式「他在睡」用 הוא ישן。"},
+{"id":"he_0037","category":"基礎名詞1","word":"מים","lang":"hebrew","meaning":"water","zh":"水（液體）","ark":{"kind":"word","noSolo":false,"id":"0037","lesson":4,"index":7,"okDist":true,"avoid":["1914","2735","2781"],"segments":[[[14,17]],[[0,4]],[[3,6]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מים","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אפשר לקבל קצת מים?","sentence1_en":"Can I have some water?","sentence2":"המים האלה ראויים לשתייה?","sentence2_en":"Is this water safe to drink?","sentence3":"יש מים על הרצפה.","sentence3_en":"There is water on the floor.","forms":["מים","המים"],"tip":"מים 是複數形式。說冷水用 מים קרים，形容詞也要跟著用複數。"},
+{"id":"he_0038","category":"基礎名詞1","word":"חם","lang":"hebrew","meaning":"hot","zh":"物體／液體燙熱","ark":{"kind":"word","noSolo":false,"id":"0038","lesson":4,"index":8,"okDist":true,"avoid":["0039","0815","0817"],"segments":[[[12,15]],[[12,16]],[[12,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"חם","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"המחבת עדיין חמה.","sentence1_en":"The pan is still hot.","sentence2":"המים במקלחת חמים מדי.","sentence2_en":"The shower water is too hot.","sentence3":"תיזהר. הכוס חמה.","sentence3_en":"Be careful. The cup is hot.","forms":["חמה","חמים"],"tip":"חם 可以形容熱的東西，如 קפה חם。說「我覺得熱」把感受者放後面，說 חם לי。"},
+{"id":"he_0039","category":"基礎名詞1","word":"קר","lang":"hebrew","meaning":"cold","zh":"飲食或接觸時，東西的溫度低、摸起來或吃起來冷","ark":{"kind":"word","noSolo":false,"id":"0039","lesson":4,"index":9,"okDist":true,"avoid":["0038","0301","0644","0815","0817"],"segments":[[[13,17]],[[20,23]],[[14,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"קר","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אפשר קצת מים קרים?","sentence1_en":"Could I have some cold water?","sentence2":"תגרוב גרביים, הרצפה קרה.","sentence2_en":"Put some socks on. The floor’s cold.","sentence3":"רגע, זה עדיין קר בפנים.","sentence3_en":"Wait, this is still cold in the middle.","forms":["קרים","קרה","קר"],"tip":"冷咖啡是 קפה קר。說「我覺得冷」用 קר לי，感受者放在 קר 後面。","sense":"temperature"},
+{"id":"he_0040","category":"基礎名詞1","word":"קפה","lang":"hebrew","meaning":"coffee","zh":"咖啡","ark":{"kind":"word","noSolo":false,"id":"0040","lesson":4,"index":10,"okDist":true,"avoid":[],"segments":[[[0,4]],[[5,8]],[[6,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"קפה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"הקפה מר מדי.","sentence1_en":"The coffee is too bitter.","sentence2":"רוצה קפה?","sentence2_en":"Would you like some coffee?","sentence3":"שפכתי קפה על החולצה שלי.","sentence3_en":"I spilled coffee on my shirt.","forms":["הקפה","קפה"],"tip":"קפה 可以指咖啡也能指一杯。說「加牛奶的咖啡」用 קפה עם חלב，先說飲料再說配料。"},
+{"id":"he_0041","category":"基礎名詞1","word":"תה","lang":"hebrew","meaning":"tea","zh":"茶","ark":{"kind":"word","noSolo":false,"id":"0041","lesson":5,"index":1,"okDist":true,"avoid":[],"segments":[[[0,3]],[[6,8]],[[11,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"תה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"התה חם.","sentence1_en":"The tea is hot.","sentence2":"הכנתי תה לכולם.","sentence2_en":"I made some tea for everyone.","sentence3":"עדיין נשאר תה בקנקן.","sentence3_en":"There’s still some tea in the pot.","forms":["התה","תה"],"tip":"「喝茶」說 לשתות תה。要加檸檬就把 עם לימון 放在飲料後，說 תה עם לימון。"},
+{"id":"he_0042","category":"基礎名詞1","word":"זה","lang":"hebrew","meaning":"this","zh":"指稱眼前／近處事物的這個","ark":{"kind":"word","noSolo":false,"id":"0042","lesson":5,"index":2,"okDist":true,"avoid":["0049"],"segments":[[[14,16]],[[11,13]],[[3,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"זה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"אפשר לנסות את זה?","sentence1_en":"Can I try this one?","sentence2":"אני אקח את זה.","sentence2_en":"I’ll take this one.","sentence3":"מה זה אומר?","sentence3_en":"What does this mean?","forms":["זה"],"tip":"直接指著東西問 מה זה 可以不先說物品名稱。搭配陽性名詞說「這個」時，注意名詞後的 הזה。"},
+{"id":"he_0043","category":"基礎名詞1","word":"ההוא","lang":"hebrew","meaning":"that","zh":"修飾名詞的那個","ark":{"kind":"word","noSolo":false,"id":"0043","lesson":5,"index":3,"okDist":true,"avoid":[],"segments":[[[7,11]],[[7,11]],[[7,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"ההוא","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"הכרטיס ההוא שלך?","sentence1_en":"Is that ticket yours?","sentence2":"הטלפון ההוא שלי.","sentence2_en":"That phone is mine.","sentence3":"הבניין ההוא בטוח?","sentence3_en":"Is that building safe?","forms":["ההוא"],"tip":"ההוא 放在特定的陽性名詞後，例如 האיש ההוא「那個人」。陰性名詞後換成 ההיא。"},
+{"id":"he_0044","category":"基礎名詞1","word":"האלה","lang":"hebrew","meaning":"these","zh":"指說話者這邊的多個東西","ark":{"kind":"word","noSolo":false,"id":"0044","lesson":5,"index":4,"okDist":true,"avoid":[],"segments":[[[18,22]],[[10,14]],[[23,27]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"האלה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"שני זוגות הנעליים האלה שלי.","sentence1_en":"These two pairs of shoes are both mine.","sentence2":"כל הכוסות האלה נקיות?","sentence2_en":"Are all these cups clean?","sentence3":"אני צריך את שתי השקיות האלה.","sentence3_en":"I need both of these bags.","forms":["האלה"],"tip":"האלה 放在複數名詞後，不分陰陽性。例如 הספרים האלה「這些書」，名詞前也有 ה。"},
+{"id":"he_0045","category":"基礎名詞1","word":"ה־ … שם","lang":"hebrew","meaning":"those","zh":"指不在說話者身邊的多個東西","ark":{"kind":"construction","noSolo":true,"id":"0045","lesson":5,"index":5,"okDist":false,"avoid":[],"segments":[[[4,11],[12,14]],[[18,24],[25,27]],[[21,29],[30,32]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שני המושבים שם פנויים?","modes":["definition","matching"],"multi":false},"sentence1":"שני המושבים שם פנויים?","sentence1_en":"Are both of those seats free?","sentence2":"תוכל להעביר לי את המגבות שם?","sentence2_en":"Could you pass me those towels?","sentence3":"אני לא מגיע לאף אחת מהקופסאות שם.","sentence3_en":"I can’t reach any of those boxes.","forms":[],"tip":"先用 ה 標出指的是哪幾樣，再加 שם「那邊」。看到 שם 時，往前找它指的是哪一組東西。"},
+{"id":"he_0046","category":"基礎名詞1","word":"אחד","lang":"hebrew","meaning":"one","zh":"數量一","ark":{"kind":"word","noSolo":false,"id":"0046","lesson":5,"index":6,"okDist":true,"avoid":[],"segments":[[[18,21]],[[20,23]],[[17,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"אחד","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"數量一放在名詞後，陽性用 אחד，陰性用 אחת。比較 יום אחד「一天」和 שעה אחת「一小時」。","sentence1":"אני צריך רק כרטיס אחד.","sentence1_en":"I only need one ticket.","sentence2":"יש בחדר הזה רק מיטה אחת.","sentence2_en":"There’s only one bed in this room.","sentence3":"בוא ננסה עוד פעם אחת.","sentence3_en":"Let’s try one more time.","forms":["אחד","אחת"]},
+{"id":"he_0047","category":"基礎名詞1","word":"שניים","lang":"hebrew","meaning":"two","zh":"數量二","ark":{"kind":"number","noSolo":false,"id":"0047","lesson":5,"index":7,"okDist":true,"avoid":["1129"],"segments":[[[10,13]],[[13,16]],[[17,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שניים","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"單獨說二用 שניים 或 שתיים。放到名詞前縮成 שני、שתי，例如 שני ימים「兩天」、שתי דקות「兩分鐘」。","sentence1":"אפשר לקבל שתי כוסות קפה?","sentence1_en":"Can I get two coffees?","sentence2":"אני מחכה כבר שתי שעות.","sentence2_en":"I’ve been waiting for two hours.","sentence3":"אנחנו צריכים עוד שני כיסאות.","sentence3_en":"We need two more chairs.","forms":["שתי","שני"]},
+{"id":"he_0048","category":"基礎名詞1","word":"שלושה","lang":"hebrew","meaning":"three","zh":"數量三","ark":{"kind":"word","noSolo":false,"id":"0048","lesson":5,"index":8,"okDist":true,"avoid":[],"segments":[[[17,21]],[[6,10]],[[10,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שלושה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"陽性名詞用 שלושה ימים「3 天」，陰性名詞用 שלוש דקות「3 分鐘」。數字跟著名詞的性別選形式。","sentence1":"הרכבת יוצאת בעוד שלוש דקות.","sentence1_en":"The train leaves in three minutes.","sentence2":"יש לי שלוש שיחות שלא נענו.","sentence2_en":"I have three missed calls.","sentence3":"נשארנו שם שלושה לילות.","sentence3_en":"We stayed there for three nights.","forms":["שלוש","שלושה"]},
+{"id":"he_0049","category":"基礎名詞1","word":"זה","lang":"hebrew","meaning":"it","zh":"回指／指認談論中的物品","ark":{"kind":"word","noSolo":false,"id":"0049","lesson":5,"index":9,"okDist":true,"avoid":["0042","0485","2788"],"segments":[[[3,5]],[[0,2]],[[0,2]]],"cloze":[1,2,3],"unique":[1,3],"related":[],"tiles":[],"speak":"זה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"מה זה?","sentence1_en":"What is it?","sentence2":"זה שלך?","sentence2_en":"Is it yours?","sentence3":"זה שבור?","sentence3_en":"Is it broken?","forms":["זה"],"tip":"你們已經在談同一樣東西，接下來用 זה 指回它，就不用再說一次物品名稱。"},
+{"id":"he_0050","category":"基礎名詞1","word":"ביצה","lang":"hebrew","meaning":"egg","zh":"食用雞蛋","ark":{"kind":"word","noSolo":false,"id":"0050","lesson":5,"index":10,"okDist":true,"avoid":[],"segments":[[[21,27]],[[0,5]],[[6,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"ביצה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"כמה זמן צריך לבשל את הביצים?","sentence1_en":"How long should I boil the eggs?","sentence2":"הביצה עדיין לא מבושלת.","sentence2_en":"The egg is still raw.","sentence3":"הפלתי ביצה על הרצפה.","sentence3_en":"I dropped an egg on the floor.","forms":["הביצים","הביצה","ביצה"],"tip":"一顆是 ביצה，複數是不規則的 ביצים。את הביצים 指已經知道要煮的那些蛋。"},
+{"id":"he_0051","category":"基礎名詞1","word":"לחם","lang":"hebrew","meaning":"bread","zh":"麵包","ark":{"kind":"word","noSolo":false,"id":"0051","lesson":6,"index":1,"okDist":true,"avoid":["1821","2604"],"segments":[[[0,4]],[[14,18]],[[6,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לחם","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"הלחם קשה.","sentence1_en":"The bread is hard.","sentence2":"אפשר לחתוך את הלחם?","sentence2_en":"Can you cut the bread?","sentence3":"קניתי לחם הבוקר.","sentence3_en":"I bought some bread this morning.","forms":["הלחם","לחם"],"tip":"לחם 是陽性名詞。הלחם קשה 說這個麵包很硬，現在式不用另外加「是」。"},
+{"id":"he_0052","category":"基礎名詞1","word":"חלב","lang":"hebrew","meaning":"milk","zh":"牛奶","ark":{"kind":"word","noSolo":false,"id":"0052","lesson":6,"index":2,"okDist":true,"avoid":["2603"],"segments":[[[18,21]],[[5,8]],[[23,26]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"חלב","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אפשר למזוג לי קצת חלב?","sentence1_en":"Can you pour me some milk?","sentence2":"רוצה חלב בקפה?","sentence2_en":"Do you want milk in your coffee?","sentence3":"אנחנו צריכים לקנות עוד חלב.","sentence3_en":"We need to buy more milk.","forms":["חלב"],"tip":"קצת חלב 是一點牛奶。想請人倒給自己，用 למזוג לי，לי 說明是倒給誰。"},
+{"id":"he_0053","category":"基礎名詞1","word":"ארבעה","lang":"hebrew","meaning":"four","zh":"數量四","ark":{"kind":"word","noSolo":false,"id":"0053","lesson":6,"index":3,"okDist":true,"avoid":[],"segments":[[[10,14]],[[13,17]],[[14,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"ארבעה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"陽性名詞用 ארבעה ימים「4 天」，陰性名詞用 ארבע דקות「4 分鐘」。數字跟著名詞的性別選形式。","sentence1":"אפשר לקבל ארבע צלחות קטנות?","sentence1_en":"Could we have four small plates?","sentence2":"הכלב שלנו בן ארבע.","sentence2_en":"Our dog is four years old.","sentence3":"מכאן לתחנה יש ארבעה קילומטרים.","sentence3_en":"It’s four kilometers from here to the station.","forms":["ארבע","ארבעה"]},
+{"id":"he_0054","category":"基礎名詞1","word":"חמישה","lang":"hebrew","meaning":"five","zh":"數量五","ark":{"kind":"word","noSolo":false,"id":"0054","lesson":6,"index":4,"okDist":true,"avoid":[],"segments":[[[10,13]],[[17,20]],[[13,18]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"חמישה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"陽性名詞用 חמישה ימים「5 天」，陰性名詞用 חמש דקות「5 分鐘」。數字跟著名詞的性別選形式。","sentence1":"אפשר לקבל חמש דקות?","sentence1_en":"Can you give me five minutes?","sentence2":"האוטובוס מגיע כל חמש דקות.","sentence2_en":"The bus comes every five minutes.","sentence3":"שילמתי על זה חמישה דולרים.","sentence3_en":"I paid five dollars for this.","forms":["חמש","חמישה"]},
+{"id":"he_0055","category":"基礎名詞1","word":"שישה","lang":"hebrew","meaning":"six","zh":"數量六","ark":{"kind":"word","noSolo":false,"id":"0055","lesson":6,"index":5,"okDist":true,"avoid":[],"segments":[[[11,14]],[[3,7]],[[11,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שישה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"陽性名詞用 שישה ימים「6 天」，陰性名詞用 שש דקות「6 分鐘」。數字跟著名詞的性別選形式。","sentence1":"אני מתעורר בשש.","sentence1_en":"I wake up at six.","sentence2":"יש שישה אנשים בתור.","sentence2_en":"There are six people in line.","sentence3":"יש פה מקום לשישה ליד השולחן?","sentence3_en":"Can we fit six people at this table?","forms":["בשש","שישה","לשישה"]},
+{"id":"he_0056","category":"基礎名詞1","word":"מיטה","lang":"hebrew","meaning":"bed","zh":"睡床","ark":{"kind":"word","noSolo":false,"id":"0056","lesson":6,"index":6,"okDist":true,"avoid":[],"segments":[[[10,15]],[[24,29]],[[14,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מיטה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני עדיין במיטה.","sentence1_en":"I’m still in bed.","sentence2":"השארתי את הטלפון שלי על המיטה.","sentence2_en":"I left my phone on the bed.","sentence3":"אפשר להזיז את המיטה קרוב יותר לקיר?","sentence3_en":"Can we move the bed closer to the wall?","forms":["במיטה","המיטה"],"tip":"את המיטה 裡，את 標出後面的特定受詞。מיטה 前的 ה 相當於定冠詞。במיטה 是 מיטה 前面接了 ב。ב 常表示「在」或「用」，中間不留空格。"},
+{"id":"he_0057","category":"基礎名詞1","word":"לחלום","lang":"hebrew","meaning":"dream","zh":"睡著時作夢（動詞）","ark":{"kind":"word","noSolo":false,"id":"0057","lesson":6,"index":7,"okDist":true,"avoid":["0058"],"segments":[[[12,17]],[[11,16]],[[0,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לחלום","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אתמול בלילה חלמתי שיש דוב במטבח שלנו.","sentence1_en":"I dreamed there was a bear in our kitchen last night.","sentence2":"גם לך יוצא לחלום על העבודה?","sentence2_en":"Do you ever dream about work too?","sentence3":"חלמתי ששכחתי את הטלפון ברכבת.","sentence3_en":"I dreamed I’d left my phone on the train.","forms":["חלמתי","לחלום"],"tip":"לחלום על 後面可以接夢到的對象。חלמתי ש־ 後接整件事，表示「我夢見……」。","sense":"in sleep"},
+{"id":"he_0058","category":"基礎名詞1","word":"חלום","lang":"hebrew","meaning":"dream","zh":"夢想／人生願望","ark":{"kind":"word","noSolo":false,"id":"0058","lesson":6,"index":8,"okDist":true,"avoid":["0057"],"segments":[[[12,17]],[[29,34]],[[0,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"חלום","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"זה תמיד היה החלום שלי.","sentence1_en":"That has always been my dream.","sentence2":"אני עדיין עובד כדי להגשים את החלום הזה.","sentence2_en":"I’m still working toward that dream.","sentence3":"החלום סוף סוף התגשם.","sentence3_en":"The dream finally came true.","forms":["החלום"],"tip":"說「我的夢想」用 החלום שלי。להגשים חלום 是實現夢想，動詞放在 חלום 前面。","sense":"ambition"},
+{"id":"he_0059","category":"基礎名詞1","word":"נייר טואלט","lang":"hebrew","meaning":"toilet paper","zh":"衛生紙","ark":{"kind":"phrase","noSolo":false,"id":"0059","lesson":6,"index":9,"okDist":true,"avoid":[],"segments":[[[5,16]],[[9,20]],[[16,26]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"נייר טואלט","modes":["definition","matching","spelling","blank","listening"],"multi":false},"sentence1":"איפה נייר הטואלט?","sentence1_en":"Where is the toilet paper?","sentence2":"נגמר לנו נייר הטואלט.","sentence2_en":"We’re out of toilet paper.","sentence3":"יש גליל נוסף של נייר טואלט מתחת לכיור.","sentence3_en":"There’s an extra roll of toilet paper under the sink.","forms":["נייר הטואלט","נייר טואלט"],"tip":"של נייר טואלט 放在另一個名詞後面，של 引出所屬或相關的對象。"},
+{"id":"he_0060","category":"基礎名詞1","word":"כסף","lang":"hebrew","meaning":"money","zh":"金錢","ark":{"kind":"word","noSolo":false,"id":"0060","lesson":6,"index":10,"okDist":true,"avoid":["1957"],"segments":[[[13,16]],[[25,28]],[[9,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"כסף","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"אין לי מספיק כסף.","sentence1_en":"I don’t have enough money.","sentence2":"לא הבאתי איתי כל כך הרבה כסף היום.","sentence2_en":"I didn’t bring that much money today.","sentence3":"אני חוסך כסף לטיול.","sentence3_en":"I’m saving money for a trip.","forms":["כסף"],"tip":"כסף 可指金錢，也可指金屬銀。יש לי כסף 是有錢，製品的材質則要看上下文。"},
+{"id":"he_0061","category":"基礎名詞1","word":"לחסוך","lang":"hebrew","meaning":"save","zh":"儲蓄金錢","ark":{"kind":"word","noSolo":false,"id":"0061","lesson":7,"index":1,"okDist":true,"avoid":["0567","0738"],"segments":[[[4,8]],[[5,11]],[[8,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לחסוך","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני חוסך בשביל זה כבר חודשים.","sentence1_en":"I’ve been saving for this for months.","sentence2":"כדאי שנחסוך קצת כסף לעתיד.","sentence2_en":"We should save some money for later.","sentence3":"סוף סוף חסכתי מספיק כדי לקנות את זה.","sentence3_en":"I finally saved enough to buy it.","forms":["חוסך","שנחסוך","חסכתי"],"tip":"לחסוך כסף 是存錢。אני חוסך 是男性說我在存，女性用 אני חוסכת。בשביל זה 指存錢的目的。","sense":"money"},
+{"id":"he_0062","category":"基礎名詞1","word":"שבעה","lang":"hebrew","meaning":"seven","zh":"數量七","ark":{"kind":"word","noSolo":false,"id":"0062","lesson":7,"index":2,"okDist":true,"avoid":[],"segments":[[[15,19]],[[7,10]],[[13,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שבעה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"陽性名詞用 שבעה ימים「7 天」，陰性名詞用 שבע דקות「7 分鐘」。數字跟著名詞的性別選形式。","sentence1":"רק המשלוח עולה שבעה דולרים?","sentence1_en":"Is shipping alone seven dollars?","sentence2":"כיבסתי שבע חולצות.","sentence2_en":"I washed seven shirts.","sentence3":"נשארו לי עוד שבע הודעות לענות עליהן.","sentence3_en":"I still have seven messages to answer.","forms":["שבעה","שבע"]},
+{"id":"he_0063","category":"基礎名詞1","word":"שמונה","lang":"hebrew","meaning":"eight","zh":"數量八","ark":{"kind":"word","noSolo":false,"id":"0063","lesson":7,"index":3,"okDist":true,"avoid":[],"segments":[[[12,18]],[[9,14]],[[16,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שמונה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"שמונה 的陽性和陰性拼法相同，讀音有別。配陽性 ימים 讀 shmoná，配陰性 דקות 讀 shmóne。","sentence1":"החנות נפתחת בשמונה.","sentence1_en":"The store opens at eight.","sentence2":"אני עובד שמונה שעות ביום.","sentence2_en":"I work eight hours a day.","sentence3":"החדר יכול להכיל שמונה אנשים.","sentence3_en":"The room can hold eight people.","forms":["בשמונה","שמונה"]},
+{"id":"he_0064","category":"基礎名詞1","word":"תשעה","lang":"hebrew","meaning":"nine","zh":"數量九","ark":{"kind":"word","noSolo":false,"id":"0064","lesson":7,"index":4,"okDist":true,"avoid":[],"segments":[[[6,9]],[[3,7]],[[7,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"תשעה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"陽性名詞用 תשעה ימים「9 天」，陰性名詞用 תשע דקות「9 分鐘」。數字跟著名詞的性別選形式。","sentence1":"יש לי תשע שיחות שלא נענו.","sentence1_en":"I’ve got nine missed calls.","sentence2":"יש תשעה שמות ברשימה.","sentence2_en":"There are nine names on the list.","sentence3":"הדפסתי תשעה עותקים.","sentence3_en":"I printed nine copies.","forms":["תשע","תשעה"]},
+{"id":"he_0065","category":"基礎名詞1","word":"אפס","lang":"hebrew","meaning":"zero","zh":"數量零","ark":{"kind":"word","noSolo":false,"id":"0065","lesson":7,"index":5,"okDist":true,"avoid":["2141"],"segments":[[[12,16]],[[13,16]],[[15,19]]],"cloze":[1,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"אפס","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"הטיימר הגיע לאפס.","sentence1_en":"The timer reached zero.","sentence2":"התוצאה עדיין אפס־אפס.","sentence2_en":"The score is still zero to zero.","sentence3":"הטמפרטורה ירדה לאפס.","sentence3_en":"The temperature dropped to zero.","forms":["לאפס","אפס"],"tip":"אפס 是零。לאפס 裡開頭的 ל 表示「到」，說降到零或回到零時會用到。"},
+{"id":"he_0066","category":"數量限制","word":"לפחות","lang":"hebrew","meaning":"at least","zh":"至少","ark":{"kind":"word","noSolo":false,"id":"0066","lesson":7,"index":6,"okDist":true,"avoid":[],"segments":[[[8,13]],[[11,16]],[[12,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לפחות","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"זה ייקח לפחות עשר דקות.","sentence1_en":"It’ll take at least ten minutes.","sentence2":"צריך להיות לפחות בן שמונה עשרה כדי להיכנס.","sentence2_en":"You have to be at least eighteen to enter.","sentence3":"בדקתי את זה לפחות שלוש פעמים.","sentence3_en":"I’ve checked it at least three times.","forms":["לפחות"],"tip":"「לפחות ＋ 數字」劃出下限。說至少三個，拿三個就夠了，四個也可以。"},
+{"id":"he_0067","category":"數量限制","word":"מינימום","lang":"hebrew","meaning":"minimum","zh":"最低限度／最低數額","ark":{"kind":"word","noSolo":false,"id":"0067","lesson":7,"index":7,"okDist":true,"avoid":[],"segments":[[[0,8]],[[20,27]],[[5,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מינימום","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"המינימום הוא שני שחקנים.","sentence1_en":"The minimum number of players is two.","sentence2":"יש במסעדה הזאת סכום מינימום להזמנה?","sentence2_en":"Is there a minimum spend at this restaurant?","sentence3":"סכום המינימום להזמנה הוא 200 דולר לאדם.","sentence3_en":"The minimum spend is $200 per person.","forms":["המינימום","מינימום"],"tip":"說最低消費或最低門檻用 מינימום。給對方一個數字，告訴他「至少要這麼多」可用 לפחות。"},
+{"id":"he_0068","category":"數量限制","word":"מקסימום","lang":"hebrew","meaning":"maximum","zh":"最高限度","ark":{"kind":"word","noSolo":false,"id":"0068","lesson":7,"index":8,"okDist":true,"avoid":[],"segments":[[[20,27]],[[18,25]],[[19,27]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מקסימום","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אנחנו יכולים להישאר מקסימום 90 דקות.","sentence1_en":"We can stay for a maximum of 90 minutes.","sentence2":"המעלית יכולה לשאת מקסימום עשרה אנשים.","sentence2_en":"The elevator can carry a maximum of ten people.","sentence3":"אפילו כשהווליום על המקסימום, אני בקושי שומע את זה.","sentence3_en":"Even at maximum volume, I can barely hear it.","forms":["מקסימום","המקסימום"],"tip":"看到 מקסימום 要找的是上限。標示最多五人，五人剛好可以，第六個人就超過了。"},
+{"id":"he_0069","category":"副詞","word":"מדי","lang":"hebrew","meaning":"too","zh":"超過合適程度的太","ark":{"kind":"word","noSolo":false,"id":"0069","lesson":7,"index":9,"okDist":true,"avoid":["1092"],"segments":[[[14,17]],[[13,16]],[[16,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מדי","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"הקפה עדיין חם מדי.","sentence1_en":"The coffee is still too hot.","sentence2":"זה לוקח יותר מדי זמן.","sentence2_en":"This is taking too long.","sentence3":"הגענו לשם מאוחר מדי.","sentence3_en":"We got there too late.","forms":["מדי"],"tip":"一杯咖啡很燙還是能喝，燙到喝不了才是 מדי 的語氣。只想加強程度可用 מאוד。"},
+{"id":"he_0070","category":"副詞","word":"מאוד","lang":"hebrew","meaning":"very","zh":"很／非常","ark":{"kind":"word","noSolo":false,"id":"0070","lesson":7,"index":10,"okDist":true,"avoid":[],"segments":[[[13,17]],[[9,13]],[[8,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מאוד","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"החדר הזה שקט מאוד.","sentence1_en":"This room is very quiet.","sentence2":"אני עסוק מאוד השבוע.","sentence2_en":"I’m very busy this week.","sentence3":"זה רחוק מאוד מכאן.","sentence3_en":"It’s very far from here.","forms":["מאוד"],"tip":"מאוד 加強程度，本身沒有「超過可以接受的程度」這層意思。說太過頭可用 מדי。"},
+{"id":"he_0071","category":"基礎狀態1-描述自己","word":"שמח","lang":"hebrew","meaning":"happy","zh":"自己高興、看得出別人開心","ark":{"kind":"word","noSolo":false,"id":"0071","lesson":8,"index":1,"okDist":true,"avoid":["1234","1235","1236","1238","1240"],"segments":[[[4,7]],[[9,12]],[[12,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":["1238.S1","1238.S2","1238.S3"],"tiles":[],"speak":"שמח","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני שמח לשמוע את זה.","sentence1_en":"I’m happy to hear that.","sentence2":"אתה נראה שמח. קיבלת יום חופש?","sentence2_en":"You look happy. Did you get the day off?","sentence3":"הייתי כל כך שמח כשמצאתי את התמונה הזאת.","sentence3_en":"Finding that photo made me so happy.","forms":["שמח"],"tip":"男性說 אני שמח，女性說 אני שמחה。現在的感受直接接在 אני 後面，不用另加「是」。"},
+{"id":"he_0072","category":"基礎狀態1-描述自己","word":"לחייך","lang":"hebrew","meaning":"smile","zh":"因為高興等原因而微笑","ark":{"kind":"word","noSolo":false,"id":"0072","lesson":8,"index":2,"okDist":true,"avoid":[],"segments":[[[8,13]],[[16,21]],[[6,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לחייך","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"למה אתה מחייך?","sentence1_en":"Why are you smiling?","sentence2":"אני לא יכול שלא לחייך כשאני רואה את התמונה הזאת.","sentence2_en":"I can’t help smiling when I see this photo.","sentence3":"כולם, לחייך!","sentence3_en":"Everyone, smile!","forms":["מחייך","לחייך"],"tip":"לחייך 是微笑。問一位男性用 למה אתה מחייך，換成女性則是 למה את מחייכת，代名詞和動詞一起變。"},
+{"id":"he_0073","category":"基礎狀態1-描述自己","word":"עצוב","lang":"hebrew","meaning":"sad","zh":"難過／令人難過","ark":{"kind":"word","noSolo":false,"id":"0073","lesson":8,"index":3,"okDist":true,"avoid":[],"segments":[[[9,13]],[[22,26]],[[17,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"עצוב","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אתה נראה עצוב היום. אתה בסדר?","sentence1_en":"You look sad today. Are you alright?","sentence2":"החדשות גרמו לי להרגיש עצוב.","sentence2_en":"The news made me sad.","sentence3":"הסוף הזה היה ממש עצוב.","sentence3_en":"That ending was really sad.","forms":["עצוב"],"tip":"עצוב היום 中的 היום 放在 עצוב 後面，表示「今天」。ממש עצוב 裡，ממש 加強語氣，有「真的、很」的意思。"},
+{"id":"he_0074","category":"基礎狀態1-描述自己","word":"לבכות","lang":"hebrew","meaning":"cry","zh":"哭泣","ark":{"kind":"word","noSolo":false,"id":"0074","lesson":8,"index":4,"okDist":true,"avoid":[],"segments":[[[13,18]],[[6,11]],[[5,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לבכות","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"התינוק התחיל לבכות שוב.","sentence1_en":"The baby started crying again.","sentence2":"בא לי לבכות עכשיו.","sentence2_en":"I feel like crying right now.","sentence3":"כמעט בכיתי כששמעתי את זה.","sentence3_en":"I almost cried when I heard that.","forms":["לבכות","בכיתי"],"tip":"התחיל לבכות 表示開始哭了。主詞換成女性時改成 התחילה，後面的 לבכות 仍用原形。"},
+{"id":"he_0075","category":"基礎狀態1-描述自己","word":"כועס","lang":"hebrew","meaning":"angry","zh":"生氣","ark":{"kind":"word","noSolo":false,"id":"0075","lesson":8,"index":5,"okDist":true,"avoid":[],"segments":[[[10,14]],[[8,12]],[[9,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"כועס","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני עדיין כועס על מה שהוא אמר.","sentence1_en":"I’m still angry about what he said.","sentence2":"אני ממש כועס בגלל הגישה הזאת.","sentence2_en":"That attitude really makes me angry.","sentence3":"אתה נראה כועס. מה קרה?","sentence3_en":"You look angry. What happened?","forms":["כועס"],"tip":"כועס 是男性單數，女性用 כועסת。對誰或為什麼生氣用 על 引出，例如 כועס על מה שהוא אמר。"},
+{"id":"he_0076","category":"基礎狀態1-描述自己","word":"רעב","lang":"hebrew","meaning":"hungry","zh":"飢餓","ark":{"kind":"word","noSolo":false,"id":"0076","lesson":8,"index":6,"okDist":true,"avoid":[],"segments":[[[16,19]],[[4,7]],[[13,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"רעב","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני מתחיל להיות רעב.","sentence1_en":"I’m getting hungry.","sentence2":"אתה רעב?","sentence2_en":"Are you hungry?","sentence3":"אני עדיין לא רעב.","sentence3_en":"I’m not hungry yet.","forms":["רעב"],"tip":"男性說 אני רעב，女性說 אני רעבה。說開始覺得餓用 להיות רעב 搭配表示開始的動詞。"},
+{"id":"he_0077","category":"基礎狀態1-描述自己","word":"צמא","lang":"hebrew","meaning":"thirsty","zh":"口渴","ark":{"kind":"word","noSolo":false,"id":"0077","lesson":8,"index":7,"okDist":true,"avoid":[],"segments":[[[4,7]],[[25,28]],[[6,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"צמא","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני צמא. יש מים?","sentence1_en":"I’m thirsty. Is there any water?","sentence2":"זה מלוח מדי. בגלל זה אני צמא.","sentence2_en":"This is too salty. It’s making me thirsty.","sentence3":"הייתי צמא אחרי שרצתי.","sentence3_en":"I was thirsty after running.","forms":["צמא"],"tip":"男性說 אני צמא，女性說 אני צמאה。這裡直接用形容詞描述人，現在式不用另加「是」。"},
+{"id":"he_0078","category":"核心問句詞","word":"מה","lang":"hebrew","meaning":"what","zh":"詢問事物／行動的什麼","ark":{"kind":"word","noSolo":false,"id":"0078","lesson":8,"index":8,"okDist":true,"avoid":[],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"מה אתה עושה?","sentence1_en":"What are you doing?","sentence2":"מה אמרת?","sentence2_en":"What did you say?","sentence3":"מה אני צריך לעשות?","sentence3_en":"What should I do?","forms":["מה"],"tip":"מה 問事情或內容。若你已經把兩個選項擺出來讓人選，可改用 איזה מהם 問「哪一個」。"},
+{"id":"he_0079","category":"核心問句詞","word":"להיות","lang":"hebrew","meaning":"be","zh":"人在某處的be","ark":{"kind":"word","noSolo":false,"id":"0079","lesson":8,"index":9,"okDist":true,"avoid":[],"segments":[[[4,8]],[[13,18]],[[5,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"להיות","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני אהיה בבית הערב.","sentence1_en":"I’ll be home tonight.","sentence2":"הוא כבר אמור להיות כאן.","sentence2_en":"He should be here by now.","sentence3":"איפה היית אתמול?","sentence3_en":"Where were you yesterday?","forms":["אהיה","להיות","היית"],"tip":"現在人在家可以說 אני בבית。說到未來才用 אני אהיה בבית，אהיה 表示我將會在。"},
+{"id":"he_0080","category":"核心問句詞","word":"איפה","lang":"hebrew","meaning":"where","zh":"詢問地點","ark":{"kind":"word","noSolo":false,"id":"0080","lesson":8,"index":10,"okDist":true,"avoid":[],"segments":[[[0,4]],[[0,4]],[[0,4]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"איפה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"איפה אני?","sentence1_en":"Where am I?","sentence2":"איפה אפשר למלא את בקבוק המים שלי?","sentence2_en":"Where can I refill my water bottle?","sentence3":"איפה השירותים?","sentence3_en":"Where is the toilet?","forms":["איפה"],"tip":"用 איפה 等對方回答地點。要問的是出發地或來處，還得留意表示「從」的 מ־。"},
+{"id":"he_0081","category":"核心問句詞","word":"לבוא","lang":"hebrew","meaning":"come","zh":"來／來到說話者的所在","ark":{"kind":"word","noSolo":false,"id":"0081","lesson":9,"index":1,"okDist":true,"avoid":["0627","2487"],"segments":[[[14,16]],[[0,4]],[[5,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"לבוא","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"באיזו שעה אתה בא?","sentence1_en":"What time are you coming?","sentence2":"באתי לכאן באוטובוס.","sentence2_en":"I came here by bus.","sentence3":"תודה שבאת.","sentence3_en":"Thanks for coming.","forms":["בא","באתי","שבאת"],"tip":"באתי 是 לבוא 的第一人稱單數過去式。結尾的 תי 已表示「我」，所以可以省略 אני。"},
+{"id":"he_0082","category":"核心問句詞","word":"מ־","lang":"hebrew","meaning":"from","zh":"從某處而來的來源","ark":{"kind":"affix","noSolo":true,"id":"0082","lesson":9,"index":2,"okDist":false,"avoid":["0366"],"segments":[[[9,15]],[[13,21]],[[12,19]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מ־","modes":["definition","matching"],"multi":true},"sentence1":"הגעת ישר מהמשרד?","sentence1_en":"Did you come straight from the office?","sentence2":"העוגיות האלה מהמאפייה שלידנו.","sentence2_en":"These cookies are from the bakery next door.","sentence3":"הגבינה הזאת מאיטליה.","sentence3_en":"This cheese came from Italy.","forms":["מהמשרד","מהמאפייה","מאיטליה"],"tip":"說旅程時，מ־ 標出從哪裡出發。把起點和要去的地方分開看，你就知道它跟哪個地名一起用。"},
+{"id":"he_0083","category":"核心問句詞","word":"כדאי","lang":"hebrew","meaning":"should","zh":"建議／詢問該不該","ark":{"kind":"word","noSolo":false,"id":"0083","lesson":9,"index":3,"okDist":true,"avoid":[],"segments":[[[0,4]],[[0,4]],[[0,4]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"כדאי","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"כדאי לי להביא משהו?","sentence1_en":"Should I bring anything?","sentence2":"כדאי לך להטעין קודם את הטלפון.","sentence2_en":"You should charge your phone first.","sentence3":"כדאי לנו לצאת לפני שיתחיל לרדת גשם.","sentence3_en":"We should leave before it starts raining.","forms":["כדאי"],"tip":"כדאי 後面可以直接接動詞不定式。כדאי לי 問自己適不適合，כדאי לך 是給對方建議。"},
+{"id":"he_0084","category":"核心問句詞","word":"להיפגש","lang":"hebrew","meaning":"meet","zh":"約定碰面","ark":{"kind":"word","noSolo":false,"id":"0084","lesson":9,"index":4,"okDist":true,"avoid":["2209","2730"],"segments":[[[9,15]],[[0,5]],[[0,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"להיפגש","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"מתי נוכל להיפגש?","sentence1_en":"When can we meet?","sentence2":"ניפגש בכניסה.","sentence2_en":"Let’s meet at the entrance.","sentence3":"ניפגש למטה.","sentence3_en":"I’ll meet you downstairs.","forms":["להיפגש","ניפגש"],"tip":"להיפגש 用在這裡是「跟朋友約好在哪碰面」。לבקר 則是「特地去拜訪某人」。"},
+{"id":"he_0085","category":"核心問句詞","word":"למה","lang":"hebrew","meaning":"why","zh":"詢問原因","ark":{"kind":"word","noSolo":false,"id":"0085","lesson":9,"index":5,"okDist":true,"avoid":[],"segments":[[[0,3]],[[12,15]],[[9,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"למה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"למה הדלת פתוחה?","sentence1_en":"Why is the door open?","sentence2":"אני לא יודע למה הטלפון שלי כל כך איטי.","sentence2_en":"I don’t know why my phone is so slow.","sentence3":"אתה יודע למה יש לזה טעם שונה?","sentence3_en":"Do you know why this tastes different?","forms":["למה"],"tip":"למה 用來問原因，回答時常用 כי 接下去。口語只問 למה？也能追問「為什麼」。"},
+{"id":"he_0086","category":"核心問句詞","word":"כי","lang":"hebrew","meaning":"because","zh":"解釋原因的因為","ark":{"kind":"word","noSolo":false,"id":"0086","lesson":9,"index":6,"okDist":true,"avoid":[],"segments":[[[17,19]],[[13,15]],[[8,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"כי","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני לא יכול ללכת כי אני חולה.","sentence1_en":"I can’t go because I’m sick.","sentence2":"נשארתי בפנים כי ירד גשם.","sentence2_en":"I stayed inside because it was raining.","sentence3":"התקשרתי כי הייתי צריך עזרה.","sentence3_en":"I called because I needed help.","forms":["כי"],"tip":"כי 後面直接接原因。跟 למה 搭配記，למה 問為什麼，כי 引出回答。"},
+{"id":"he_0087","category":"核心問句詞","word":"אז","lang":"hebrew","meaning":"so","zh":"因果結果的所以","ark":{"kind":"word","noSolo":false,"id":"0087","lesson":9,"index":7,"okDist":true,"avoid":[],"segments":[[[24,26]],[[13,15]],[[12,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"אז","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"נגמרה לי הסוללה בטלפון, אז לא יכולתי להתקשר אליך.","sentence1_en":"My phone died, so I couldn’t call you.","sentence2":"הגענו מוקדם, אז יש לנו זמן לקפה.","sentence2_en":"We’re early, so we have time for coffee.","sentence3":"הדרך חסומה, אז אי אפשר ללכת מכאן.","sentence3_en":"The road is blocked, so we can’t go this way.","forms":["אז"],"tip":"אז 接結果。前面說下雨，接著說活動取消，אז 就放在引出取消決定的地方。"},
+{"id":"he_0088","category":"核心問句詞","word":"אבל","lang":"hebrew","meaning":"but","zh":"轉折的但是","ark":{"kind":"word","noSolo":false,"id":"0088","lesson":9,"index":8,"okDist":true,"avoid":[],"segments":[[[10,13]],[[9,12]],[[16,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"אבל","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני עייף, אבל אני לא מצליח לישון.","sentence1_en":"I’m tired, but I can’t sleep.","sentence2":"התקשרתי, אבל אף אחד לא ענה.","sentence2_en":"I called, but no one answered.","sentence3":"אני רוצה את זה, אבל זה יקר מדי.","sentence3_en":"I want this one, but it’s too expensive.","forms":["אבל"],"tip":"先答應，再補一句「可是我得早點走」，轉折用 אבל。後半句才是對方需要留意的限制。"},
+{"id":"he_0089","category":"核心問句詞","word":"מתי","lang":"hebrew","meaning":"when","zh":"詢問時間的何時","ark":{"kind":"word","noSolo":false,"id":"0089","lesson":9,"index":9,"okDist":true,"avoid":[],"segments":[[[0,3]],[[0,3]],[[0,3]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מתי","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"מתי הרכבת יוצאת?","sentence1_en":"When does the train leave?","sentence2":"מתי אני צריך לחזור?","sentence2_en":"When should I come back?","sentence3":"מתי זה קרה?","sentence3_en":"When did this happen?","forms":["מתי"],"tip":"מתי 問事情發生在什麼時候，可以回答明天或下午三點。想知道要花多久，改問 כמה זמן זה לוקח。"},
+{"id":"he_0090","category":"核心問句詞","word":"כמה","lang":"hebrew","meaning":"how much","zh":"詢問金錢數額","ark":{"kind":"word","noSolo":false,"id":"0090","lesson":9,"index":10,"okDist":true,"avoid":["0171","0263","0360"],"segments":[[[0,3]],[[0,3]],[[9,12]]],"cloze":[1,2,3],"unique":[2,3],"related":[],"tiles":[],"speak":"כמה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"כמה זה עולה?","sentence1_en":"How much is this?","sentence2":"כמה אני חייב לך?","sentence2_en":"How much do I owe you?","sentence3":"אתה יודע כמה עולה המשלוח?","sentence3_en":"Do you know how much delivery costs?","forms":["כמה"],"tip":"結帳時用 כמה 問金額，可以指著商品問單價，也可以在拿好幾樣以後問總共多少。"},
+{"id":"he_0091","category":"核心問句詞","word":"עשרה","lang":"hebrew","meaning":"ten","zh":"數量十","ark":{"kind":"word","noSolo":false,"id":"0091","lesson":10,"index":1,"okDist":true,"avoid":["0373","0382"],"segments":[[[8,12]],[[9,13]],[[17,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"עשרה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"陽性名詞搭配 עשרה，陰性搭配 עשר。報十點時用 עשר，因為 שעה 是陰性。","sentence1":"תלך עוד עשרה מטרים.","sentence1_en":"Walk another ten meters.","sentence2":"התור שלי בעשר.","sentence2_en":"My appointment is at ten.","sentence3":"אנחנו מכירים כבר עשר שנים.","sentence3_en":"We’ve known each other for ten years.","forms":["עשרה","בעשר","עשר"]},
+{"id":"he_0092","category":"核心問句詞","word":"מאה","lang":"hebrew","meaning":"hundred","zh":"數量一百","ark":{"kind":"word","noSolo":false,"id":"0092","lesson":10,"index":2,"okDist":true,"avoid":["1182"],"segments":[[[12,15]],[[11,15]],[[15,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"מאה","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"tip":"מאה 是一百。兩百有自己的形式 מאתיים，三百則是 שלוש מאות。","sentence1":"בספר הזה יש מאה עמודים.","sentence1_en":"This book has a hundred pages.","sentence2":"הגיעו יותר ממאה אנשים.","sentence2_en":"More than a hundred people came.","sentence3":"הבניין בן יותר ממאה שנה.","sentence3_en":"The building is over a hundred years old.","forms":["מאה","ממאה"]},
+{"id":"he_0093","category":"核心問句詞","word":"אלף","lang":"hebrew","meaning":"thousand","zh":"數量一千","ark":{"kind":"word","noSolo":false,"id":"0093","lesson":10,"index":3,"okDist":true,"avoid":[],"segments":[[[19,23]],[[11,15]],[[22,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"אלף","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"tip":"אלף 是一千。兩千用 אלפיים，三千用 שלושת אלפים，注意前面數字的形式。","sentence1":"לסרטון הזה יש יותר מאלף צפיות.","sentence1_en":"This video has over a thousand views.","sentence2":"יש לי יותר מאלף תמונות בטלפון.","sentence2_en":"I have more than a thousand photos on my phone.","sentence3":"זה נמצא במרחק של כמעט אלף קילומטרים.","sentence3_en":"It’s nearly a thousand kilometers away.","forms":["מאלף","אלף"]},
+{"id":"he_0094","category":"基礎地點","word":"שירותים","lang":"hebrew","meaning":"toilet","zh":"廁所／使用廁所的場所","ark":{"kind":"word","noSolo":false,"id":"0094","lesson":10,"index":4,"okDist":true,"avoid":["0886","0887","0888","1378","1379","1380","1381","1382","1383","1384"],"segments":[[[14,22]],[[3,10]],[[0,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שירותים","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני צריך ללכת לשירותים.","sentence1_en":"I need to go to the toilet.","sentence2":"יש שירותים בקרבת מקום?","sentence2_en":"Is there a toilet nearby?","sentence3":"השירותים שם.","sentence3_en":"The toilet is over there.","forms":["לשירותים","שירותים","השירותים"],"tip":"שירותים 說洗手間時用複數形式。לשירותים 是去洗手間，問位置則說 איפה השירותים?","sense":"restroom"},
+{"id":"he_0095","category":"基礎地點","word":"כאן","lang":"hebrew","meaning":"here","zh":"此處","ark":{"kind":"word","noSolo":false,"id":"0095","lesson":10,"index":5,"okDist":true,"avoid":["0096","0532","0828","0829","0830","0831","0832","0833"],"segments":[[[4,7]],[[5,8]],[[10,13]]],"cloze":[1,2,3],"unique":[1,2],"related":[],"tiles":[],"speak":"כאן","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני כאן.","sentence1_en":"I’m here.","sentence2":"תחכה כאן, בבקשה.","sentence2_en":"Please wait here.","sentence3":"אפשר לשבת כאן?","sentence3_en":"Can I sit here?","forms":["כאן"],"tip":"כאן 指說話的人所在的地方。通話時，兩個人各自說「這裡」，指的可能是兩個不同的地方。"},
+{"id":"he_0096","category":"基礎地點","word":"שם","lang":"hebrew","meaning":"there","zh":"彼處","ark":{"kind":"word","noSolo":false,"id":"0096","lesson":10,"index":6,"okDist":true,"avoid":["0019","0095","0828","0829","0830","0831","0832","0833"],"segments":[[[12,14]],[[11,13]],[[9,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"שם","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"מה אתה עושה שם?","sentence1_en":"What are you doing there?","sentence2":"אפגוש אותך שם.","sentence2_en":"I’ll meet you there.","sentence3":"זה עדיין שם?","sentence3_en":"Is it still there?","forms":["שם"],"tip":"שם 指你說的那個地方。電話中問對方那邊的情況時，跟自己這邊的 כאן 分開用。"},
+{"id":"he_0097","category":"基礎地點","word":"בית","lang":"hebrew","meaning":"home","zh":"回家／以家為目的地","ark":{"kind":"word","noSolo":false,"id":"0097","lesson":10,"index":7,"okDist":true,"avoid":["0287"],"segments":[[[9,14]],[[19,24]],[[12,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"בית","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":true},"sentence1":"אני הולך הביתה.","sentence1_en":"I’m going home.","sentence2":"אתה יכול לקחת אותי הביתה?","sentence2_en":"Can you take me home?","sentence3":"בדיוק הגעתי הביתה.","sentence3_en":"I just got home.","forms":["הביתה"],"tip":"同樣寫成 בית，這裡指「回家／以家為目的地」（home）。另一種用法是「居住的房屋」（house）。"},
+{"id":"he_0098","category":"基礎地點","word":"בדרך","lang":"hebrew","meaning":"on the way","zh":"前往目的地的途中","ark":{"kind":"word","noSolo":false,"id":"0098","lesson":10,"index":8,"okDist":true,"avoid":["1622"],"segments":[[[13,17]],[[4,8]],[[13,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"בדרך","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אקנה קצת מים בדרך.","sentence1_en":"I’ll buy some water on the way.","sentence2":"אני בדרך עכשיו.","sentence2_en":"I’m on my way now.","sentence3":"הלכנו לאיבוד בדרך.","sentence3_en":"We got lost on the way.","forms":["בדרך"],"tip":"對方問你到了沒，回答 בדרך 表示已經出發、還沒到。後面可以補充目的地或還要多久。"},
+{"id":"he_0099","category":"基礎動作5-行動","word":"ללכת","lang":"hebrew","meaning":"go","zh":"去某處","ark":{"kind":"word","noSolo":false,"id":"0099","lesson":10,"index":9,"okDist":true,"avoid":[],"segments":[[[9,13]],[[19,23]],[[0,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[],"speak":"ללכת","modes":["definition","matching","spelling","blank","characterTiles","listening"],"multi":false},"sentence1":"אני צריך ללכת עכשיו.","sentence1_en":"I need to go now.","sentence2":"באיזו דרך אני צריך ללכת?","sentence2_en":"Which way should I go?","sentence3":"הלכתי לקבלה.","sentence3_en":"I went to the front desk.","forms":["ללכת","הלכתי"],"tip":"צריך ללכת 中 צריך 是「需要，陽性單數」，後面接動詞原形 ללכת。"},
+{"id":"he_0100","category":"基礎動作5-行動","word":"ל־","lang":"hebrew","meaning":"to","zh":"移動的目的地","ark":{"kind":"affix","noSolo":true,"id":"0100","lesson":10,"index":10,"okDist":false,"avoid":[],"segments":[[[6,11]],[[18,22]],[[19,24]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[],"speak":"ל־","modes":["definition","matching"],"multi":false},"sentence1":"הלכתי לתחנה ברגל.","sentence1_en":"I walked to the station.","sentence2":"האוטובוס הזה נוסע לשדה התעופה.","sentence2_en":"This bus goes to the airport.","sentence3":"אתה יכול לקחת אותי למלון?","sentence3_en":"Can you take me to the hotel?","forms":["לתחנה","לשדה","למלון"],"tip":"לתחנה 是到車站。方向的 ל 要跟 תחנה 連寫，換成 בתחנה 則表示在車站。"}
 );
