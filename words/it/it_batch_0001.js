@@ -1,338 +1,103 @@
-// it_batch_0001.js — Italian batch 1/1
-// 10 entries: it_0001 to it_0010
 window.VOCAB_DATA = window.VOCAB_DATA || {};
-window.VOCAB_DATA['italian'] = window.VOCAB_DATA['italian'] || [];
-
-window.VOCAB_DATA['italian'].push(
-  {
-  "id": "it_0001",
-  "category": "Core Greetings",
-  "pos": "interjection",
-  "word": "ciao",
-  "meaning": "hello",
-  "ipa": "ˈtʃa.o",
-  "sentence1": "Ciao.",
-  "sentence1_en": "Hello.",
-  "sentence1_hl": "<b>Ciao</b>.",
-  "tip": "ciao 是非正式的「你好」，也可在道別時表示「再見」；正式場合通常改用 buongiorno 等說法。",
-  "word_map": {
-    "Ciao": "hello"
-  },
-  "forms": [
-    "ciao",
-    "Ciao"
-  ],
-  "form_notes": {
-    "Ciao": "sentence-initial capitalised form 句首大寫形式"
-  },
-  "lang": "italian"
-},
-  {
-  "id": "it_0002",
-  "category": "Core Politeness",
-  "pos": "interjection / noun",
-  "word": "grazie",
-  "meaning": "thank you",
-  "ipa": "ˈɡrat.tsje",
-  "sentence1": "Grazie.",
-  "sentence1_en": "Thank you.",
-  "sentence1_hl": "<b>Grazie</b>.",
-  "sentence2": "Grazie per il tuo aiuto.",
-  "sentence2_en": "Thank you for your help.",
-  "sentence3": "Grazie per aver aspettato.",
-  "sentence3_en": "Thank you for waiting.",
-  "tip": "grazie 是「謝謝」；grazie per 後接名詞，grazie per aver 後接過去分詞，表示「謝謝你做了……」。",
-  "word_map": {
-    "Grazie": "thank you"
-  },
-  "forms": [
-    "grazie",
-    "Grazie",
-    "grazie mille",
-    "ti ringrazio",
-    "La ringrazio"
-  ],
-  "form_notes": {
-    "Grazie": "sentence-initial capitalised form 句首大寫形式",
-    "grazie mille": "thank you very much 非常感謝",
-    "ti ringrazio": "informal singular = I thank you 非正式單數",
-    "La ringrazio": "formal singular = I thank you 正式單數"
-  },
-  "lang": "italian"
-},
-  {
-  "id": "it_0003",
-  "category": "Core Politeness",
-  "pos": "interjection",
-  "word": "prego",
-  "meaning": "you are welcome",
-  "ipa": "ˈprɛ.ɡo",
-  "sentence1": "Prego.",
-  "sentence1_en": "You are welcome.",
-  "sentence1_hl": "<b>Prego</b>.",
-  "tip": "prego 在回應道謝時表示「不客氣」；依情境也能表示「請／請進／請用」。",
-  "word_map": {
-    "Prego": "you are welcome"
-  },
-  "forms": [
-    "prego",
-    "Prego",
-    "ti prego",
-    "La prego"
-  ],
-  "form_notes": {
-    "Prego": "sentence-initial capitalised form 句首大寫形式",
-    "ti prego": "informal singular = please / I beg you 非正式單數",
-    "La prego": "formal singular = please 正式單數"
-  },
-  "lang": "italian"
-},
-  {
-  "id": "it_0004",
-  "category": "Core Politeness",
-  "pos": "imperative / interjection",
-  "word": "scusa",
-  "meaning": "sorry",
-  "ipa": "ˈsku.za",
-  "sentence1": "Scusa.",
-  "sentence1_en": "Sorry.",
-  "sentence1_hl": "<b>Scusa</b>.",
-  "sentence2": "Scusa, sono in ritardo.",
-  "sentence2_en": "I’m sorry I’m late.",
-  "sentence3": "Scusa, ho fatto un errore.",
-  "sentence3_en": "Sorry, I made a mistake.",
-  "tip": "scusa 是對熟悉的單一對象說「對不起／不好意思」；較正式時通常用 scusi。",
-  "word_map": {
-    "Scusa": "sorry"
-  },
-  "forms": [
-    "scusa",
-    "scusami",
-    "scusi",
-    "scusate",
-    "scusaci"
-  ],
-  "form_notes": {
-    "scusa": "informal singular imperative 非正式單數命令式",
-    "scusami": "informal singular = excuse me / forgive me 非正式單數",
-    "scusi": "formal singular 正式單數",
-    "scusate": "plural 複數",
-    "scusaci": "informal singular imperative + ci = excuse us 對熟人說「請原諒我們」"
-  },
-  "lang": "italian"
-},
-  {
-  "id": "it_0005",
-  "category": "Core Politeness",
-  "pos": "imperative / interjection",
-  "word": "scusi",
-  "meaning": "excuse me",
-  "ipa": "ˈsku.zi",
-  "sentence1": "Scusi.",
-  "sentence1_en": "Excuse me.",
-  "sentence1_hl": "<b>Scusi</b>.",
-  "sentence2": "Scusi, posso fare una domanda?",
-  "sentence2_en": "Excuse me, can I ask a question?",
-  "sentence3": "Scusi, posso passare?",
-  "sentence3_en": "Excuse me, can I get through?",
-  "tip": "scusi 是對正式的單一對象說「不好意思／請問」；對熟悉的單一對象通常用 scusa。",
-  "word_map": {
-    "Scusi": "excuse me"
-  },
-  "forms": [
-    "scusi",
-    "Scusi",
-    "scusa",
-    "scusate",
-    "mi scusi"
-  ],
-  "form_notes": {
-    "scusi": "formal singular imperative 正式單數命令式",
-    "scusa": "informal singular 非正式單數",
-    "scusate": "plural 複數",
-    "mi scusi": "formal singular = excuse me 正式說法"
-  },
-  "lang": "italian"
-},
-  {
-  "id": "it_0006",
-  "category": "Core Greetings",
-  "pos": "interjection",
-  "word": "arrivederci",
-  "meaning": "goodbye",
-  "ipa": "ar.ri.veˈdɛr.tʃi",
-  "sentence1": "Arrivederci.",
-  "sentence1_en": "Goodbye.",
-  "sentence1_hl": "<b>Arrivederci</b>.",
-  "tip": "arrivederci 是中性而有禮的「再見」；對熟人也可使用較口語的 ciao。",
-  "word_map": {
-    "Arrivederci": "goodbye"
-  },
-  "forms": [
-    "arrivederci",
-    "Arrivederci",
-    "arrivederLa",
-    "ci vediamo"
-  ],
-  "form_notes": {
-    "Arrivederci": "sentence-initial capitalised form 句首大寫形式",
-    "arrivederLa": "very formal singular form 非常正式的單數形式",
-    "ci vediamo": "see you / we will see each other 再見"
-  },
-  "lang": "italian"
-},
-  {
-  "id": "it_0007",
-  "category": "Core Phrases",
-  "pos": "politeness phrase",
-  "word": "per|favore",
-  "display_word": "per favore",
-  "meaning": "please",
-  "ipa": "per faˈvo.re",
-  "is_phrase_construction": true,
-  "sentence1": "Aspetta un minuto, per favore.",
-  "sentence1_en": "Wait a minute, please.",
-  "sentence1_hl": "Aspetta un minuto, <b>per favore</b>.",
-  "sentence2": "Puoi tenerlo un attimo, per favore?",
-  "sentence2_en": "Can you hold this for me, please?",
-  "sentence3": "Meno dolce, per favore.",
-  "sentence3_en": "Less sweet, please.",
-  "tip": "per favore 是不隨性別或人數改變的「請」，可放在請求句中或句尾。",
-  "word_map": {
-    "Aspetta": "wait",
-    "un|minuto": "a minute",
-    "per|favore": "please"
-  },
-  "forms": [
-    "per favore",
-    "Per favore",
-    "per piacere",
-    "per cortesia"
-  ],
-  "form_notes": {
-    "per favore": "standard neutral form 標準中性說法",
-    "per piacere": "common alternative 常見替代說法",
-    "per cortesia": "more formal polite alternative 較正式的禮貌說法"
-  },
-  "alternate_tiles": [
-    [
-      "Aspetta",
-      "un",
-      "minuto,",
-      "per favore."
-    ],
-    [
-      "Puoi",
-      "tenerlo",
-      "un",
-      "attimo,",
-      "per favore?"
-    ],
-    [
-      "Meno",
-      "dolce,",
-      "per favore."
-    ]
-  ],
-  "lang": "italian"
-},
-  {
-  "id": "it_0008",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "piacere|di|conoscerti",
-  "display_word": "piacere di conoscerti",
-  "meaning": "nice to meet you",
-  "ipa": "pjaˈtʃe.re di koˈnoʃ.ʃer.ti",
-  "is_phrase_construction": true,
-  "sentence1": "Piacere di conoscerti.",
-  "sentence1_en": "Nice to meet you.",
-  "sentence1_hl": "<b>Piacere di conoscerti</b>.",
-  "tip": "piacere di conoscerti 是對熟悉語氣的單一對象說「很高興認識你」；conoscerti 由 conoscere 加 ti 構成。",
-  "word_map": {
-    "Piacere|di|conoscerti": "nice to meet you"
-  },
-  "forms": [
-    "piacere di conoscerti",
-    "Piacere di conoscerti",
-    "piacere di conoscerla",
-    "piacere di conoscervi"
-  ],
-  "form_notes": {
-    "piacere di conoscerti": "informal singular 非正式單數",
-    "piacere di conoscerla": "formal singular 正式單數",
-    "piacere di conoscervi": "plural 複數"
-  },
-  "alternate_tiles": [
-    [
-      "Piacere di conoscerti."
-    ]
-  ],
-  "lang": "italian"
-},
-  {
-  "id": "it_0009",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "come|stai",
-  "display_word": "come stai",
-  "meaning": "how are you?",
-  "ipa": "ˈko.me ˈstai",
-  "is_phrase_construction": true,
-  "sentence1": "Come stai?",
-  "sentence1_en": "How are you?",
-  "sentence1_hl": "<b>Come stai</b>?",
-  "tip": "come stai 是對熟悉的單一對象問「你好嗎」；正式單數用 come sta，複數用 come state。",
-  "word_map": {
-    "Come|stai": "how are you"
-  },
-  "forms": [
-    "Come stai?",
-    "come stai?",
-    "Come sta?",
-    "Come state?"
-  ],
-  "form_notes": {
-    "Come stai?": "informal singular 非正式單數",
-    "Come sta?": "formal singular 正式單數",
-    "Come state?": "plural 複數"
-  },
-  "alternate_tiles": [
-    [
-      "Come stai?"
-    ]
-  ],
-  "lang": "italian"
-},
-  {
-  "id": "it_0010",
-  "category": "Core Function Words",
-  "pos": "adverb / interjection",
-  "word": "sì",
-  "meaning": "yes",
-  "ipa": "si",
-  "sentence1": "Sì.",
-  "sentence1_en": "Yes.",
-  "sentence1_hl": "<b>Sì</b>.",
-  "sentence2": "Sì, per favore.",
-  "sentence2_en": "Yes, please.",
-  "sentence3": "Sì, esatto.",
-  "sentence3_en": "Yes, that’s right.",
-  "tip": "sì 是「是／對」，書寫時重音符號不可省略；不加重音的 si 通常是代名詞或連接詞。",
-  "word_map": {
-    "Sì": "yes"
-  },
-  "forms": [
-    "sì",
-    "Sì",
-    "sì, per favore",
-    "sì, esatto"
-  ],
-  "form_notes": {
-    "sì": "yes — accented form 表示「是」，必須加重音",
-    "sì, per favore": "yes, please 是的，請",
-    "sì, esatto": "yes, exactly / that is right 是的，沒錯"
-  },
-  "lang": "italian"
-}
+(window.VOCAB_DATA["italian"] = window.VOCAB_DATA["italian"] || []).push(
+{"id":"it_0001","category":"Core Greetings","word":"ciao","lang":"italian","meaning":"hello","zh":"見面打招呼","ark":{"kind":"fixed_formula","noSolo":false,"id":"0001","lesson":1,"index":1,"okDist":true,"avoid":["2429","2731"],"segments":[[[0,4]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"ciao","modes":["definition","matching","spelling","listening"],"multi":false},"pos":"interjection","ipa":"ˈtʃa.o","tip":"ciao 是非正式的「你好」，也可在道別時表示「再見」；正式場合通常改用 buongiorno 等說法。","form_notes":{"Ciao":"sentence-initial capitalised form 句首大寫形式"},"word_map":{"Ciao":"hello"},"sentence1":"Ciao.","sentence1_en":"Hello.","forms":["ciao","Ciao"]},
+{"id":"it_0002","category":"Core Politeness","word":"grazie","lang":"italian","meaning":"thank you","zh":"表達感謝","ark":{"kind":"word","noSolo":false,"id":"0002","lesson":1,"index":2,"okDist":true,"avoid":["0003","0007","2664","2666"],"segments":[[[0,6]],[[0,6]],[[0,6]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"grazie","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"interjection / noun","ipa":"ˈɡrat.tsje","tip":"grazie 是「謝謝」；grazie per 後接名詞，grazie per aver 後接過去分詞，表示「謝謝你做了……」。","form_notes":{"Grazie":"sentence-initial capitalised form 句首大寫形式","grazie mille":"thank you very much 非常感謝","ti ringrazio":"informal singular = I thank you 非正式單數","La ringrazio":"formal singular = I thank you 正式單數"},"word_map":{"Grazie":"thank you"},"sentence1":"Grazie.","sentence1_en":"Thank you.","sentence2":"Grazie per il tuo aiuto.","sentence2_en":"Thank you for your help.","sentence3":"Grazie per aver aspettato.","sentence3_en":"Thank you for waiting.","forms":["grazie","Grazie","grazie mille","ti ringrazio","La ringrazio"]},
+{"id":"it_0003","category":"Core Politeness","word":"prego","lang":"italian","meaning":"you are welcome","zh":"回應別人的感謝","ark":{"kind":"fixed_formula","noSolo":false,"id":"0003","lesson":1,"index":3,"okDist":true,"avoid":["0002","0007","0894","0895","0898","0899"],"segments":[[[0,5]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"prego","modes":["definition","matching","spelling","listening"],"multi":false},"pos":"interjection","ipa":"ˈprɛ.ɡo","tip":"prego 在回應道謝時表示「不客氣」；依情境也能表示「請／請進／請用」。","form_notes":{"Prego":"sentence-initial capitalised form 句首大寫形式","ti prego":"informal singular = please / I beg you 非正式單數","La prego":"formal singular = please 正式單數"},"word_map":{"Prego":"you are welcome"},"sentence1":"Prego.","sentence1_en":"You are welcome.","forms":["prego","Prego","ti prego","La prego"]},
+{"id":"it_0004","category":"Core Politeness","word":"scusa","lang":"italian","meaning":"sorry","zh":"道歉","ark":{"kind":"word","noSolo":false,"id":"0004","lesson":1,"index":4,"okDist":true,"avoid":["0005","2667"],"segments":[[[0,5]],[[0,5]],[[0,5]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"scusa","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"imperative / interjection","ipa":"ˈsku.za","tip":"scusa 是對熟悉的單一對象說「對不起／不好意思」；較正式時通常用 scusi。","form_notes":{"scusa":"informal singular imperative 非正式單數命令式","scusami":"informal singular = excuse me / forgive me 非正式單數","scusi":"formal singular 正式單數","scusate":"plural 複數","scusaci":"informal singular imperative + ci = excuse us 對熟人說「請原諒我們」"},"word_map":{"Scusa":"sorry"},"sentence1":"Scusa.","sentence1_en":"Sorry.","sentence2":"Scusa, sono in ritardo.","sentence2_en":"I’m sorry I’m late.","sentence3":"Scusa, ho fatto un errore.","sentence3_en":"Sorry, I made a mistake.","forms":["scusa","scusami","scusi","scusate","scusaci","Scusa"]},
+{"id":"it_0005","category":"Core Politeness","word":"scusi","lang":"italian","meaning":"excuse me","zh":"禮貌引起注意、打斷或請人讓路","ark":{"kind":"word","noSolo":false,"id":"0005","lesson":1,"index":5,"okDist":true,"avoid":["0004"],"segments":[[[0,5]],[[0,5]],[[0,5]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"scusi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"imperative / interjection","ipa":"ˈsku.zi","tip":"scusi 是對正式的單一對象說「不好意思／請問」；對熟悉的單一對象通常用 scusa。","form_notes":{"scusi":"formal singular imperative 正式單數命令式","scusa":"informal singular 非正式單數","scusate":"plural 複數","mi scusi":"formal singular = excuse me 正式說法"},"word_map":{"Scusi":"excuse me"},"sentence1":"Scusi.","sentence1_en":"Excuse me.","sentence2":"Scusi, posso fare una domanda?","sentence2_en":"Excuse me, can I ask a question?","sentence3":"Scusi, posso passare?","sentence3_en":"Excuse me, can I get through?","forms":["scusi","Scusi","scusa","scusate","mi scusi"]},
+{"id":"it_0006","category":"Core Greetings","word":"arrivederci","lang":"italian","meaning":"goodbye","zh":"道別","ark":{"kind":"fixed_formula","noSolo":false,"id":"0006","lesson":1,"index":6,"okDist":true,"avoid":["2242"],"segments":[[[0,11]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"arrivederci","modes":["definition","matching","spelling","listening"],"multi":false},"pos":"interjection","ipa":"ar.ri.veˈdɛr.tʃi","tip":"arrivederci 是中性而有禮的「再見」；對熟人也可使用較口語的 ciao。","form_notes":{"Arrivederci":"sentence-initial capitalised form 句首大寫形式","arrivederLa":"very formal singular form 非常正式的單數形式","ci vediamo":"see you / we will see each other 再見"},"word_map":{"Arrivederci":"goodbye"},"sentence1":"Arrivederci.","sentence1_en":"Goodbye.","forms":["arrivederci","Arrivederci","arrivederLa","ci vediamo"]},
+{"id":"it_0007","category":"Core Phrases","word":"per|favore","lang":"italian","meaning":"please","zh":"禮貌請求","ark":{"kind":"phrase","noSolo":false,"id":"0007","lesson":1,"index":7,"okDist":true,"avoid":["0002","0003"],"segments":[[[19,29]],[[24,34]],[[12,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"per favore","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"politeness phrase","ipa":"per faˈvo.re","tip":"per favore 是不隨性別或人數改變的「請」，可放在請求句中或句尾。","form_notes":{"per favore":"standard neutral form 標準中性說法","per piacere":"common alternative 常見替代說法","per cortesia":"more formal polite alternative 較正式的禮貌說法"},"word_map":{"Aspetta":"wait","un|minuto":"a minute","per|favore":"please"},"sentence1":"Aspetta un minuto, per favore.","sentence1_en":"Wait a minute, please.","sentence2":"Puoi tenerlo un attimo, per favore?","sentence2_en":"Can you hold this for me, please?","sentence3":"Meno dolce, per favore.","sentence3_en":"Less sweet, please.","forms":["per favore","Per favore","per piacere","per cortesia"]},
+{"id":"it_0008","category":"Core Phrases","word":"piacere|di|conoscerti","lang":"italian","meaning":"nice to meet you","zh":"初次見面的招呼","ark":{"kind":"fixed_formula","noSolo":false,"id":"0008","lesson":1,"index":8,"okDist":true,"avoid":[],"segments":[[[0,21]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"piacere di conoscerti","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"pjaˈtʃe.re di koˈnoʃ.ʃer.ti","tip":"piacere di conoscerti 是對熟悉語氣的單一對象說「很高興認識你」；conoscerti 由 conoscere 加 ti 構成。","form_notes":{"piacere di conoscerti":"informal singular 非正式單數","piacere di conoscerla":"formal singular 正式單數","piacere di conoscervi":"plural 複數"},"word_map":{"Piacere|di|conoscerti":"nice to meet you"},"sentence1":"Piacere di conoscerti.","sentence1_en":"Nice to meet you.","forms":["piacere di conoscerti","Piacere di conoscerti","piacere di conoscerla","piacere di conoscervi"]},
+{"id":"it_0009","category":"Core Phrases","word":"come|stai","lang":"italian","meaning":"how are you?","zh":"問候對方近況","ark":{"kind":"fixed_formula","noSolo":false,"id":"0009","lesson":1,"index":9,"okDist":true,"avoid":[],"segments":[[[0,9]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"come stai","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"ˈko.me ˈstai","tip":"come stai 是對熟悉的單一對象問「你好嗎」；正式單數用 come sta，複數用 come state。","form_notes":{"Come stai?":"informal singular 非正式單數","Come sta?":"formal singular 正式單數","Come state?":"plural 複數"},"word_map":{"Come|stai":"how are you"},"sentence1":"Come stai?","sentence1_en":"How are you?","forms":["Come stai?","come stai?","Come sta?","Come state?","Come stai"]},
+{"id":"it_0010","category":"Core Function Words","word":"sì","lang":"italian","meaning":"yes","zh":"肯定回答","ark":{"kind":"word","noSolo":false,"id":"0010","lesson":1,"index":10,"okDist":true,"avoid":["0723","0835","0836","0837","0909"],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"sì","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"pos":"adverb / interjection","ipa":"si","tip":"sì 是「是／對」，書寫時重音符號不可省略；不加重音的 si 通常是代名詞或連接詞。","form_notes":{"sì":"yes — accented form 表示「是」，必須加重音","sì, per favore":"yes, please 是的，請","sì, esatto":"yes, exactly / that is right 是的，沒錯"},"word_map":{"Sì":"yes"},"sentence1":"Sì.","sentence1_en":"Yes.","sentence2":"Sì, per favore.","sentence2_en":"Yes, please.","sentence3":"Sì, esatto.","sentence3_en":"Yes, that’s right.","forms":["sì","Sì","sì, per favore","sì, esatto"]},
+{"id":"it_0011","category":"核心","word":"no","lang":"italian","meaning":"no","zh":"否定回答","ark":{"kind":"word","noSolo":false,"id":"0011","lesson":2,"index":1,"okDist":true,"avoid":[],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"no","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"No.","sentence1_en":"No.","sentence2":"No, grazie.","sentence2_en":"No, thank you.","sentence3":"No, quello non è mio.","sentence3_en":"No, that’s not mine.","forms":["No"],"tip":"婉拒可以說 No, grazie. 否定動詞時要換成 non，例如 non è mio。"},
+{"id":"it_0012","category":"核心","word":"buono","lang":"italian","meaning":"good","zh":"正面評價品質／適合程度","ark":{"kind":"word","noSolo":false,"id":"0012","lesson":2,"index":2,"okDist":true,"avoid":["0560"],"segments":[[[6,11]],[[12,16]],[[17,22]]],"cloze":[1,2,3],"unique":[2,3],"related":[],"tiles":[1,2,3],"speak":"buono","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"È una buona idea.","sentence1_en":"That’s a good idea.","sentence2":"Questo è un buon posto per aspettare.","sentence2_en":"This is a good place to wait.","sentence3":"La connessione è buona qui?","sentence3_en":"Is the connection good here?","forms":["buona","buon"],"tip":"buono 放在 posto 前縮成 buon，如 un buon posto。換成陰性的 idea 就說 una buona idea。"},
+{"id":"it_0013","category":"核心","word":"cattivo","lang":"italian","meaning":"bad","zh":"負面評價","ark":{"kind":"word","noSolo":false,"id":"0013","lesson":2,"index":3,"okDist":true,"avoid":["2803"],"segments":[[[13,20]],[[13,20]],[[3,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cattivo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ho fatto una cattiva scelta.","sentence1_en":"I made a bad choice.","sentence2":"Questa è una cattiva abitudine.","sentence2_en":"This is a bad habit.","sentence3":"Ho cattive notizie.","sentence3_en":"I have bad news.","forms":["cattiva","cattive"],"tip":"una cattiva scelta 是「不好的選擇」。說「壞消息」時，notizie 是陰性複數，搭配 cattive。"},
+{"id":"it_0014","category":"核心","word":"io","lang":"italian","meaning":"I","zh":"第一人稱單數說話者","ark":{"kind":"word","noSolo":false,"id":"0014","lesson":2,"index":4,"okDist":true,"avoid":[],"segments":[[[19,21]],[[0,2]],[[11,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"io","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Posso aiutare anch’io?","sentence1_en":"Can I help too?","sentence2":"Io ho chiamato prima.","sentence2_en":"I called earlier.","sentence3":"Vado prima io.","sentence3_en":"I’ll go first.","forms":["io","Io"],"tip":"Vado prima io. 把 io 放在最後，強調「我先」。anche 遇到 io 常省音成 anch’io「我也」。"},
+{"id":"it_0015","category":"核心","word":"tu","lang":"italian","meaning":"you","zh":"第二人稱單數受話者","ark":{"kind":"word","noSolo":false,"id":"0015","lesson":2,"index":5,"okDist":true,"avoid":[],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"tu","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu che cosa faresti?","sentence1_en":"What would you do?","sentence2":"Tu puoi farcela.","sentence2_en":"You can do it.","sentence3":"Tu avevi ragione.","sentence3_en":"You were right.","forms":["Tu"],"tip":"tu 指熟悉的一個人。動詞 faresti 已帶有「你」的意思，加 tu 能強調「換作你呢」。"},
+{"id":"it_0016","category":"基礎問候1","word":"come ti chiami","lang":"italian","meaning":"what is your name","zh":"詢問姓名","ark":{"kind":"fixed_formula","noSolo":false,"id":"0016","lesson":2,"index":6,"okDist":true,"avoid":[],"segments":[[[0,14]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"come ti chiami","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"Come ti chiami?","sentence1_en":"What is your name?","forms":["Come ti chiami"],"tip":"Come ti chiami? 問一個人的名字。回答用 Mi chiamo …，ti 換成 mi，動詞也改成第一人稱。"},
+{"id":"it_0017","category":"基礎問候1","word":"mio","lang":"italian","meaning":"my","zh":"說話者的所有關係","ark":{"kind":"word","noSolo":false,"id":"0017","lesson":2,"index":7,"okDist":true,"avoid":["0486"],"segments":[[[13,16]],[[3,6]],[[3,6]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mio","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Hai visto il mio zaino?","sentence1_en":"Have you seen my backpack?","sentence2":"Il mio telefono non funziona.","sentence2_en":"My phone is not working.","sentence3":"Il mio portafoglio è sparito.","sentence3_en":"My wallet is missing.","forms":["mio"],"tip":"「我的背包」說 il mio zaino。一般物品常保留冠詞，mio 也要和物品的性、數一致。"},
+{"id":"it_0018","category":"基礎問候1","word":"tuo","lang":"italian","meaning":"your","zh":"對方的所有／關聯","ark":{"kind":"word","noSolo":false,"id":"0018","lesson":2,"index":8,"okDist":true,"avoid":["0485"],"segments":[[[12,15]],[[28,31]],[[17,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"tuo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Questa è la tua borsa o la mia?","sentence1_en":"Is this your bag or mine?","sentence2":"Pensavo che questo fosse il tuo posto.","sentence2_en":"I thought this was your seat.","sentence3":"Vorrei sapere la tua opinione su questo.","sentence3_en":"I’d like your opinion on this.","forms":["tua","tuo"],"tip":"la tua borsa 和 il tuo posto 裡的所有詞跟物品一致。意見 opinione 是陰性，說 la tua opinione。"},
+{"id":"it_0019","category":"基礎問候1","word":"nome","lang":"italian","meaning":"name","zh":"人的姓名","ark":{"kind":"word","noSolo":false,"id":"0019","lesson":2,"index":9,"okDist":true,"avoid":["0022","2361"],"segments":[[[21,25]],[[22,26]],[[28,32]]],"cloze":[1,2,3],"unique":[1],"related":[],"tiles":[1,2,3],"speak":"nome","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Puoi ripetere il tuo nome?","sentence1_en":"Can you say your name again?","sentence2":"Come si scrive il tuo nome?","sentence2_en":"How do you spell your name?","sentence3":"Faccio fatica a ricordare i nomi.","sentence3_en":"I’m not good at remembering names.","forms":["nome","nomi"],"tip":"il nome 是單數，i nomi 是複數。問拼法可說 Come si scrive il tuo nome?，cognome 則指姓氏。"},
+{"id":"it_0020","category":"基礎問候1","word":"quanti anni hai","lang":"italian","meaning":"how old are you","zh":"詢問年齡","ark":{"kind":"fixed_formula","noSolo":false,"id":"0020","lesson":2,"index":10,"okDist":true,"avoid":[],"segments":[[[0,15]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"quanti anni hai","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"Quanti anni hai?","sentence1_en":"How old are you?","forms":["Quanti anni hai"],"tip":"Quanti anni hai? 用 avere 問年齡。anni 是陽性複數，搭配 quanti，回答用 Ho … anni."},
+{"id":"it_0021","category":"基礎問候1","word":"ho 10 anni","lang":"italian","meaning":"I'm 10 years old","zh":"表達自己的年齡","ark":{"kind":"fixed_formula","noSolo":false,"id":"0021","lesson":3,"index":1,"okDist":true,"avoid":[],"segments":[[[0,10]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"ho 10 anni","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"Ho 10 anni.","sentence1_en":"I’m 10 years old.","forms":["Ho 10 anni"],"tip":"Ho dieci anni. 用 ho 表達年齡。ho 的 h 不發音，寫的時候要保留，o 是「或者」。"},
+{"id":"it_0022","category":"基礎問候1","word":"come","lang":"italian","meaning":"how","zh":"詢問表達／發音／拼寫的方式","ark":{"kind":"word","noSolo":false,"id":"0022","lesson":3,"index":2,"okDist":true,"avoid":["0019"],"segments":[[[0,4]],[[0,4]],[[0,4]]],"cloze":[1,2,3],"unique":[1,2],"related":[],"tiles":[1,2,3],"speak":"come","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Come si dice questo?","sentence1_en":"How do I say this?","sentence2":"Come si pronuncia questa parola?","sentence2_en":"How do I pronounce this word?","sentence3":"Come si scrive il tuo nome?","sentence3_en":"How do I spell your name?","forms":["Come"],"tip":"Come si dice …? 是問某個東西怎麼說。把要問的字詞接在 dice 後面即可。"},
+{"id":"it_0023","category":"基礎問候1","word":"e","lang":"italian","meaning":"and","zh":"連接並列名詞的和","ark":{"kind":"word","noSolo":false,"id":"0023","lesson":3,"index":3,"okDist":true,"avoid":[],"segments":[[[20,21]],[[16,17]],[[9,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"e","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ho bisogno di acqua e cibo.","sentence1_en":"I need water and food.","sentence2":"Il mio telefono e il mio portafoglio sono spariti.","sentence2_en":"My phone and wallet are missing.","sentence3":"La porta e la finestra sono aperte.","sentence3_en":"The door and window are open.","forms":["e"],"tip":"acqua e cibo 裡 e 表示「和」。è 多了一個重音符號，意思就變成「是」。"},
+{"id":"it_0024","category":"基礎問候1","word":"o","lang":"italian","meaning":"or","zh":"選擇問句的或","ark":{"kind":"word","noSolo":false,"id":"0024","lesson":3,"index":4,"okDist":true,"avoid":[],"segments":[[[9,10]],[[11,12]],[[23,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"o","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Contanti o carta?","sentence1_en":"Cash or card?","sentence2":"Vuoi acqua o tè?","sentence2_en":"Do you want water or tea?","sentence3":"Devo andare a sinistra o a destra?","sentence3_en":"Should I go left or right?","forms":["o"],"tip":"Contanti o carta? 用 o 連接兩個選項。o 念起來和 ho 相同，但 ho 是「我有」。"},
+{"id":"it_0025","category":"基礎問候1","word":"signore","lang":"italian","meaning":"sir","zh":"禮貌稱呼成年男性","ark":{"kind":"address","noSolo":false,"id":"0025","lesson":3,"index":5,"okDist":true,"avoid":[],"segments":[[[0,7]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"signore","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"Signore!","sentence1_en":"Sir!","forms":["Signore"],"tip":"單獨稱呼用 signore。放在姓氏前通常去掉結尾的 e，如 signor Rossi。"},
+{"id":"it_0026","category":"基礎問候1","word":"signora","lang":"italian","meaning":"ma’am","zh":"禮貌稱呼成年女性","ark":{"kind":"address","noSolo":false,"id":"0026","lesson":3,"index":6,"okDist":true,"avoid":[],"segments":[[[0,7]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"signora","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"Signora!","sentence1_en":"Ma’am!","forms":["Signora"],"tip":"直接稱呼可說 Signora!放在姓氏前保留結尾的 a，如 signora Rossi。"},
+{"id":"it_0027","category":"核心動詞","word":"volere","lang":"italian","meaning":"want","zh":"想要物品","ark":{"kind":"word","noSolo":false,"id":"0027","lesson":3,"index":7,"okDist":true,"avoid":[],"segments":[[[6,10]],[[0,6]],[[0,4]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"volere","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Quale vuoi?","sentence1_en":"Which one do you want?","sentence2":"Voglio quello più piccolo.","sentence2_en":"I want the smaller one.","sentence3":"Vuoi anche questo?","sentence3_en":"Do you want this one too?","forms":["vuoi","Voglio","Vuoi"],"tip":"voglio 是「我想要」，問對方想要什麼用 vuoi。點餐時 vorrei 聽起來較客氣。"},
+{"id":"it_0028","category":"核心動詞","word":"avere bisogno di","lang":"italian","meaning":"need","zh":"需要某物／協助","ark":{"kind":"phrase","noSolo":false,"id":"0028","lesson":3,"index":8,"okDist":true,"avoid":["1759"],"segments":[[[0,13]],[[0,13]],[[0,18]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"avere bisogno di","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ho bisogno di più tempo.","sentence1_en":"I need more time.","sentence2":"Ho bisogno di un po’ di caffè per restare sveglio.","sentence2_en":"I need some coffee to stay awake.","sentence3":"Abbiamo bisogno di una chiave per aprire questo.","sentence3_en":"We need a key to open this.","forms":["Ho bisogno di","Abbiamo bisogno di"],"tip":"avere bisogno di 要保留 di。Ho bisogno di … 後面可以接名詞，也可以接動詞原形。"},
+{"id":"it_0029","category":"核心動詞","word":"pensare","lang":"italian","meaning":"think","zh":"思考／考慮","ark":{"kind":"word","noSolo":false,"id":"0029","lesson":3,"index":9,"okDist":true,"avoid":["2354","2654"],"segments":[[[24,31]],[[6,13]],[[11,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pensare","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ho bisogno di tempo per pensare.","sentence1_en":"I need time to think.","sentence2":"Fammi pensare un minuto.","sentence2_en":"Let me think for a minute.","sentence3":"Sto ancora pensando.","sentence3_en":"I’m still thinking.","forms":["pensare","pensando"],"tip":"pensare a 後面接想到的人或事。tempo per pensare 中的 per 表示用途，後面接原形。"},
+{"id":"it_0030","category":"核心問句詞","word":"potere","lang":"italian","meaning":"can","zh":"詢問許可的可以","ark":{"kind":"word","noSolo":false,"id":"0030","lesson":3,"index":10,"okDist":true,"avoid":["0531","0532","0559","1830"],"segments":[[[0,5]],[[0,5]],[[0,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"potere","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Posso lasciare questo qui?","sentence1_en":"Can I leave this here?","sentence2":"Posso usare questo tavolo?","sentence2_en":"Can I use this table?","sentence3":"Posso aspettare dentro?","sentence3_en":"Can I wait inside?","forms":["Posso"],"tip":"Posso …? 後面直接接原形。要先問能不能進去，可說 Posso entrare?","sense":"permission"},
+{"id":"it_0031","category":"核心問句詞","word":"non","lang":"italian","meaning":"not","zh":"用否定糾正物主、方向或地點的判斷","ark":{"kind":"word","noSolo":false,"id":"0031","lesson":4,"index":1,"okDist":true,"avoid":[],"segments":[[[7,10]],[[7,10]],[[12,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"non","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Questo non è mio.","sentence1_en":"This is not mine.","sentence2":"Quella non è la direzione giusta.","sentence2_en":"That’s not the right direction.","sentence3":"La stazione non è lì.","sentence3_en":"The train station is not there.","forms":["non"],"tip":"否定句裡用 non 放在動詞前，如 non è mio。單獨回答「不」才用 no。"},
+{"id":"it_0032","category":"基礎動作1","word":"mangiare","lang":"italian","meaning":"eat","zh":"吃東西","ark":{"kind":"word","noSolo":false,"id":"0032","lesson":4,"index":2,"okDist":true,"avoid":[],"segments":[[[5,13]],[[6,14]],[[13,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mangiare","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Devo mangiare qualcosa.","sentence1_en":"I need to eat something.","sentence2":"Posso mangiare questo?","sentence2_en":"Can I eat this?","sentence3":"Che cosa hai mangiato a pranzo?","sentence3_en":"What did you eat for lunch?","forms":["mangiare","mangiato"],"tip":"mangiare 的過去分詞是 mangiato。問對方吃過了沒，用 Hai mangiato?"},
+{"id":"it_0033","category":"基礎動作1","word":"bere","lang":"italian","meaning":"drink","zh":"喝飲料","ark":{"kind":"word","noSolo":false,"id":"0033","lesson":4,"index":3,"okDist":true,"avoid":["1809"],"segments":[[[10,14]],[[9,13]],[[4,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"bere","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Non posso bere questo. È troppo caldo.","sentence1_en":"I can’t drink this. It’s too hot.","sentence2":"Che cosa bevi di solito?","sentence2_en":"What do you usually drink?","sentence3":"Non bevo caffè di notte.","sentence3_en":"I don’t drink coffee at night.","forms":["bere","bevi","bevo"],"tip":"Non posso bere 裡的 posso 已表示人稱。bere 單獨變位時詞幹會變，如 io bevo「我喝」。"},
+{"id":"it_0034","category":"基礎動作1","word":"fare pipì","lang":"italian","meaning":"pee","zh":"小便","ark":{"kind":"phrase","noSolo":false,"id":"0034","lesson":4,"index":4,"okDist":true,"avoid":["0035","0867","0868"],"segments":[[[5,14]],[[4,14]],[[11,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"fare pipì","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Devo fare pipì.","sentence1_en":"I need to pee.","sentence2":"Hai fatto pipì prima di andare a letto?","sentence2_en":"Did you pee before bed?","sentence3":"Il cane ha fatto pipì sul pavimento.","sentence3_en":"The dog peed on the floor.","forms":["fare pipì","fatto pipì"],"tip":"fare pipì 是口語，pipì 的重音落在最後的 ì。想含蓄地說要上廁所可用 andare in bagno。","sense":"verb"},
+{"id":"it_0035","category":"基礎動作1","word":"fare la cacca","lang":"italian","meaning":"poop","zh":"大便","ark":{"kind":"phrase","noSolo":false,"id":"0035","lesson":4,"index":5,"okDist":true,"avoid":["0034","0867","0868"],"segments":[[[5,18]],[[15,29]],[[9,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"fare la cacca","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Devo fare la cacca.","sentence1_en":"I need to poop.","sentence2":"Il bebè ha già fatto la cacca?","sentence2_en":"Has the baby pooped yet?","sentence3":"Oggi hai fatto la cacca a scuola?","sentence3_en":"Did you poop at school today?","forms":["fare la cacca","fatto la cacca"],"tip":"fare la cacca 是家庭口語。跟 fare pipì 比較，這裡 cacca 前通常有 la。","sense":"verb"},
+{"id":"it_0036","category":"基礎動作1","word":"dormire","lang":"italian","meaning":"sleep","zh":"睡眠","ark":{"kind":"word","noSolo":false,"id":"0036","lesson":4,"index":6,"okDist":true,"avoid":["2075","2099"],"segments":[[[4,11]],[[20,27]],[[3,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dormire","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Hai dormito bene?","sentence1_en":"Did you sleep well?","sentence2":"Non sono riuscito a dormire ieri notte.","sentence2_en":"I couldn’t sleep last night.","sentence3":"Ho dormito sul divano.","sentence3_en":"I slept on the sofa.","forms":["dormito","dormire"],"tip":"dormire 是「睡覺」，「我睡」是 dormo。想說「睡得好」用 dormire bene。"},
+{"id":"it_0037","category":"基礎名詞1","word":"acqua","lang":"italian","meaning":"water","zh":"水（液體）","ark":{"kind":"word","noSolo":false,"id":"0037","lesson":4,"index":7,"okDist":true,"avoid":["1914","2735","2781"],"segments":[[[21,26]],[[6,11]],[[4,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"acqua","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Posso avere un po’ d’acqua?","sentence1_en":"Can I have some water?","sentence2":"Quest’acqua è potabile?","sentence2_en":"Is this water safe to drink?","sentence3":"C’è acqua per terra.","sentence3_en":"There is water on the floor.","forms":["acqua"],"tip":"acqua 是陰性。定冠詞省音成 l’acqua。un bicchiere d’acqua 是一杯水，di 也要省音。"},
+{"id":"it_0038","category":"基礎名詞1","word":"caldo","lang":"italian","meaning":"hot","zh":"物體／液體燙熱","ark":{"kind":"word","noSolo":false,"id":"0038","lesson":4,"index":8,"okDist":true,"avoid":["0039","0815","0817"],"segments":[[[20,25]],[[30,35]],[[23,28]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"caldo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"La padella è ancora calda.","sentence1_en":"The pan is still hot.","sentence2":"L’acqua della doccia è troppo calda.","sentence2_en":"The shower water is too hot.","sentence3":"Attenzione. La tazza è calda.","sentence3_en":"Be careful. The cup is hot.","forms":["calda"],"tip":"說咖啡很熱用 Il caffè è caldo. 說自己覺得熱則用 Ho caldo."},
+{"id":"it_0039","category":"基礎名詞1","word":"freddo","lang":"italian","meaning":"cold","zh":"飲食或接觸時，東西的溫度低、摸起來或吃起來冷","ark":{"kind":"word","noSolo":false,"id":"0039","lesson":4,"index":9,"okDist":true,"avoid":["0038","0301","0815","0817"],"segments":[[[27,33]],[[34,40]],[[28,34]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"freddo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Posso avere un po’ d’acqua fredda?","sentence1_en":"Could I have some cold water?","sentence2":"Mettiti i calzini, il pavimento è freddo.","sentence2_en":"Put some socks on. The floor’s cold.","sentence3":"Aspetta, al centro è ancora freddo.","sentence3_en":"Wait, this is still cold in the middle.","forms":["fredda","freddo"],"tip":"說水很冰用 acqua fredda。人感到冷則說 Ho freddo.，男女說話都用 freddo。","sense":"temperature"},
+{"id":"it_0040","category":"基礎名詞1","word":"caffè","lang":"italian","meaning":"coffee","zh":"咖啡","ark":{"kind":"word","noSolo":false,"id":"0040","lesson":4,"index":10,"okDist":true,"avoid":["0341"],"segments":[[[3,8]],[[9,14]],[[18,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"caffè","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Il caffè è troppo amaro.","sentence1_en":"The coffee is too bitter.","sentence2":"Vuoi del caffè?","sentence2_en":"Would you like some coffee?","sentence3":"Ho rovesciato del caffè sulla mia camicia.","sentence3_en":"I spilled coffee on my shirt.","forms":["caffè"],"tip":"caffè 最後的 è 有重音。點一杯說 un caffè，兩杯說 due caffè，詞尾不變。"},
+{"id":"it_0041","category":"基礎名詞1","word":"tè","lang":"italian","meaning":"tea","zh":"茶","ark":{"kind":"word","noSolo":false,"id":"0041","lesson":5,"index":1,"okDist":true,"avoid":[],"segments":[[[3,5]],[[17,19]],[[15,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"tè","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il tè è caldo.","sentence1_en":"The tea is hot.","sentence2":"Ho preparato del tè per tutti.","sentence2_en":"I made some tea for everyone.","sentence3":"C’è ancora del tè nella teiera.","sentence3_en":"There’s still some tea in the pot.","forms":["tè"],"tip":"tè 是飲料，重音要保留。un tè 和 due tè 的名詞拼法相同。"},
+{"id":"it_0042","category":"基礎名詞1","word":"questo","lang":"italian","meaning":"this","zh":"指稱眼前／近處事物的這個","ark":{"kind":"word","noSolo":false,"id":"0042","lesson":5,"index":2,"okDist":true,"avoid":[],"segments":[[[14,20]],[[7,13]],[[19,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"questo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Posso provare questo?","sentence1_en":"Can I try this one?","sentence2":"Prendo questo.","sentence2_en":"I’ll take this one.","sentence3":"Che cosa significa questo?","sentence3_en":"What does this mean?","forms":["questo"],"tip":"指眼前的東西可以單獨說 questo。知道物件名稱後要配合性別，例如 questo libro、questa borsa。"},
+{"id":"it_0043","category":"基礎名詞1","word":"quel","lang":"italian","meaning":"that","zh":"修飾名詞的那個","ark":{"kind":"word","noSolo":false,"id":"0043","lesson":5,"index":3,"okDist":true,"avoid":[],"segments":[[[0,4]],[[0,4]],[[0,6]]],"cloze":[1,2],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"quel","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Quel biglietto è tuo?","sentence1_en":"Is that ticket yours?","sentence2":"Quel telefono è mio.","sentence2_en":"That phone is mine.","sentence3":"Quell’edificio è sicuro?","sentence3_en":"Is that building safe?","forms":["Quel","Quell’"],"tip":"quel、quello、quell’ 要看後面名詞的開頭。比較 quel libro、quello zaino、quell’amico。"},
+{"id":"it_0044","category":"基礎名詞1","word":"questi","lang":"italian","meaning":"these","zh":"指說話者這邊的多個東西","ark":{"kind":"word","noSolo":false,"id":"0044","lesson":5,"index":4,"okDist":true,"avoid":[],"segments":[[[0,6]],[[0,6]],[[23,29]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"questi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Queste due paia di scarpe sono entrambe mie.","sentence1_en":"These two pairs of shoes are both mine.","sentence2":"Questi bicchieri sono tutti puliti?","sentence2_en":"Are all these cups clean?","sentence3":"Mi servono tutte e due queste borse.","sentence3_en":"I need both of these bags.","forms":["Queste","Questi","queste"],"tip":"questi 後接陽性複數，queste 後接陰性複數，例如 questi libri、queste chiavi。"},
+{"id":"it_0045","category":"基礎名詞1","word":"quei","lang":"italian","meaning":"those","zh":"指不在說話者身邊的多個東西","ark":{"kind":"word","noSolo":false,"id":"0045","lesson":5,"index":5,"okDist":true,"avoid":[],"segments":[[[0,4]],[[9,15]],[[24,30]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"quei","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Quei due posti sono liberi tutti e due?","sentence1_en":"Are both of those seats free?","sentence2":"Mi passi quegli asciugamani?","sentence2_en":"Could you pass me those towels?","sentence3":"Non arrivo a nessuna di quelle scatole.","sentence3_en":"I can’t reach any of those boxes.","forms":["Quei","quegli","quelle"],"tip":"陽性複數有 quei 和 quegli，例如 quei libri、quegli amici。陰性複數用 quelle。"},
+{"id":"it_0046","category":"基礎名詞1","word":"un","lang":"italian","meaning":"one","zh":"數量一","ark":{"kind":"word","noSolo":false,"id":"0046","lesson":5,"index":6,"okDist":true,"avoid":[],"segments":[[[14,16]],[[26,28]],[[16,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"un","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Mi serve solo un biglietto.","sentence1_en":"I only need one ticket.","sentence2":"In questa camera c’è solo un letto.","sentence2_en":"There’s only one bed in this room.","sentence3":"Proviamo ancora una volta.","sentence3_en":"Let’s try one more time.","forms":["un","una"],"tip":"單獨數一說 uno。比較 un libro、uno zaino、una casa 和 un’amica，注意陰性省音才留下撇號。"},
+{"id":"it_0047","category":"基礎名詞1","word":"due","lang":"italian","meaning":"two","zh":"數量二","ark":{"kind":"word","noSolo":false,"id":"0047","lesson":5,"index":7,"okDist":true,"avoid":[],"segments":[[[12,15]],[[11,14]],[[17,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"due","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Posso avere due caffè?","sentence1_en":"Can I get two coffees?","sentence2":"Aspetto da due ore.","sentence2_en":"I’ve been waiting for two hours.","sentence3":"Ci servono altre due sedie.","sentence3_en":"We need two more chairs.","forms":["due"],"tip":"把 due 加在 venti 後，22 寫作 ventidue。十位和個位連寫，中間不用 e。"},
+{"id":"it_0048","category":"基礎名詞1","word":"tre","lang":"italian","meaning":"three","zh":"數量三","ark":{"kind":"word","noSolo":false,"id":"0048","lesson":5,"index":8,"okDist":true,"avoid":[],"segments":[[[19,22]],[[3,6]],[[21,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"tre","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il treno parte tra tre minuti.","sentence1_en":"The train leaves in three minutes.","sentence2":"Ho tre chiamate perse.","sentence2_en":"I have three missed calls.","sentence3":"Siamo rimasti lì per tre notti.","sentence3_en":"We stayed there for three nights.","forms":["tre"],"tip":"把 tre 加在 venti 後，23 寫作 ventitré。tre 單獨寫沒有重音符號，合成數字結尾的 -tré 要加。"},
+{"id":"it_0049","category":"基礎名詞1","word":"quello","lang":"italian","meaning":"it","zh":"回指／指認談論中的物品","ark":{"kind":"word","noSolo":false,"id":"0049","lesson":5,"index":9,"okDist":true,"avoid":["2788"],"segments":[[[10,16]],[[0,6]],[[0,6]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"quello","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Che cos’è quello?","sentence1_en":"What is it?","sentence2":"Quello è tuo?","sentence2_en":"Is it yours?","sentence3":"Quello è rotto?","sentence3_en":"Is it broken?","forms":["quello","Quello"],"tip":"你們已經在談同一樣東西，接下來用 quello 指回它，就不用再說一次物品名稱。"},
+{"id":"it_0050","category":"基礎名詞1","word":"uovo","lang":"italian","meaning":"egg","zh":"食用雞蛋","ark":{"kind":"word","noSolo":false,"id":"0050","lesson":5,"index":10,"okDist":true,"avoid":[],"segments":[[[25,29]],[[2,6]],[[15,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"uovo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Quanto devono bollire le uova?","sentence1_en":"How long should I boil the eggs?","sentence2":"L’uovo è ancora crudo.","sentence2_en":"The egg is still raw.","sentence3":"Mi è caduto un uovo per terra.","sentence3_en":"I dropped an egg on the floor.","forms":["uova","uovo"],"tip":"一顆是 l’uovo，單數陽性。複數卻是 le uova，改成陰性，例句裡的 devono 也跟著用複數。"},
+{"id":"it_0051","category":"基礎名詞1","word":"pane","lang":"italian","meaning":"bread","zh":"麵包","ark":{"kind":"word","noSolo":false,"id":"0051","lesson":6,"index":1,"okDist":true,"avoid":["1821","2604"],"segments":[[[3,7]],[[17,21]],[[16,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pane","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il pane è duro.","sentence1_en":"The bread is hard.","sentence2":"Puoi tagliare il pane?","sentence2_en":"Can you cut the bread?","sentence3":"Ho comprato del pane stamattina.","sentence3_en":"I bought some bread this morning.","forms":["pane"],"tip":"il pane 是陽性單數，形容它硬用 duro。說一片麵包則用 una fetta di pane。"},
+{"id":"it_0052","category":"基礎名詞1","word":"latte","lang":"italian","meaning":"milk","zh":"牛奶","ark":{"kind":"word","noSolo":false,"id":"0052","lesson":6,"index":2,"okDist":true,"avoid":["2603"],"segments":[[[24,29]],[[9,14]],[[24,29]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"latte","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Puoi versarmi un po’ di latte?","sentence1_en":"Can you pour me some milk?","sentence2":"Vuoi del latte nel caffè?","sentence2_en":"Do you want milk in your coffee?","sentence3":"Dobbiamo comprare altro latte.","sentence3_en":"We need to buy more milk.","forms":["latte"],"tip":"latte 是陽性，說 il latte。un po’ di latte 是一點牛奶，po’ 由 poco 縮短，結尾保留撇號。"},
+{"id":"it_0053","category":"基礎名詞1","word":"quattro","lang":"italian","meaning":"four","zh":"數量四","ark":{"kind":"word","noSolo":false,"id":"0053","lesson":6,"index":3,"okDist":true,"avoid":[],"segments":[[[9,16]],[[18,25]],[[26,33]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"quattro","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ci porta quattro piattini, per favore?","sentence1_en":"Could we have four small plates?","sentence2":"Il nostro cane ha quattro anni.","sentence2_en":"Our dog is four years old.","sentence3":"Da qui alla stazione sono quattro chilometri.","sentence3_en":"It’s four kilometers from here to the station.","forms":["quattro"],"tip":"把 quattro 加在 venti 後，24 寫作 ventiquattro。十位和個位連寫，中間不用 e。"},
+{"id":"it_0054","category":"基礎名詞1","word":"cinque","lang":"italian","meaning":"five","zh":"數量五","ark":{"kind":"word","noSolo":false,"id":"0054","lesson":6,"index":4,"okDist":true,"avoid":[],"segments":[[[11,17]],[[21,27]],[[10,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cinque","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Puoi darmi cinque minuti?","sentence1_en":"Can you give me five minutes?","sentence2":"L’autobus passa ogni cinque minuti.","sentence2_en":"The bus comes every five minutes.","sentence3":"Ho pagato cinque dollari per questo.","sentence3_en":"I paid five dollars for this.","forms":["cinque"],"tip":"把 cinque 加在 venti 後，25 寫作 venticinque。十位和個位連寫，中間不用 e。"},
+{"id":"it_0055","category":"基礎名詞1","word":"sei","lang":"italian","meaning":"six","zh":"數量六","ark":{"kind":"word","noSolo":false,"id":"0055","lesson":6,"index":5,"okDist":true,"avoid":[],"segments":[[[16,19]],[[8,11]],[[13,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sei","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Mi sveglio alle sei.","sentence1_en":"I wake up at six.","sentence2":"Ci sono sei persone in fila.","sentence2_en":"There are six people in line.","sentence3":"Ci stiamo in sei a questo tavolo?","sentence3_en":"Can we fit six people at this table?","forms":["sei"],"tip":"把 sei 加在 venti 後，26 寫作 ventisei。十位和個位連寫，中間不用 e。"},
+{"id":"it_0056","category":"基礎名詞1","word":"letto","lang":"italian","meaning":"bed","zh":"睡床","ark":{"kind":"word","noSolo":false,"id":"0056","lesson":6,"index":6,"okDist":true,"avoid":["0785"],"segments":[[[14,19]],[[28,33]],[[21,26]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"letto","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Sono ancora a letto.","sentence1_en":"I’m still in bed.","sentence2":"Ho lasciato il telefono sul letto.","sentence2_en":"I left my phone on the bed.","sentence3":"Possiamo spostare il letto più vicino al muro?","sentence3_en":"Can we move the bed closer to the wall?","forms":["letto"],"tip":"sul letto 中的 sul 是 su 和 il 的合寫形式。"},
+{"id":"it_0057","category":"基礎名詞1","word":"sognare","lang":"italian","meaning":"dream","zh":"睡著時作夢（動詞）","ark":{"kind":"word","noSolo":false,"id":"0057","lesson":6,"index":7,"okDist":true,"avoid":["0058"],"segments":[[[12,19]],[[21,28]],[[3,10]]],"cloze":[1],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sognare","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Stanotte ho sognato che c’era un orso in cucina.","sentence1_en":"I dreamed there was a bear in our kitchen last night.","sentence2":"Capita anche a te di sognare il lavoro?","sentence2_en":"Do you ever dream about work too?","sentence3":"Ho sognato di aver lasciato il telefono sul treno.","sentence3_en":"I dreamed I’d left my phone on the train.","forms":["sognato","sognare"],"tip":"sognare 後可直接接夢到的對象。敘述夢裡發生的事則可說 Ho sognato che …。","sense":"in sleep"},
+{"id":"it_0058","category":"基礎名詞1","word":"sogno","lang":"italian","meaning":"dream","zh":"夢想／人生願望","ark":{"kind":"word","noSolo":false,"id":"0058","lesson":6,"index":8,"okDist":true,"avoid":["0057"],"segments":[[[22,27]],[[41,46]],[[3,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sogno","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"È sempre stato il mio sogno.","sentence1_en":"That has always been my dream.","sentence2":"Sto ancora lavorando per realizzare quel sogno.","sentence2_en":"I’m still working toward that dream.","sentence3":"Il sogno si è finalmente avverato.","sentence3_en":"The dream finally came true.","forms":["sogno"],"tip":"il mio sogno 是我的夢想。說實現夢想常搭配 realizzare un sogno。","sense":"ambition"},
+{"id":"it_0059","category":"基礎名詞1","word":"carta igienica","lang":"italian","meaning":"toilet paper","zh":"衛生紙","ark":{"kind":"phrase","noSolo":false,"id":"0059","lesson":6,"index":9,"okDist":true,"avoid":[],"segments":[[[9,23]],[[12,26]],[[17,31]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"carta igienica","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Dov’è la carta igienica?","sentence1_en":"Where is the toilet paper?","sentence2":"È finita la carta igienica.","sentence2_en":"We’re out of toilet paper.","sentence3":"C’è un rotolo di carta igienica di scorta sotto il lavandino.","sentence3_en":"There’s an extra roll of toilet paper under the sink.","forms":["carta igienica"],"tip":"la carta igienica 中的 la 是陰性單數冠詞。"},
+{"id":"it_0060","category":"基礎名詞1","word":"soldi","lang":"italian","meaning":"money","zh":"金錢","ark":{"kind":"word","noSolo":false,"id":"0060","lesson":6,"index":10,"okDist":true,"avoid":["1957"],"segments":[[[18,23]],[[31,36]],[[17,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"soldi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Non ho abbastanza soldi.","sentence1_en":"I don’t have enough money.","sentence2":"Oggi non ho portato così tanti soldi.","sentence2_en":"I didn’t bring that much money today.","sentence3":"Sto risparmiando soldi per un viaggio.","sentence3_en":"I’m saving money for a trip.","forms":["soldi"],"tip":"soldi 說錢時通常用複數，搭配 i 或 tanti。比較 Ho soldi 和 Non ho soldi。"},
+{"id":"it_0061","category":"基礎名詞1","word":"risparmiare","lang":"italian","meaning":"save","zh":"儲蓄金錢","ark":{"kind":"word","noSolo":false,"id":"0061","lesson":7,"index":1,"okDist":true,"avoid":["0567","0738"],"segments":[[[4,16]],[[9,20]],[[14,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"risparmiare","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Sto risparmiando per questo da mesi.","sentence1_en":"I’ve been saving for this for months.","sentence2":"Dovremmo risparmiare un po’ di soldi per più avanti.","sentence2_en":"We should save some money for later.","sentence3":"Finalmente ho risparmiato abbastanza per comprarlo.","sentence3_en":"I finally saved enough to buy it.","forms":["risparmiando","risparmiare","risparmiato"],"tip":"risparmiare soldi 是存錢。Sto risparmiando … da mesi 表示從幾個月前開始，現在還在存。","sense":"money"},
+{"id":"it_0062","category":"基礎名詞1","word":"sette","lang":"italian","meaning":"seven","zh":"數量七","ark":{"kind":"word","noSolo":false,"id":"0062","lesson":7,"index":2,"okDist":true,"avoid":[],"segments":[[[25,30]],[[10,15]],[[10,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sette","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Solo la spedizione costa sette dollari?","sentence1_en":"Is shipping alone seven dollars?","sentence2":"Ho lavato sette camicie.","sentence2_en":"I washed seven shirts.","sentence3":"Ho ancora sette messaggi a cui rispondere.","sentence3_en":"I still have seven messages to answer.","forms":["sette"],"tip":"把 sette 加在 venti 後，27 寫作 ventisette。十位和個位連寫，中間不用 e。"},
+{"id":"it_0063","category":"基礎名詞1","word":"otto","lang":"italian","meaning":"eight","zh":"數量八","ark":{"kind":"word","noSolo":false,"id":"0063","lesson":7,"index":3,"okDist":true,"avoid":[],"segments":[[[21,25]],[[7,11]],[[23,27]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"otto","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il negozio apre alle otto.","sentence1_en":"The store opens at eight.","sentence2":"Lavoro otto ore al giorno.","sentence2_en":"I work eight hours a day.","sentence3":"La stanza può ospitare otto persone.","sentence3_en":"The room can hold eight people.","forms":["otto"],"tip":"把 otto 加在 venti 後，28 寫作 ventotto，遇到 otto 先去掉 venti 最後的 i。"},
+{"id":"it_0064","category":"基礎名詞1","word":"nove","lang":"italian","meaning":"nine","zh":"數量九","ark":{"kind":"word","noSolo":false,"id":"0064","lesson":7,"index":4,"okDist":true,"avoid":[],"segments":[[[3,7]],[[8,12]],[[12,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"nove","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ho nove chiamate perse.","sentence1_en":"I’ve got nine missed calls.","sentence2":"Ci sono nove nomi sulla lista.","sentence2_en":"There are nine names on the list.","sentence3":"Ho stampato nove copie.","sentence3_en":"I printed nine copies.","forms":["nove"],"tip":"把 nove 加在 venti 後，29 寫作 ventinove。十位和個位連寫，中間不用 e。"},
+{"id":"it_0065","category":"基礎名詞1","word":"zero","lang":"italian","meaning":"zero","zh":"數量零","ark":{"kind":"word","noSolo":false,"id":"0065","lesson":7,"index":5,"okDist":true,"avoid":[],"segments":[[[22,26]],[[22,26]],[[25,29]]],"cloze":[1,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"zero","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il timer è arrivato a zero.","sentence1_en":"The timer reached zero.","sentence2":"Il punteggio è ancora zero a zero.","sentence2_en":"The score is still zero to zero.","sentence3":"La temperatura è scesa a zero.","sentence3_en":"The temperature dropped to zero.","forms":["zero"],"tip":"zero 的複數是 zeri。要說一千有三個零，可以把零當名詞說 tre zeri。"},
+{"id":"it_0066","category":"數量限制","word":"almeno","lang":"italian","meaning":"at least","zh":"至少","ark":{"kind":"word","noSolo":false,"id":"0066","lesson":7,"index":6,"okDist":true,"avoid":[],"segments":[[[12,18]],[[14,20]],[[17,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"almeno","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ci vorranno almeno dieci minuti.","sentence1_en":"It’ll take at least ten minutes.","sentence2":"Bisogna avere almeno diciotto anni per entrare.","sentence2_en":"You have to be at least eighteen to enter.","sentence3":"L’ho controllato almeno tre volte.","sentence3_en":"I’ve checked it at least three times.","forms":["almeno"],"tip":"「almeno ＋ 數字」劃出下限。說至少三個，拿三個就夠了，四個也可以。"},
+{"id":"it_0067","category":"數量限制","word":"minimo","lang":"italian","meaning":"minimum","zh":"最低限度／最低數額","ark":{"kind":"word","noSolo":false,"id":"0067","lesson":7,"index":7,"okDist":true,"avoid":[],"segments":[[[10,16]],[[21,27]],[[16,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"minimo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il numero minimo di giocatori è due.","sentence1_en":"The minimum number of players is two.","sentence2":"C’è una consumazione minima in questo ristorante?","sentence2_en":"Is there a minimum spend at this restaurant?","sentence3":"La consumazione minima è di 200 dollari a persona.","sentence3_en":"The minimum spend is $200 per person.","forms":["minimo","minima"],"tip":"說最低消費或最低門檻用 minimo。給對方一個數字，告訴他「至少要這麼多」可用 almeno。"},
+{"id":"it_0068","category":"數量限制","word":"massimo","lang":"italian","meaning":"maximum","zh":"最高限度","ark":{"kind":"word","noSolo":false,"id":"0068","lesson":7,"index":8,"okDist":true,"avoid":[],"segments":[[[20,27]],[[31,38]],[[16,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"massimo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Possiamo restare al massimo 90 minuti.","sentence1_en":"We can stay for a maximum of 90 minutes.","sentence2":"L’ascensore può trasportare al massimo dieci persone.","sentence2_en":"The elevator can carry a maximum of ten people.","sentence3":"Anche al volume massimo, riesco a malapena a sentirlo.","sentence3_en":"Even at maximum volume, I can barely hear it.","forms":["massimo"],"tip":"看到 massimo 要找的是上限。標示最多五人，五人剛好可以，第六個人就超過了。"},
+{"id":"it_0069","category":"副詞","word":"troppo","lang":"italian","meaning":"too","zh":"超過合適程度的太","ark":{"kind":"word","noSolo":false,"id":"0069","lesson":7,"index":9,"okDist":true,"avoid":[],"segments":[[[18,24]],[[16,22]],[[15,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"troppo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il caffè è ancora troppo caldo.","sentence1_en":"The coffee is still too hot.","sentence2":"Ci sta mettendo troppo.","sentence2_en":"This is taking too long.","sentence3":"Siamo arrivati troppo tardi.","sentence3_en":"We got there too late.","forms":["troppo"],"tip":"一杯咖啡很燙還是能喝，燙到喝不了才是 troppo 的語氣。只想加強程度可用 molto。"},
+{"id":"it_0070","category":"副詞","word":"molto","lang":"italian","meaning":"very","zh":"很／非常","ark":{"kind":"word","noSolo":false,"id":"0070","lesson":7,"index":10,"okDist":true,"avoid":[],"segments":[[[16,21]],[[5,10]],[[2,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"molto","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Questa stanza è molto silenziosa.","sentence1_en":"This room is very quiet.","sentence2":"Sono molto impegnato questa settimana.","sentence2_en":"I’m very busy this week.","sentence3":"È molto lontano da qui.","sentence3_en":"It’s very far from here.","forms":["molto"],"tip":"molto 加強程度，本身沒有「超過可以接受的程度」這層意思。說太過頭可用 troppo。"},
+{"id":"it_0071","category":"基礎狀態1-描述自己","word":"contento","lang":"italian","meaning":"happy","zh":"自己高興、看得出別人開心","ark":{"kind":"word","noSolo":false,"id":"0071","lesson":8,"index":1,"okDist":true,"avoid":["1234","1235","1236","1238","1240"],"segments":[[[5,13]],[[10,18]],[[9,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"contento","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Sono contento di sentirlo.","sentence1_en":"I’m happy to hear that.","sentence2":"Mi sembri contento. Ti hanno dato il giorno libero?","sentence2_en":"You look happy. Did you get the day off?","sentence3":"Ero così contento di aver ritrovato quella foto.","sentence3_en":"Finding that photo made me so happy.","forms":["contento"],"tip":"Sono contento. 是男性說我很高興。女性用 contenta，說為某人開心可以接 per te。"},
+{"id":"it_0072","category":"基礎狀態1-描述自己","word":"sorridere","lang":"italian","meaning":"smile","zh":"因為高興等原因而微笑","ark":{"kind":"word","noSolo":false,"id":"0072","lesson":8,"index":2,"okDist":true,"avoid":[],"segments":[[[7,14]],[[25,34]],[[7,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sorridere","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Perché sorridi?","sentence1_en":"Why are you smiling?","sentence2":"Non posso fare a meno di sorridere quando vedo questa foto.","sentence2_en":"I can’t help smiling when I see this photo.","sentence3":"Tutti, sorridete!","sentence3_en":"Everyone, smile!","forms":["sorridi","sorridere","sorridete"],"tip":"sorridere 是微笑。你在微笑用 sorridi，我在微笑用 sorrido。Perché sorridi? 能省略主詞 tu。"},
+{"id":"it_0073","category":"基礎狀態1-描述自己","word":"triste","lang":"italian","meaning":"sad","zh":"難過／令人難過","ark":{"kind":"word","noSolo":false,"id":"0073","lesson":8,"index":3,"okDist":true,"avoid":[],"segments":[[[12,18]],[[22,28]],[[24,30]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"triste","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Oggi sembri triste. Stai bene?","sentence1_en":"You look sad today. Are you alright?","sentence2":"La notizia mi ha reso triste.","sentence2_en":"The news made me sad.","sentence3":"Quel finale era davvero triste.","sentence3_en":"That ending was really sad.","forms":["triste"],"tip":"davvero triste 在 triste 前加 davvero「真的」。"},
+{"id":"it_0074","category":"基礎狀態1-描述自己","word":"piangere","lang":"italian","meaning":"cry","zh":"哭泣","ark":{"kind":"word","noSolo":false,"id":"0074","lesson":8,"index":4,"okDist":true,"avoid":[],"segments":[[[29,37]],[[12,20]],[[9,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"piangere","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il bambino ha ricominciato a piangere.","sentence1_en":"The baby started crying again.","sentence2":"Mi viene da piangere proprio adesso.","sentence2_en":"I feel like crying right now.","sentence3":"Ho quasi pianto quando l’ho sentito.","sentence3_en":"I almost cried when I heard that.","forms":["piangere","pianto"],"tip":"ricominciare a piangere 是又哭起來。例句的 ha ricominciato 說明已經開始，後面用 a 接原形。"},
+{"id":"it_0075","category":"基礎狀態1-描述自己","word":"arrabbiato","lang":"italian","meaning":"angry","zh":"生氣","ark":{"kind":"word","noSolo":false,"id":"0075","lesson":8,"index":5,"okDist":true,"avoid":[],"segments":[[[12,22]],[[13,23]],[[7,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"arrabbiato","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Sono ancora arrabbiato per quello che ha detto.","sentence1_en":"I’m still angry about what he said.","sentence2":"Sono davvero arrabbiato per quell’atteggiamento.","sentence2_en":"That attitude really makes me angry.","sentence3":"Sembri arrabbiato. Cos’è successo?","sentence3_en":"You look angry. What happened?","forms":["arrabbiato"],"tip":"Sono ancora arrabbiato. 裡 ancora 表示還在氣。女性改說 arrabbiata，跟誰生氣常用 con。"},
+{"id":"it_0076","category":"基礎狀態1-描述自己","word":"fame","lang":"italian","meaning":"hungry","zh":"飢餓","ark":{"kind":"noun_in_construction","noSolo":true,"id":"0076","lesson":8,"index":6,"okDist":false,"avoid":[],"segments":[[[15,19]],[[4,8]],[[14,18]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"fame","modes":["definition","matching","blank","sentenceTiles"],"multi":false},"sentence1":"Mi sta venendo fame.","sentence1_en":"I’m getting hungry.","sentence2":"Hai fame?","sentence2_en":"Are you hungry?","sentence3":"Non ho ancora fame.","sentence3_en":"I’m not hungry yet.","forms":["fame"],"tip":"餓了說 Ho fame.，用 avere 搭配名詞。Mi sta venendo fame. 是「我開始餓了」。"},
+{"id":"it_0077","category":"基礎狀態1-描述自己","word":"sete","lang":"italian","meaning":"thirsty","zh":"口渴","ark":{"kind":"noun_in_construction","noSolo":true,"id":"0077","lesson":8,"index":7,"okDist":false,"avoid":[],"segments":[[[3,7]],[[39,43]],[[6,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sete","modes":["definition","matching","blank","sentenceTiles"],"multi":false},"sentence1":"Ho sete. C’è dell’acqua?","sentence1_en":"I’m thirsty. Is there any water?","sentence2":"È troppo salato. Mi sta facendo venire sete.","sentence2_en":"This is too salty. It’s making me thirsty.","sentence3":"Avevo sete dopo aver corso.","sentence3_en":"I was thirsty after running.","forms":["sete"],"tip":"口渴用 avere sete，說「我渴了」是 Ho sete. 很渴可用 Ho molta sete."},
+{"id":"it_0078","category":"核心問句詞","word":"cosa","lang":"italian","meaning":"what","zh":"詢問事物／行動的什麼","ark":{"kind":"word","noSolo":false,"id":"0078","lesson":8,"index":8,"okDist":true,"avoid":["0552"],"segments":[[[0,4]],[[0,4]],[[0,4]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cosa","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Cosa stai facendo?","sentence1_en":"What are you doing?","sentence2":"Cosa hai detto?","sentence2_en":"What did you say?","sentence3":"Cosa dovrei fare?","sentence3_en":"What should I do?","forms":["Cosa"],"tip":"cosa 問事情或內容。若你已經把兩個選項擺出來讓人選，可改用 quale 問「哪一個」。"},
+{"id":"it_0079","category":"核心問句詞","word":"essere","lang":"italian","meaning":"be","zh":"人在某處的be","ark":{"kind":"word","noSolo":false,"id":"0079","lesson":8,"index":9,"okDist":true,"avoid":[],"segments":[[[0,4]],[[13,19]],[[4,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"essere","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Sarò a casa stasera.","sentence1_en":"I’ll be home tonight.","sentence2":"Dovrebbe già essere qui.","sentence2_en":"He should be here by now.","sentence3":"Dov’eri ieri?","sentence3_en":"Where were you yesterday?","forms":["Sarò","essere","eri"],"tip":"Sono a casa. 是我在家，Sarò a casa. 是我到時會在家。sarò 最後的 ò 有重音。"},
+{"id":"it_0080","category":"核心問句詞","word":"dove","lang":"italian","meaning":"where","zh":"詢問地點","ark":{"kind":"word","noSolo":false,"id":"0080","lesson":8,"index":10,"okDist":true,"avoid":[],"segments":[[[0,4]],[[0,4]],[[0,4]]],"cloze":[1,2],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dove","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Dove sono?","sentence1_en":"Where am I?","sentence2":"Dove posso riempire la mia borraccia?","sentence2_en":"Where can I refill my water bottle?","sentence3":"Dov’è il bagno?","sentence3_en":"Where is the toilet?","forms":["Dove","Dov’"],"tip":"用 dove 等對方回答地點。要問的是出發地或來處，還得留意表示「從」的 da。"},
+{"id":"it_0081","category":"核心問句詞","word":"venire","lang":"italian","meaning":"come","zh":"來／來到說話者的所在","ark":{"kind":"word","noSolo":false,"id":"0081","lesson":9,"index":1,"okDist":true,"avoid":["0627","2487"],"segments":[[[10,15]],[[5,11]],[[18,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"venire","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"A che ora vieni?","sentence1_en":"What time are you coming?","sentence2":"Sono venuto qui in autobus.","sentence2_en":"I came here by bus.","sentence3":"Grazie per essere venuto.","sentence3_en":"Thanks for coming.","forms":["vieni","venuto"],"tip":"Sono venuto 把 essere 的形式 sono 和 venire 的過去分詞 venuto 放在一起。"},
+{"id":"it_0082","category":"核心問句詞","word":"da","lang":"italian","meaning":"from","zh":"從某處而來的來源","ark":{"kind":"word","noSolo":false,"id":"0082","lesson":9,"index":2,"okDist":true,"avoid":["0659"],"segments":[[[19,24]],[[24,27]],[[23,28]]],"cloze":[2],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"da","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Vieni direttamente dall’ufficio?","sentence1_en":"Did you come straight from the office?","sentence2":"Questi biscotti vengono dal forno qui accanto.","sentence2_en":"These cookies are from the bakery next door.","sentence3":"Questo formaggio viene dall’Italia.","sentence3_en":"This cheese came from Italy.","forms":["dall’","dal"],"tip":"說旅程時，da 標出從哪裡出發。把起點和要去的地方分開看，你就知道它跟哪個地名一起用。"},
+{"id":"it_0083","category":"核心問句詞","word":"dovere al condizionale","lang":"italian","meaning":"should","zh":"建議／詢問該不該","ark":{"kind":"construction","noSolo":true,"id":"0083","lesson":9,"index":3,"okDist":false,"avoid":["0531","2328"],"segments":[[[0,6]],[[0,8]],[[0,8]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dovere al condizionale","modes":["definition","matching","sentenceTiles"],"multi":false},"sentence1":"Dovrei portare qualcosa?","sentence1_en":"Should I bring anything?","sentence2":"Dovresti prima caricare il telefono.","sentence2_en":"You should charge your phone first.","sentence3":"Dovremmo andare via prima che inizi a piovere.","sentence3_en":"We should leave before it starts raining.","forms":["Dovrei","Dovresti","Dovremmo"],"tip":"dovrei 是我應該，dovresti 是你應該。後接動詞原形，語氣比 devo 或 devi 柔和。"},
+{"id":"it_0084","category":"核心問句詞","word":"vedersi","lang":"italian","meaning":"meet","zh":"約定碰面","ark":{"kind":"word","noSolo":false,"id":"0084","lesson":9,"index":4,"okDist":true,"avoid":["2209","2730"],"segments":[[[16,23]],[[0,9]],[[0,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"vedersi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Quando possiamo vederci?","sentence1_en":"When can we meet?","sentence2":"Vediamoci all’ingresso.","sentence2_en":"Let’s meet at the entrance.","sentence3":"Ci vediamo al piano di sotto.","sentence3_en":"I’ll meet you downstairs.","forms":["vederci","Vediamoci","Ci vediamo"],"tip":"vedersi 裡的代名詞要跟著主詞變。在「Ci vediamo」裡用 ci，放在變位動詞前面。"},
+{"id":"it_0085","category":"核心問句詞","word":"perché","lang":"italian","meaning":"why","zh":"詢問原因","ark":{"kind":"word","noSolo":false,"id":"0085","lesson":9,"index":5,"okDist":true,"avoid":["0086"],"segments":[[[0,6]],[[7,13]],[[4,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"perché","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Perché la porta è aperta?","sentence1_en":"Why is the door open?","sentence2":"Non so perché il mio telefono è così lento.","sentence2_en":"I don’t know why my phone is so slow.","sentence3":"Sai perché questo ha un sapore diverso?","sentence3_en":"Do you know why this tastes different?","forms":["Perché","perché"],"tip":"perché 既能問為什麼，也能回答因為。問句靠語調和問號辨認，兩種都保留 é。"},
+{"id":"it_0086","category":"核心問句詞","word":"perché","lang":"italian","meaning":"because","zh":"解釋原因的因為","ark":{"kind":"word","noSolo":false,"id":"0086","lesson":9,"index":6,"okDist":true,"avoid":["0085"],"segments":[[[17,23]],[[20,26]],[[12,18]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"perché","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Non posso andare perché sono malato.","sentence1_en":"I can’t go because I’m sick.","sentence2":"Sono rimasto dentro perché pioveva.","sentence2_en":"I stayed inside because it was raining.","sentence3":"Ho chiamato perché avevo bisogno di aiuto.","sentence3_en":"I called because I needed help.","forms":["perché"],"tip":"perché 放在回答的開頭可以表示因為。問為什麼也用 perché，結尾是 é。"},
+{"id":"it_0087","category":"核心問句詞","word":"quindi","lang":"italian","meaning":"so","zh":"因果結果的所以","ark":{"kind":"word","noSolo":false,"id":"0087","lesson":9,"index":7,"okDist":true,"avoid":[],"segments":[[[28,34]],[[19,25]],[[22,28]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"quindi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Il telefono si è scaricato, quindi non ho potuto chiamarti.","sentence1_en":"My phone died, so I couldn’t call you.","sentence2":"Siamo in anticipo, quindi abbiamo tempo per un caffè.","sentence2_en":"We’re early, so we have time for coffee.","sentence3":"La strada è bloccata, quindi non possiamo passare di qui.","sentence3_en":"The road is blocked, so we can’t go this way.","forms":["quindi"],"tip":"quindi 接結果。前面說下雨，接著說活動取消，quindi 就放在引出取消決定的地方。"},
+{"id":"it_0088","category":"核心問句詞","word":"ma","lang":"italian","meaning":"but","zh":"轉折的但是","ark":{"kind":"word","noSolo":false,"id":"0088","lesson":9,"index":8,"okDist":true,"avoid":[],"segments":[[[13,15]],[[13,15]],[[15,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ma","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Sono stanco, ma non riesco a dormire.","sentence1_en":"I’m tired, but I can’t sleep.","sentence2":"Ho chiamato, ma nessuno ha risposto.","sentence2_en":"I called, but no one answered.","sentence3":"Voglio questo, ma è troppo caro.","sentence3_en":"I want this one, but it’s too expensive.","forms":["ma"],"tip":"先答應，再補一句「可是我得早點走」，轉折用 ma。後半句才是對方需要留意的限制。"},
+{"id":"it_0089","category":"核心問句詞","word":"quando","lang":"italian","meaning":"when","zh":"詢問時間的何時","ark":{"kind":"word","noSolo":false,"id":"0089","lesson":9,"index":9,"okDist":true,"avoid":[],"segments":[[[0,6]],[[0,6]],[[0,6]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"quando","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Quando parte il treno?","sentence1_en":"When does the train leave?","sentence2":"Quando dovrei tornare?","sentence2_en":"When should I come back?","sentence3":"Quando è successo?","sentence3_en":"When did this happen?","forms":["Quando"],"tip":"quando 問事情發生在什麼時候，可以回答明天或下午三點。想知道要花多久，改問 Quanto tempo ci vuole。"},
+{"id":"it_0090","category":"核心問句詞","word":"quanto","lang":"italian","meaning":"how much","zh":"詢問金錢數額","ark":{"kind":"word","noSolo":false,"id":"0090","lesson":9,"index":10,"okDist":true,"avoid":["0360","1096"],"segments":[[[0,6]],[[0,6]],[[4,10]]],"cloze":[1,2,3],"unique":[2,3],"related":[],"tiles":[1,2,3],"speak":"quanto","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Quanto costa questo?","sentence1_en":"How much is this?","sentence2":"Quanto ti devo?","sentence2_en":"How much do I owe you?","sentence3":"Sai quanto costa la consegna?","sentence3_en":"Do you know how much delivery costs?","forms":["Quanto","quanto"],"tip":"結帳時用 quanto 問金額，可以指著商品問單價，也可以在拿好幾樣以後問總共多少。"},
+{"id":"it_0091","category":"核心問句詞","word":"dieci","lang":"italian","meaning":"ten","zh":"數量十","ark":{"kind":"word","noSolo":false,"id":"0091","lesson":10,"index":1,"okDist":true,"avoid":["0373","0382"],"segments":[[[18,23]],[[27,32]],[[17,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dieci","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Cammina per altri dieci metri.","sentence1_en":"Walk another ten meters.","sentence2":"Il mio appuntamento è alle dieci.","sentence2_en":"My appointment is at ten.","sentence3":"Ci conosciamo da dieci anni.","sentence3_en":"We’ve known each other for ten years.","forms":["dieci"],"tip":"dieci 是十。十一到十六結尾能看到 -dici，十七則改成 diciassette。"},
+{"id":"it_0092","category":"核心問句詞","word":"cento","lang":"italian","meaning":"hundred","zh":"數量一百","ark":{"kind":"word","noSolo":false,"id":"0092","lesson":10,"index":2,"okDist":true,"avoid":[],"segments":[[[16,21]],[[19,24]],[[21,26]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cento","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Questo libro ha cento pagine.","sentence1_en":"This book has a hundred pages.","sentence2":"Sono venute più di cento persone.","sentence2_en":"More than a hundred people came.","sentence3":"L’edificio ha più di cento anni.","sentence3_en":"The building is over a hundred years old.","forms":["cento"],"tip":"一百是 cento。二百直接連寫成 duecento，再加三，結尾的 tre 要加重音，寫作 duecentotré。"},
+{"id":"it_0093","category":"核心問句詞","word":"mille","lang":"italian","meaning":"thousand","zh":"數量一千","ark":{"kind":"word","noSolo":false,"id":"0093","lesson":10,"index":3,"okDist":true,"avoid":[],"segments":[[[23,28]],[[10,15]],[[10,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mille","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Questo video ha più di mille visualizzazioni.","sentence1_en":"This video has over a thousand views.","sentence2":"Ho più di mille foto sul telefono.","sentence2_en":"I have more than a thousand photos on my phone.","sentence3":"È a quasi mille chilometri di distanza.","sentence3_en":"It’s nearly a thousand kilometers away.","forms":["mille"],"tip":"一千是 mille。前面換成二、三時改用 -mila，連寫成 duemila、tremila。"},
+{"id":"it_0094","category":"基礎地點","word":"bagno","lang":"italian","meaning":"toilet","zh":"廁所／使用廁所的場所","ark":{"kind":"word","noSolo":false,"id":"0094","lesson":10,"index":4,"okDist":true,"avoid":["0886","0887","0888","1378","1379","1380","1381","1382","1383","1384"],"segments":[[[15,20]],[[7,12]],[[3,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"bagno","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Devo andare in bagno.","sentence1_en":"I need to go to the toilet.","sentence2":"C’è un bagno qui vicino?","sentence2_en":"Is there a toilet nearby?","sentence3":"Il bagno è là.","sentence3_en":"The toilet is over there.","forms":["bagno"],"tip":"去洗手間是 andare in bagno，這裡通常不加冠詞。問在哪裡則說 Dov’è il bagno?","sense":"restroom"},
+{"id":"it_0095","category":"基礎地點","word":"qui","lang":"italian","meaning":"here","zh":"此處","ark":{"kind":"word","noSolo":false,"id":"0095","lesson":10,"index":5,"okDist":true,"avoid":["0096","0532","0828","0829","0830","0831","0832","0833"],"segments":[[[5,8]],[[8,11]],[[14,17]]],"cloze":[1,2,3],"unique":[1,2],"related":[],"tiles":[1,2,3],"speak":"qui","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Sono qui.","sentence1_en":"I’m here.","sentence2":"Aspetta qui, per favore.","sentence2_en":"Please wait here.","sentence3":"Posso sedermi qui?","sentence3_en":"Can I sit here?","forms":["qui"],"tip":"qui 指說話的人所在的地方。通話時，兩個人各自說「這裡」，指的可能是兩個不同的地方。"},
+{"id":"it_0096","category":"基礎地點","word":"lì","lang":"italian","meaning":"there","zh":"彼處","ark":{"kind":"word","noSolo":false,"id":"0096","lesson":10,"index":6,"okDist":true,"avoid":["0095","0720","0828","0829","0830","0831","0832","0833"],"segments":[[[11,13]],[[11,13]],[[9,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"lì","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Che ci fai lì?","sentence1_en":"What are you doing there?","sentence2":"Ci vediamo lì.","sentence2_en":"I’ll meet you there.","sentence3":"È ancora lì?","sentence3_en":"Is it still there?","forms":["lì"],"tip":"lì 指你說的那個地方。電話中問對方那邊的情況時，跟自己這邊的 qui 分開用。"},
+{"id":"it_0097","category":"基礎地點","word":"casa","lang":"italian","meaning":"home","zh":"回家／以家為目的地","ark":{"kind":"word","noSolo":false,"id":"0097","lesson":10,"index":7,"okDist":true,"avoid":["0287"],"segments":[[[7,11]],[[16,20]],[[23,27]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"casa","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Vado a casa.","sentence1_en":"I’m going home.","sentence2":"Puoi portarmi a casa?","sentence2_en":"Can you take me home?","sentence3":"Sono appena arrivato a casa.","sentence3_en":"I just got home.","forms":["casa"],"tip":"同樣寫成 casa，這裡指「回家／以家為目的地」（home）。另一種用法是「居住的房屋」（house）。"},
+{"id":"it_0098","category":"基礎地點","word":"per strada","lang":"italian","meaning":"on the way","zh":"前往目的地的途中","ark":{"kind":"phrase","noSolo":false,"id":"0098","lesson":10,"index":8,"okDist":true,"avoid":[],"segments":[[[20,30]],[[5,15]],[[15,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"per strada","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Comprerò dell’acqua per strada.","sentence1_en":"I’ll buy some water on the way.","sentence2":"Sono per strada adesso.","sentence2_en":"I’m on my way now.","sentence3":"Ci siamo persi per strada.","sentence3_en":"We got lost on the way.","forms":["per strada"],"tip":"對方問你到了沒，回答 per strada 表示已經出發、還沒到。後面可以補充目的地或還要多久。"},
+{"id":"it_0099","category":"基礎動作5-行動","word":"andare","lang":"italian","meaning":"go","zh":"去某處","ark":{"kind":"word","noSolo":false,"id":"0099","lesson":10,"index":9,"okDist":true,"avoid":[],"segments":[[[5,11]],[[18,24]],[[5,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"andare","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Devo andare ora.","sentence1_en":"I need to go now.","sentence2":"Da che parte devo andare?","sentence2_en":"Which way should I go?","sentence3":"Sono andato alla reception.","sentence3_en":"I went to the front desk.","forms":["andare","andato"],"tip":"Sono andato 把 essere 的形式 sono 和 andare 的過去分詞 andato 放在一起。"},
+{"id":"it_0100","category":"基礎動作5-行動","word":"a","lang":"italian","meaning":"to","zh":"移動的目的地","ark":{"kind":"word","noSolo":false,"id":"0100","lesson":10,"index":10,"okDist":true,"avoid":["0102"],"segments":[[[20,24]],[[18,22]],[[14,18]]],"cloze":[1],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"a","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Sono andato a piedi alla stazione.","sentence1_en":"I walked to the station.","sentence2":"Questo autobus va all’aeroporto.","sentence2_en":"This bus goes to the airport.","sentence3":"Puoi portarmi all’hotel?","sentence3_en":"Can you take me to the hotel?","forms":["alla","all’"],"tip":"andare alla stazione 是去車站。alla 由 a 和 la 合寫，換成 il mercato 就說 al mercato。"}
 );
