@@ -1,374 +1,103 @@
-// fr_batch_0001.js — French batch 1/1
-// 10 entries: fr_0001 to fr_0010
 window.VOCAB_DATA = window.VOCAB_DATA || {};
-window.VOCAB_DATA['french'] = window.VOCAB_DATA['french'] || [];
-
-window.VOCAB_DATA['french'].push(
-  {
-  "id": "fr_0001",
-  "category": "Core Greetings",
-  "pos": "interjection",
-  "word": "bonjour",
-  "meaning": "hello",
-  "ipa": "bɔ̃.ʒuʁ",
-  "sentence1": "Bonjour.",
-  "sentence1_en": "Hello.",
-  "sentence1_hl": "<b>Bonjour</b>.",
-  "tip": "bonjour 是白天見面時最常用的「你好」，正式與一般場合都能使用。",
-  "word_map": {
-    "Bonjour": "hello"
-  },
-  "forms": [
-    "bonjour",
-    "Bonjour"
-  ],
-  "form_notes": {
-    "Bonjour": "sentence-initial capitalised form 句首大寫形式"
-  },
-  "forbidden_distractors": [
-    "bonsoir",
-    "salut"
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0002",
-  "category": "Core Politeness",
-  "pos": "interjection",
-  "word": "merci",
-  "meaning": "thank you",
-  "ipa": "mɛʁ.si",
-  "sentence1": "Merci.",
-  "sentence1_en": "Thank you.",
-  "sentence1_hl": "<b>Merci</b>.",
-  "sentence2": "Merci pour ton aide.",
-  "sentence2_en": "Thank you for your help.",
-  "sentence3": "Merci d’avoir attendu.",
-  "sentence3_en": "Thank you for waiting.",
-  "tip": "merci 是「謝謝」；merci pour 後接名詞，merci d’avoir 後接過去分詞，表示「謝謝你做了……」。",
-  "word_map": {
-    "Merci": "thank you"
-  },
-  "forms": [
-    "merci",
-    "Merci",
-    "un merci",
-    "des mercis"
-  ],
-  "form_notes": {
-    "Merci": "sentence-initial capitalised form 句首大寫形式",
-    "un merci": "merci used as a countable noun 作可數名詞的單數形式",
-    "des mercis": "plural noun = expressions of thanks 名詞複數形式"
-  },
-  "forbidden_distractors": [
-    "je te remercie",
-    "je vous remercie"
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0003",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "de|rien",
-  "display_word": "de rien",
-  "meaning": "you are welcome",
-  "ipa": "də ʁjɛ̃",
-  "is_phrase_construction": true,
-  "sentence1": "De rien.",
-  "sentence1_en": "You are welcome.",
-  "sentence1_hl": "<b>De rien</b>.",
-  "tip": "de rien 是回應道謝時常用的「不客氣」，字面意思是「沒什麼」。",
-  "word_map": {
-    "De|rien": "you are welcome"
-  },
-  "forms": [
-    "De rien",
-    "de rien"
-  ],
-  "form_notes": {
-    "De rien": "sentence-initial capitalised form 句首大寫形式",
-    "de rien": "lowercase mid-sentence form 句中小寫形式"
-  },
-  "forbidden_distractors": [
-    "je vous en prie",
-    "avec plaisir"
-  ],
-  "alternate_tiles": [
-    [
-      "De rien."
-    ]
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0004",
-  "category": "Core Politeness",
-  "pos": "adjective / interjection",
-  "word": "désolé",
-  "meaning": "sorry",
-  "ipa": "de.zɔ.le",
-  "sentence1": "Désolé.",
-  "sentence1_en": "Sorry.",
-  "sentence1_hl": "<b>Désolé</b>.",
-  "sentence2": "Désolé, je suis en retard.",
-  "sentence2_en": "I’m sorry I’m late.",
-  "sentence3": "Désolé, j’ai fait une erreur.",
-  "sentence3_en": "Sorry, I made a mistake.",
-  "tip": "désolé 可表示「對不起／很抱歉」；男性單數用 désolé，女性單數通常寫作 désolée。",
-  "word_map": {
-    "Désolé": "sorry"
-  },
-  "forms": [
-    "désolé",
-    "désolée",
-    "désolés",
-    "désolées"
-  ],
-  "form_notes": {
-    "désolé": "masculine singular 陽性單數",
-    "désolée": "feminine singular 陰性單數",
-    "désolés": "masculine or mixed plural 陽性或混合複數",
-    "désolées": "feminine plural 陰性複數"
-  },
-  "forbidden_distractors": [
-    "désolée",
-    "désolés",
-    "désolées"
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0005",
-  "category": "Core Politeness",
-  "pos": "imperative phrase",
-  "word": "excusez-moi",
-  "meaning": "excuse me",
-  "ipa": "ɛks.ky.ze.mwa",
-  "sentence1": "Excusez-moi.",
-  "sentence1_en": "Excuse me.",
-  "sentence1_hl": "<b>Excusez-moi</b>.",
-  "sentence2": "Excusez-moi, je peux poser une question ?",
-  "sentence2_en": "Excuse me, can I ask a question?",
-  "sentence3": "Excusez-moi, je peux passer ?",
-  "sentence3_en": "Excuse me, can I get through?",
-  "tip": "excusez-moi 是正式或對多人的「不好意思／請原諒我」；excusez 與 moi 之間要用連字號。",
-  "word_map": {
-    "Excusez-moi": "excuse me"
-  },
-  "forms": [
-    "excusez-moi",
-    "Excusez-moi",
-    "excuse-moi",
-    "Excuse-moi"
-  ],
-  "form_notes": {
-    "excusez-moi": "formal or plural imperative 正式或複數命令式",
-    "excuse-moi": "informal singular imperative 非正式單數命令式"
-  },
-  "forbidden_distractors": [
-    "excuse-moi",
-    "pardon"
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0006",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "au|revoir",
-  "display_word": "au revoir",
-  "meaning": "goodbye",
-  "ipa": "o ʁə.vwaʁ",
-  "is_phrase_construction": true,
-  "sentence1": "Au revoir.",
-  "sentence1_en": "Goodbye.",
-  "sentence1_hl": "<b>Au revoir</b>.",
-  "tip": "au revoir 是中性而有禮的「再見」，適用於預期日後還會再見面的情境。",
-  "word_map": {
-    "Au|revoir": "goodbye"
-  },
-  "forms": [
-    "Au revoir",
-    "au revoir"
-  ],
-  "form_notes": {
-    "Au revoir": "sentence-initial capitalised form 句首大寫形式",
-    "au revoir": "lowercase mid-sentence form 句中小寫形式"
-  },
-  "forbidden_distractors": [
-    "adieu",
-    "à bientôt",
-    "salut"
-  ],
-  "alternate_tiles": [
-    [
-      "Au revoir."
-    ]
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0007",
-  "category": "Core Phrases",
-  "pos": "politeness phrase",
-  "word": "s’il|vous|plaît",
-  "display_word": "s’il vous plaît",
-  "meaning": "please",
-  "ipa": "sil vu plɛ",
-  "is_phrase_construction": true,
-  "sentence1": "Attendez une minute, s’il vous plaît.",
-  "sentence1_en": "Wait a minute, please.",
-  "sentence1_hl": "Attendez une minute, <b>s’il vous plaît</b>.",
-  "sentence2": "Pouvez-vous tenir ceci pour moi, s’il vous plaît ?",
-  "sentence2_en": "Can you hold this for me, please?",
-  "sentence3": "Moins sucré, s’il vous plaît.",
-  "sentence3_en": "Less sweet, please.",
-  "tip": "s’il vous plaît 是正式或對多人的「請」；對熟悉的單一對象通常改用 s’il te plaît。",
-  "word_map": {
-    "Attendez": "wait",
-    "une|minute": "a minute",
-    "s’il|vous|plaît": "please"
-  },
-  "forms": [
-    "s’il vous plaît",
-    "S’il vous plaît",
-    "s’il te plaît",
-    "S’il te plaît",
-    "SVP"
-  ],
-  "form_notes": {
-    "s’il vous plaît": "formal or plural form 正式或複數形式",
-    "s’il te plaît": "informal singular form 非正式單數形式",
-    "SVP": "written abbreviation 書面縮寫"
-  },
-  "forbidden_distractors": [
-    "s’il te plaît",
-    "svp",
-    "s.v.p."
-  ],
-  "alternate_tiles": [
-    [
-      "Attendez",
-      "une",
-      "minute,",
-      "s’il vous plaît."
-    ],
-    [
-      "Pouvez-vous",
-      "tenir",
-      "ceci",
-      "pour",
-      "moi,",
-      "s’il vous plaît ?"
-    ],
-    [
-      "Moins",
-      "sucré,",
-      "s’il vous plaît."
-    ]
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0008",
-  "category": "Core Greetings",
-  "pos": "adjective / interjection",
-  "word": "enchanté",
-  "meaning": "nice to meet you",
-  "ipa": "ɑ̃.ʃɑ̃.te",
-  "sentence1": "Enchanté.",
-  "sentence1_en": "Nice to meet you.",
-  "sentence1_hl": "<b>Enchanté</b>.",
-  "tip": "enchanté 是初次見面時的「很高興認識你」；男性單數用 enchanté，女性單數通常寫作 enchantée。",
-  "word_map": {
-    "Enchanté": "nice to meet you"
-  },
-  "forms": [
-    "enchanté",
-    "enchantée",
-    "enchantés",
-    "enchantées"
-  ],
-  "form_notes": {
-    "enchanté": "masculine singular 陽性單數",
-    "enchantée": "feminine singular 陰性單數",
-    "enchantés": "masculine or mixed plural 陽性或混合複數",
-    "enchantées": "feminine plural 陰性複數"
-  },
-  "forbidden_distractors": [
-    "enchantée",
-    "enchantés",
-    "enchantées"
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0009",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "comment|ça|va",
-  "display_word": "comment ça va",
-  "meaning": "how are you?",
-  "ipa": "kɔ.mɑ̃ sa va",
-  "is_phrase_construction": true,
-  "sentence1": "Comment ça va ?",
-  "sentence1_en": "How are you?",
-  "sentence1_hl": "<b>Comment ça va</b> ?",
-  "tip": "comment ça va 是一般而自然的「你好嗎／最近如何」；較正式時可說 comment allez-vous。",
-  "word_map": {
-    "Comment|ça|va": "how are you"
-  },
-  "forms": [
-    "Comment ça va ?",
-    "comment ça va ?",
-    "Comment allez-vous ?",
-    "comment allez-vous ?"
-  ],
-  "form_notes": {
-    "Comment ça va ?": "common neutral or informal form 一般或非正式問法",
-    "Comment allez-vous ?": "formal or plural form 正式或複數問法"
-  },
-  "forbidden_distractors": [
-    "comment allez-vous",
-    "ça va"
-  ],
-  "alternate_tiles": [
-    [
-      "Comment ça va ?"
-    ]
-  ],
-  "lang": "french"
-},
-  {
-  "id": "fr_0010",
-  "category": "Core Function Words",
-  "pos": "adverb / interjection",
-  "word": "oui",
-  "meaning": "yes",
-  "ipa": "wi",
-  "sentence1": "Oui.",
-  "sentence1_en": "Yes.",
-  "sentence1_hl": "<b>Oui</b>.",
-  "sentence2": "Oui, s’il te plaît.",
-  "sentence2_en": "Yes, please.",
-  "sentence3": "Oui, c’est ça.",
-  "sentence3_en": "Yes, that’s right.",
-  "tip": "oui 是一般的肯定回答「是／對」；若要反駁否定問句或否定陳述，法文常改用 si。",
-  "word_map": {
-    "Oui": "yes"
-  },
-  "forms": [
-    "oui",
-    "Oui"
-  ],
-  "form_notes": {
-    "Oui": "sentence-initial capitalised form 句首大寫形式"
-  },
-  "forbidden_distractors": [
-    "si",
-    "ouais"
-  ],
-  "lang": "french"
-}
+(window.VOCAB_DATA["french"] = window.VOCAB_DATA["french"] || []).push(
+{"id":"fr_0001","category":"Core Greetings","word":"bonjour","lang":"french","meaning":"hello","zh":"見面打招呼","ark":{"kind":"fixed_formula","noSolo":false,"id":"0001","lesson":1,"index":1,"okDist":true,"avoid":["0106","2429","2731"],"segments":[[[0,7]]],"cloze":[],"unique":[],"related":[],"tiles":[],"speak":"bonjour","modes":["definition","matching","spelling","listening"],"multi":true},"pos":"interjection","ipa":"bɔ̃.ʒuʁ","tip":"bonjour 是白天見面時最常用的「你好」，正式與一般場合都能使用。","form_notes":{"Bonjour":"sentence-initial capitalised form 句首大寫形式"},"word_map":{"Bonjour":"hello"},"sentence1":"Bonjour.","sentence1_en":"Hello.","forms":["bonjour","Bonjour"]},
+{"id":"fr_0002","category":"Core Politeness","word":"merci","lang":"french","meaning":"thank you","zh":"表達感謝","ark":{"kind":"word","noSolo":false,"id":"0002","lesson":1,"index":2,"okDist":true,"avoid":["0003","0007","2664","2666"],"segments":[[[0,5]],[[0,5]],[[0,5]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"merci","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"interjection","ipa":"mɛʁ.si","tip":"merci 是「謝謝」；merci pour 後接名詞，merci d’avoir 後接過去分詞，表示「謝謝你做了……」。","form_notes":{"Merci":"sentence-initial capitalised form 句首大寫形式","un merci":"merci used as a countable noun 作可數名詞的單數形式","des mercis":"plural noun = expressions of thanks 名詞複數形式"},"word_map":{"Merci":"thank you"},"sentence1":"Merci.","sentence1_en":"Thank you.","sentence2":"Merci pour ton aide.","sentence2_en":"Thank you for your help.","sentence3":"Merci d’avoir attendu.","sentence3_en":"Thank you for waiting.","forms":["merci","Merci","un merci","des mercis"]},
+{"id":"fr_0003","category":"Core Phrases","word":"de|rien","lang":"french","meaning":"you are welcome","zh":"回應別人的感謝","ark":{"kind":"fixed_formula","noSolo":false,"id":"0003","lesson":1,"index":3,"okDist":true,"avoid":["0002","0007","0894","0895","0898","0899"],"segments":[[[0,7]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"de rien","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"də ʁjɛ̃","tip":"de rien 是回應道謝時常用的「不客氣」，字面意思是「沒什麼」。","form_notes":{"De rien":"sentence-initial capitalised form 句首大寫形式","de rien":"lowercase mid-sentence form 句中小寫形式"},"word_map":{"De|rien":"you are welcome"},"sentence1":"De rien.","sentence1_en":"You are welcome.","forms":["De rien","de rien"]},
+{"id":"fr_0004","category":"Core Politeness","word":"désolé","lang":"french","meaning":"sorry","zh":"道歉","ark":{"kind":"word","noSolo":false,"id":"0004","lesson":1,"index":4,"okDist":true,"avoid":["0005","2667"],"segments":[[[0,6]],[[0,6]],[[0,6]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"désolé","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"adjective / interjection","ipa":"de.zɔ.le","tip":"désolé 可表示「對不起／很抱歉」；男性單數用 désolé，女性單數通常寫作 désolée。","form_notes":{"désolé":"masculine singular 陽性單數","désolée":"feminine singular 陰性單數","désolés":"masculine or mixed plural 陽性或混合複數","désolées":"feminine plural 陰性複數"},"word_map":{"Désolé":"sorry"},"sentence1":"Désolé.","sentence1_en":"Sorry.","sentence2":"Désolé, je suis en retard.","sentence2_en":"I’m sorry I’m late.","sentence3":"Désolé, j’ai fait une erreur.","sentence3_en":"Sorry, I made a mistake.","forms":["désolé","désolée","désolés","désolées","Désolé"]},
+{"id":"fr_0005","category":"Core Politeness","word":"excusez-moi","lang":"french","meaning":"excuse me","zh":"禮貌引起注意、打斷或請人讓路","ark":{"kind":"word","noSolo":false,"id":"0005","lesson":1,"index":5,"okDist":true,"avoid":["0004"],"segments":[[[0,11]],[[0,11]],[[0,11]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"excusez-moi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"imperative phrase","ipa":"ɛks.ky.ze.mwa","tip":"excusez-moi 是正式或對多人的「不好意思／請原諒我」；excusez 與 moi 之間要用連字號。","form_notes":{"excusez-moi":"formal or plural imperative 正式或複數命令式","excuse-moi":"informal singular imperative 非正式單數命令式"},"word_map":{"Excusez-moi":"excuse me"},"sentence1":"Excusez-moi.","sentence1_en":"Excuse me.","sentence2":"Excusez-moi, je peux poser une question ?","sentence2_en":"Excuse me, can I ask a question?","sentence3":"Excusez-moi, je peux passer ?","sentence3_en":"Excuse me, can I get through?","forms":["excusez-moi","Excusez-moi","excuse-moi","Excuse-moi"]},
+{"id":"fr_0006","category":"Core Phrases","word":"au|revoir","lang":"french","meaning":"goodbye","zh":"道別","ark":{"kind":"fixed_formula","noSolo":false,"id":"0006","lesson":1,"index":6,"okDist":true,"avoid":["2242"],"segments":[[[0,9]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"au revoir","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"o ʁə.vwaʁ","tip":"au revoir 是中性而有禮的「再見」，適用於預期日後還會再見面的情境。","form_notes":{"Au revoir":"sentence-initial capitalised form 句首大寫形式","au revoir":"lowercase mid-sentence form 句中小寫形式"},"word_map":{"Au|revoir":"goodbye"},"sentence1":"Au revoir.","sentence1_en":"Goodbye.","forms":["Au revoir","au revoir"]},
+{"id":"fr_0007","category":"Core Phrases","word":"s’il|vous|plaît","lang":"french","meaning":"please","zh":"禮貌請求","ark":{"kind":"phrase","noSolo":false,"id":"0007","lesson":1,"index":7,"okDist":true,"avoid":["0002","0003"],"segments":[[[21,36]],[[33,48]],[[13,28]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"s’il vous plaît","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"politeness phrase","ipa":"sil vu plɛ","tip":"s’il vous plaît 是正式或對多人的「請」；對熟悉的單一對象通常改用 s’il te plaît。","form_notes":{"s’il vous plaît":"formal or plural form 正式或複數形式","s’il te plaît":"informal singular form 非正式單數形式","SVP":"written abbreviation 書面縮寫"},"word_map":{"Attendez":"wait","une|minute":"a minute","s’il|vous|plaît":"please"},"sentence1":"Attendez une minute, s’il vous plaît.","sentence1_en":"Wait a minute, please.","sentence2":"Pouvez-vous tenir ceci pour moi, s’il vous plaît ?","sentence2_en":"Can you hold this for me, please?","sentence3":"Moins sucré, s’il vous plaît.","sentence3_en":"Less sweet, please.","forms":["s’il vous plaît","S’il vous plaît","s’il te plaît","S’il te plaît","SVP"]},
+{"id":"fr_0008","category":"Core Greetings","word":"enchanté","lang":"french","meaning":"nice to meet you","zh":"初次見面的招呼","ark":{"kind":"fixed_formula","noSolo":false,"id":"0008","lesson":1,"index":8,"okDist":true,"avoid":[],"segments":[[[0,8]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"enchanté","modes":["definition","matching","spelling","listening"],"multi":false},"pos":"adjective / interjection","ipa":"ɑ̃.ʃɑ̃.te","tip":"enchanté 是初次見面時的「很高興認識你」；男性單數用 enchanté，女性單數通常寫作 enchantée。","form_notes":{"enchanté":"masculine singular 陽性單數","enchantée":"feminine singular 陰性單數","enchantés":"masculine or mixed plural 陽性或混合複數","enchantées":"feminine plural 陰性複數"},"word_map":{"Enchanté":"nice to meet you"},"sentence1":"Enchanté.","sentence1_en":"Nice to meet you.","forms":["enchanté","enchantée","enchantés","enchantées","Enchanté"]},
+{"id":"fr_0009","category":"Core Phrases","word":"comment|ça|va","lang":"french","meaning":"how are you?","zh":"問候對方近況","ark":{"kind":"fixed_formula","noSolo":false,"id":"0009","lesson":1,"index":9,"okDist":true,"avoid":[],"segments":[[[0,13]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"comment ça va","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"kɔ.mɑ̃ sa va","tip":"comment ça va 是一般而自然的「你好嗎／最近如何」；較正式時可說 comment allez-vous。","form_notes":{"Comment ça va ?":"common neutral or informal form 一般或非正式問法","Comment allez-vous ?":"formal or plural form 正式或複數問法"},"word_map":{"Comment|ça|va":"how are you"},"sentence1":"Comment ça va ?","sentence1_en":"How are you?","forms":["Comment ça va ?","comment ça va ?","Comment allez-vous ?","comment allez-vous ?","Comment ça va"]},
+{"id":"fr_0010","category":"Core Function Words","word":"oui","lang":"french","meaning":"yes","zh":"肯定回答","ark":{"kind":"word","noSolo":false,"id":"0010","lesson":1,"index":10,"okDist":true,"avoid":[],"segments":[[[0,3]],[[0,3]],[[0,3]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"oui","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"adverb / interjection","ipa":"wi","tip":"oui 是一般的肯定回答「是／對」；若要反駁否定問句或否定陳述，法文常改用 si。","form_notes":{"Oui":"sentence-initial capitalised form 句首大寫形式"},"word_map":{"Oui":"yes"},"sentence1":"Oui.","sentence1_en":"Yes.","sentence2":"Oui, s’il te plaît.","sentence2_en":"Yes, please.","sentence3":"Oui, c’est ça.","sentence3_en":"Yes, that’s right.","forms":["oui","Oui"]},
+{"id":"fr_0011","category":"核心","word":"non","lang":"french","meaning":"no","zh":"否定回答","ark":{"kind":"word","noSolo":false,"id":"0011","lesson":2,"index":1,"okDist":true,"avoid":[],"segments":[[[0,3]],[[0,3]],[[0,3]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"non","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Non.","sentence1_en":"No.","sentence2":"Non, merci.","sentence2_en":"No, thank you.","sentence3":"Non, ce n’est pas à moi.","sentence3_en":"No, that’s not mine.","forms":["Non"],"tip":"婉拒時說 Non, merci. non 可以單獨當回答，句裡否定動詞常用 ne … pas。"},
+{"id":"fr_0012","category":"核心","word":"bon","lang":"french","meaning":"good","zh":"正面評價品質／適合程度","ark":{"kind":"word","noSolo":false,"id":"0012","lesson":2,"index":2,"okDist":true,"avoid":["0560"],"segments":[[[10,15]],[[9,12]],[[17,22]]],"cloze":[1,2,3],"unique":[2,3],"related":[],"tiles":[1,2,3],"speak":"bon","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"C’est une bonne idée.","sentence1_en":"That’s a good idea.","sentence2":"C’est un bon endroit pour attendre.","sentence2_en":"This is a good place to wait.","sentence3":"La connexion est bonne ici ?","sentence3_en":"Is the connection good here?","forms":["bonne","bon"],"tip":"說「好主意」用 une bonne idée。idée 是陰性，換成陽性的 endroit 就說 un bon endroit。"},
+{"id":"fr_0013","category":"核心","word":"mauvais","lang":"french","meaning":"bad","zh":"負面評價","ark":{"kind":"word","noSolo":false,"id":"0013","lesson":2,"index":3,"okDist":true,"avoid":["0293","2803"],"segments":[[[13,20]],[[10,18]],[[9,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mauvais","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"J’ai fait un mauvais choix.","sentence1_en":"I made a bad choice.","sentence2":"C’est une mauvaise habitude.","sentence2_en":"This is a bad habit.","sentence3":"J’ai une mauvaise nouvelle.","sentence3_en":"I have bad news.","forms":["mauvais","mauvaise"],"tip":"mauvais choix 裡的 choix 是陽性。換成陰性的 nouvelle 就說 une mauvaise nouvelle「一個壞消息」。"},
+{"id":"fr_0014","category":"核心","word":"je","lang":"french","meaning":"I","zh":"第一人稱單數說話者","ark":{"kind":"word","noSolo":false,"id":"0014","lesson":2,"index":4,"okDist":true,"avoid":[],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[1],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"je","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je peux aider aussi ?","sentence1_en":"Can I help too?","sentence2":"J’ai appelé tout à l’heure.","sentence2_en":"I called earlier.","sentence3":"J’y vais en premier.","sentence3_en":"I’ll go first.","forms":["Je","J’"],"tip":"je 遇到母音要省音。je 加 ai 寫成 j’ai，接 y 也一樣，所以說 J’y vais."},
+{"id":"fr_0015","category":"核心","word":"tu","lang":"french","meaning":"you","zh":"第二人稱單數受話者","ark":{"kind":"word","noSolo":false,"id":"0015","lesson":2,"index":5,"okDist":true,"avoid":[],"segments":[[[14,16]],[[0,2]],[[0,2]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"tu","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Qu’est-ce que tu ferais ?","sentence1_en":"What would you do?","sentence2":"Tu peux le faire.","sentence2_en":"You can do it.","sentence3":"Tu avais raison.","sentence3_en":"You were right.","forms":["tu","Tu"],"tip":"tu 用來稱呼熟悉的一個人。tu ferais 是「你會做」，改問多位對象或用敬稱時說 vous feriez。"},
+{"id":"fr_0016","category":"基礎問候1","word":"comment tu t’appelles","lang":"french","meaning":"what is your name","zh":"詢問姓名","ark":{"kind":"fixed_formula","noSolo":false,"id":"0016","lesson":2,"index":6,"okDist":true,"avoid":[],"segments":[[[0,21]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"comment tu t’appelles","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"Comment tu t’appelles ?","sentence1_en":"What is your name?","forms":["Comment tu t’appelles"],"tip":"Comment tu t’appelles ? 是熟人間的問法。回答用 Je m’appelle …，反身代名詞也要跟著主詞換。"},
+{"id":"fr_0017","category":"基礎問候1","word":"mon","lang":"french","meaning":"my","zh":"說話者的所有關係","ark":{"kind":"word","noSolo":false,"id":"0017","lesson":2,"index":7,"okDist":true,"avoid":[],"segments":[[[9,12]],[[0,3]],[[0,3]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mon","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu as vu mon sac à dos ?","sentence1_en":"Have you seen my backpack?","sentence2":"Mon téléphone ne marche pas.","sentence2_en":"My phone is not working.","sentence3":"Mon portefeuille a disparu.","sentence3_en":"My wallet is missing.","forms":["mon","Mon"],"tip":"mon sac à dos 是「我的背包」。用 mon、ma 或 mes，要看後面名詞的性和數，跟說話者的性別無關。"},
+{"id":"fr_0018","category":"基礎問候1","word":"ton","lang":"french","meaning":"your","zh":"對方的所有／關聯","ark":{"kind":"word","noSolo":false,"id":"0018","lesson":2,"index":8,"okDist":true,"avoid":[],"segments":[[[6,9]],[[23,25]],[[17,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ton","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"C’est ton sac ou le mien ?","sentence1_en":"Is this your bag or mine?","sentence2":"Je pensais que c’était ta place.","sentence2_en":"I thought this was your seat.","sentence3":"J’aimerais avoir ton avis là-dessus.","sentence3_en":"I’d like your opinion on this.","forms":["ton","ta"],"tip":"ton sac 和 ta place 的差別在名詞的性。avis 是陽性，所以「你的意見」用 ton avis。"},
+{"id":"fr_0019","category":"基礎問候1","word":"nom","lang":"french","meaning":"name","zh":"人的姓名","ark":{"kind":"word","noSolo":false,"id":"0019","lesson":2,"index":9,"okDist":true,"avoid":[],"segments":[[[19,22]],[[34,37]],[[37,41]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"nom","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu peux redire ton nom ?","sentence1_en":"Can you say your name again?","sentence2":"Comment est-ce que tu épelles ton nom ?","sentence2_en":"How do you spell your name?","sentence3":"Je ne suis pas doué pour retenir les noms.","sentence3_en":"I’m not good at remembering names.","forms":["nom","noms"],"tip":"ton nom 是「你的名字」。表格上 nom 常指姓，prénom 才是名字。épeler son nom 是逐字母拼出姓名。"},
+{"id":"fr_0020","category":"基礎問候1","word":"tu as quel âge","lang":"french","meaning":"how old are you","zh":"詢問年齡","ark":{"kind":"fixed_formula","noSolo":false,"id":"0020","lesson":2,"index":10,"okDist":true,"avoid":[],"segments":[[[0,14]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"tu as quel âge","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"Tu as quel âge ?","sentence1_en":"How old are you?","forms":["Tu as quel âge"],"tip":"問年齡用 avoir。Tu as quel âge ? 裡的 as 是「你有」，回答用 J’ai … ans."},
+{"id":"fr_0021","category":"基礎問候1","word":"j’ai 10 ans","lang":"french","meaning":"I'm 10 years old","zh":"表達自己的年齡","ark":{"kind":"fixed_formula","noSolo":false,"id":"0021","lesson":3,"index":1,"okDist":true,"avoid":[],"segments":[[[0,11]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"j’ai 10 ans","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"J’ai 10 ans.","sentence1_en":"I’m 10 years old.","forms":["J’ai 10 ans"],"tip":"說年齡用 avoir，J’ai dix ans. 是「我十歲」。一歲用 un an，十歲用 dix ans。"},
+{"id":"fr_0022","category":"基礎問候1","word":"comment","lang":"french","meaning":"how","zh":"詢問表達／發音／拼寫的方式","ark":{"kind":"word","noSolo":false,"id":"0022","lesson":3,"index":2,"okDist":true,"avoid":[],"segments":[[[0,7]],[[0,7]],[[0,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"comment","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Comment on dit ça ?","sentence1_en":"How do I say this?","sentence2":"Comment est-ce qu’on prononce ce mot ?","sentence2_en":"How do I pronounce this word?","sentence3":"Comment est-ce qu’on écrit ton nom ?","sentence3_en":"How do I spell your name?","forms":["Comment"],"tip":"Comment on dit ça ? 裡 comment 問方法，on dit 表示「人們怎麼說」。也常把 comment 移到句尾。"},
+{"id":"fr_0023","category":"基礎問候1","word":"et","lang":"french","meaning":"and","zh":"連接並列名詞的和","ark":{"kind":"word","noSolo":false,"id":"0023","lesson":3,"index":3,"okDist":true,"avoid":[],"segments":[[[18,20]],[[14,16]],[[9,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"et","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"J’ai besoin d’eau et de nourriture.","sentence1_en":"I need water and food.","sentence2":"Mon téléphone et mon portefeuille ont disparu.","sentence2_en":"My phone and wallet are missing.","sentence3":"La porte et la fenêtre sont ouvertes.","sentence3_en":"The door and window are open.","forms":["et"],"tip":"d’eau et de nourriture 中 et 連接並列的兩樣東西。avoir besoin de 的 de 在第二項前再出現一次。"},
+{"id":"fr_0024","category":"基礎問候1","word":"ou","lang":"french","meaning":"or","zh":"選擇問句的或","ark":{"kind":"word","noSolo":false,"id":"0024","lesson":3,"index":4,"okDist":true,"avoid":["0080"],"segments":[[[8,10]],[[17,19]],[[23,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ou","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Espèces ou carte ?","sentence1_en":"Cash or card?","sentence2":"Tu veux de l’eau ou du thé ?","sentence2_en":"Do you want water or tea?","sentence3":"Je dois aller à gauche ou à droite ?","sentence3_en":"Should I go left or right?","forms":["ou"],"tip":"Espèces ou carte ? 的 ou 表示二選一。多一個重音符號的 où 才是「哪裡」。"},
+{"id":"fr_0025","category":"基礎問候1","word":"monsieur","lang":"french","meaning":"sir","zh":"禮貌稱呼成年男性","ark":{"kind":"address","noSolo":false,"id":"0025","lesson":3,"index":5,"okDist":true,"avoid":[],"segments":[[[0,8]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"monsieur","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"Monsieur !","sentence1_en":"Sir!","forms":["Monsieur"],"tip":"單獨叫住一位男士可說 Monsieur !放在人名前可縮寫成 M.，例如 M. Martin。"},
+{"id":"fr_0026","category":"基礎問候1","word":"madame","lang":"french","meaning":"ma’am","zh":"禮貌稱呼成年女性","ark":{"kind":"address","noSolo":false,"id":"0026","lesson":3,"index":6,"okDist":true,"avoid":[],"segments":[[[0,6]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"madame","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"Madame !","sentence1_en":"Ma’am!","forms":["Madame"],"tip":"直接稱呼一位女士用 Madame。寫在姓氏前可縮寫為 Mme，如 Mme Martin。"},
+{"id":"fr_0027","category":"核心動詞","word":"vouloir","lang":"french","meaning":"want","zh":"想要物品","ark":{"kind":"word","noSolo":false,"id":"0027","lesson":3,"index":7,"okDist":true,"avoid":[],"segments":[[[10,14]],[[3,7]],[[3,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"vouloir","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Lequel tu veux ?","sentence1_en":"Which one do you want?","sentence2":"Je veux le plus petit.","sentence2_en":"I want the smaller one.","sentence3":"Tu veux celui-ci aussi ?","sentence3_en":"Do you want this one too?","forms":["veux"],"tip":"je veux 和 tu veux 都寫 veux。想客氣一點點餐或提出要求，可用 je voudrais。"},
+{"id":"fr_0028","category":"核心動詞","word":"avoir besoin de","lang":"french","meaning":"need","zh":"需要某物／協助","ark":{"kind":"phrase","noSolo":false,"id":"0028","lesson":3,"index":8,"okDist":true,"avoid":["1759"],"segments":[[[2,14]],[[2,14]],[[5,20]]],"cloze":[1],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"avoir besoin de","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"J’ai besoin de plus de temps.","sentence1_en":"I need more time.","sentence2":"J’ai besoin d’un peu de café pour rester éveillé.","sentence2_en":"I need some coffee to stay awake.","sentence3":"Nous avons besoin d’une clé pour ouvrir ça.","sentence3_en":"We need a key to open this.","forms":["ai besoin de","ai besoin d’","avons besoin d’"],"tip":"avoir besoin de 是一整組。說「我需要」用 j’ai besoin de，接母音時 de 縮成 d’，如 besoin d’eau。"},
+{"id":"fr_0029","category":"核心動詞","word":"réfléchir","lang":"french","meaning":"think","zh":"思考／考慮","ark":{"kind":"word","noSolo":false,"id":"0029","lesson":3,"index":9,"okDist":true,"avoid":["2354","2654"],"segments":[[[26,35]],[[11,20]],[[3,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"réfléchir","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"J’ai besoin de temps pour réfléchir.","sentence1_en":"I need time to think.","sentence2":"Laisse-moi réfléchir une minute.","sentence2_en":"Let me think for a minute.","sentence3":"Je réfléchis encore.","sentence3_en":"I’m still thinking.","forms":["réfléchir","réfléchis"],"tip":"réfléchir à 接要思考的事物。pour réfléchir 裡的 pour 說明目的，後面用原形。"},
+{"id":"fr_0030","category":"核心問句詞","word":"pouvoir","lang":"french","meaning":"can","zh":"詢問許可的可以","ark":{"kind":"word","noSolo":false,"id":"0030","lesson":3,"index":10,"okDist":true,"avoid":["0531","0532","0559","1830"],"segments":[[[3,7]],[[3,7]],[[3,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pouvoir","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je peux laisser ça ici ?","sentence1_en":"Can I leave this here?","sentence2":"Je peux utiliser cette table ?","sentence2_en":"Can I use this table?","sentence3":"Je peux attendre à l’intérieur ?","sentence3_en":"Can I wait inside?","forms":["peux"],"tip":"Je peux … ? 用語調提出請求，peux 後面的動詞保持原形。","sense":"permission"},
+{"id":"fr_0031","category":"核心問句詞","word":"ne ... pas","lang":"french","meaning":"not","zh":"用否定糾正物主、方向或地點的判斷","ark":{"kind":"construction","noSolo":true,"id":"0031","lesson":4,"index":1,"okDist":false,"avoid":[],"segments":[[[3,5],[9,12]],[[3,5],[9,12]],[[8,10],[14,17]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"Ce n’est pas à moi.","modes":["definition","matching","sentenceTiles"],"multi":false},"sentence1":"Ce n’est pas à moi.","sentence1_en":"This is not mine.","sentence2":"Ce n’est pas la bonne direction.","sentence2_en":"That’s not the right direction.","sentence3":"La gare n’est pas là-bas.","sentence3_en":"The train station is not there.","forms":[],"tip":"ne 和 pas 夾住變位動詞。ne 遇到 est 省音成 n’est，合起來就是 n’est pas。"},
+{"id":"fr_0032","category":"基礎動作1","word":"manger","lang":"french","meaning":"eat","zh":"吃東西","ark":{"kind":"word","noSolo":false,"id":"0032","lesson":4,"index":2,"okDist":true,"avoid":[],"segments":[[[8,14]],[[19,25]],[[20,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"manger","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je dois manger quelque chose.","sentence1_en":"I need to eat something.","sentence2":"Est-ce que je peux manger ça ?","sentence2_en":"Can I eat this?","sentence3":"Qu’est-ce que tu as mangé au déjeuner ?","sentence3_en":"What did you eat for lunch?","forms":["manger","mangé"],"tip":"manger 在另一個動詞後可用原形。要說已經吃過，用 avoir 加 mangé，如 j’ai mangé。"},
+{"id":"fr_0033","category":"基礎動作1","word":"boire","lang":"french","meaning":"drink","zh":"喝飲料","ark":{"kind":"word","noSolo":false,"id":"0033","lesson":4,"index":3,"okDist":true,"avoid":["1058","1809"],"segments":[[[15,20]],[[17,21]],[[6,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"boire","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je ne peux pas boire ça. C’est trop chaud.","sentence1_en":"I can’t drink this. It’s too hot.","sentence2":"Qu’est-ce que tu bois d’habitude ?","sentence2_en":"What do you usually drink?","sentence3":"Je ne bois pas de café la nuit.","sentence3_en":"I don’t drink coffee at night.","forms":["boire","bois"],"tip":"pouvoir 後接原形 boire，如 je peux boire。單獨說「我喝」用 je bois，過去分詞則是 bu。"},
+{"id":"fr_0034","category":"基礎動作1","word":"faire pipi","lang":"french","meaning":"pee","zh":"小便","ark":{"kind":"phrase","noSolo":false,"id":"0034","lesson":4,"index":4,"okDist":true,"avoid":["0035","0867","0868"],"segments":[[[8,18]],[[6,15]],[[11,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"faire pipi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je dois faire pipi.","sentence1_en":"I need to pee.","sentence2":"Tu as fait pipi avant de te coucher ?","sentence2_en":"Did you pee before bed?","sentence3":"Le chien a fait pipi par terre.","sentence3_en":"The dog peed on the floor.","forms":["faire pipi","fait pipi"],"tip":"faire pipi 是口語，faire 要跟主詞變化。想說得含蓄一點可以用 aller aux toilettes。","sense":"verb"},
+{"id":"fr_0035","category":"基礎動作1","word":"faire caca","lang":"french","meaning":"poop","zh":"大便","ark":{"kind":"phrase","noSolo":false,"id":"0035","lesson":4,"index":5,"okDist":true,"avoid":["0034","0867","0868"],"segments":[[[8,18]],[[15,24]],[[6,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"faire caca","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je dois faire caca.","sentence1_en":"I need to poop.","sentence2":"Le bébé a déjà fait caca ?","sentence2_en":"Has the baby pooped yet?","sentence3":"Tu as fait caca à l’école aujourd’hui ?","sentence3_en":"Did you poop at school today?","forms":["faire caca","fait caca"],"tip":"faire caca 常用來跟孩子說「大便」。變位的是 faire，如 il fait caca。","sense":"verb"},
+{"id":"fr_0036","category":"基礎動作1","word":"dormir","lang":"french","meaning":"sleep","zh":"睡眠","ark":{"kind":"word","noSolo":false,"id":"0036","lesson":4,"index":6,"okDist":true,"avoid":["2075","2099"],"segments":[[[11,16]],[[15,21]],[[5,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dormir","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu as bien dormi ?","sentence1_en":"Did you sleep well?","sentence2":"Je n’ai pas pu dormir la nuit dernière.","sentence2_en":"I couldn’t sleep last night.","sentence3":"J’ai dormi sur le canapé.","sentence3_en":"I slept on the sofa.","forms":["dormi","dormir"],"tip":"dormir 是睡覺。je dors、tu dors 都沒有 m，換成 nous dormons 時 m 又出現。"},
+{"id":"fr_0037","category":"基礎名詞1","word":"eau","lang":"french","meaning":"water","zh":"水（液體）","ark":{"kind":"word","noSolo":false,"id":"0037","lesson":4,"index":7,"okDist":true,"avoid":["1914","2735","2781"],"segments":[[[30,33]],[[6,9]],[[12,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"eau","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Est-ce que je peux avoir de l’eau ?","sentence1_en":"Can I have some water?","sentence2":"Cette eau est potable ?","sentence2_en":"Is this water safe to drink?","sentence3":"Il y a de l’eau par terre.","sentence3_en":"There is water on the floor.","forms":["eau"],"tip":"eau 是陰性，前面用省音的 l’。要一些水說 de l’eau，一杯水是 un verre d’eau。"},
+{"id":"fr_0038","category":"基礎名詞1","word":"chaud","lang":"french","meaning":"hot","zh":"物體／液體燙熱","ark":{"kind":"word","noSolo":false,"id":"0038","lesson":4,"index":8,"okDist":true,"avoid":["0039","0815","0817"],"segments":[[[20,26]],[[28,34]],[[29,35]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"chaud","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"La poêle est encore chaude.","sentence1_en":"The pan is still hot.","sentence2":"L’eau de la douche est trop chaude.","sentence2_en":"The shower water is too hot.","sentence3":"Fais attention. La tasse est chaude.","sentence3_en":"Be careful. The cup is hot.","forms":["chaude"],"tip":"咖啡熱說 Le café est chaud.，水熱說 L’eau est chaude. 人覺得熱則說 J’ai chaud."},
+{"id":"fr_0039","category":"基礎名詞1","word":"froid","lang":"french","meaning":"cold","zh":"飲食或接觸時，東西的溫度低、摸起來或吃起來冷","ark":{"kind":"word","noSolo":false,"id":"0039","lesson":4,"index":9,"okDist":true,"avoid":["0038","0301","0815","0817"],"segments":[[[27,33]],[[33,38]],[[22,27]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"froid","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je pourrais avoir de l’eau froide ?","sentence1_en":"Could I have some cold water?","sentence2":"Mets des chaussettes, le sol est froid.","sentence2_en":"Put some socks on. The floor’s cold.","sentence3":"Attends, c’est encore froid au milieu.","sentence3_en":"Wait, this is still cold in the middle.","forms":["froide","froid"],"tip":"le café est froid 和 l’eau est froide 的詞尾依名詞而變。自己感到冷則說 J’ai froid.","sense":"temperature"},
+{"id":"fr_0040","category":"基礎名詞1","word":"café","lang":"french","meaning":"coffee","zh":"咖啡","ark":{"kind":"word","noSolo":false,"id":"0040","lesson":4,"index":10,"okDist":true,"avoid":["0341"],"segments":[[[3,7]],[[11,15]],[[17,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"café","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Le café est trop amer.","sentence1_en":"The coffee is too bitter.","sentence2":"Tu veux du café ?","sentence2_en":"Would you like some coffee?","sentence3":"J’ai renversé du café sur ma chemise.","sentence3_en":"I spilled coffee on my shirt.","forms":["café"],"tip":"un café 可以指一杯咖啡。du café 則表示一些咖啡。要說喝咖啡常搭配 prendre un café。"},
+{"id":"fr_0041","category":"基礎名詞1","word":"thé","lang":"french","meaning":"tea","zh":"茶","ark":{"kind":"word","noSolo":false,"id":"0041","lesson":5,"index":1,"okDist":true,"avoid":[],"segments":[[[3,6]],[[16,19]],[[19,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"thé","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Le thé est chaud.","sentence1_en":"The tea is hot.","sentence2":"J’ai préparé du thé pour tout le monde.","sentence2_en":"I made some tea for everyone.","sentence3":"Il reste encore du thé dans la théière.","sentence3_en":"There’s still some tea in the pot.","forms":["thé"],"tip":"du thé 是一些茶，un thé 可以指一杯。要指定一杯茶的容器也能說 une tasse de thé。"},
+{"id":"fr_0042","category":"基礎名詞1","word":"ça","lang":"french","meaning":"this","zh":"指稱眼前／近處事物的這個","ark":{"kind":"word","noSolo":false,"id":"0042","lesson":5,"index":2,"okDist":true,"avoid":["0049"],"segments":[[[16,18]],[[10,12]],[[14,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ça","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Je peux essayer ça ?","sentence1_en":"Can I try this one?","sentence2":"Je prends ça.","sentence2_en":"I’ll take this one.","sentence3":"Qu’est-ce que ça veut dire ?","sentence3_en":"What does this mean?","forms":["ça"],"tip":"口語指眼前的東西常說 ça，例如 C’est quoi, ça ?名詞前要改用 ce、cette 等形式。"},
+{"id":"fr_0043","category":"基礎名詞1","word":"ce … -là","lang":"french","meaning":"that","zh":"修飾名詞的那個","ark":{"kind":"construction","noSolo":true,"id":"0043","lesson":5,"index":3,"okDist":false,"avoid":[],"segments":[[[0,2],[9,12]],[[0,2],[12,15]],[[0,2],[11,14]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"Ce billet-là est à toi ?","modes":["definition","matching","sentenceTiles"],"multi":false},"sentence1":"Ce billet-là est à toi ?","sentence1_en":"Is that ticket yours?","sentence2":"Ce téléphone-là est à moi.","sentence2_en":"That phone is mine.","sentence3":"Ce bâtiment-là est sûr ?","sentence3_en":"Is that building safe?","forms":[],"tip":"ce 放名詞前，-là 接在名詞後，例如 ce sac-là。說那一個時，別把 -là 接到 ce 上。"},
+{"id":"fr_0044","category":"基礎名詞1","word":"ces","lang":"french","meaning":"these","zh":"指說話者這邊的多個東西","ark":{"kind":"word","noSolo":false,"id":"0044","lesson":5,"index":4,"okDist":true,"avoid":[],"segments":[[[0,3]],[[0,3]],[[11,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ces","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ces deux paires de chaussures sont à moi.","sentence1_en":"These two pairs of shoes are both mine.","sentence2":"Ces tasses sont toutes propres ?","sentence2_en":"Are all these cups clean?","sentence3":"Il me faut ces deux sacs.","sentence3_en":"I need both of these bags.","forms":["Ces","ces"],"tip":"ces 後接複數名詞，陰陽性都一樣。對比近處和遠處時，可以在名詞後加 -ci 或 -là。"},
+{"id":"fr_0045","category":"基礎名詞1","word":"ces ... -là","lang":"french","meaning":"those","zh":"指不在說話者身邊的多個東西","ark":{"kind":"construction","noSolo":true,"id":"0045","lesson":5,"index":5,"okDist":false,"avoid":[],"segments":[[[0,3],[15,18]],[[18,21],[32,35]],[[33,36],[44,47]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"Ces deux places-là sont libres ?","modes":["definition","matching","sentenceTiles"],"multi":false},"sentence1":"Ces deux places-là sont libres ?","sentence1_en":"Are both of those seats free?","sentence2":"Tu peux me passer ces serviettes-là ?","sentence2_en":"Could you pass me those towels?","sentence3":"Je n’arrive à atteindre aucun de ces cartons-là.","sentence3_en":"I can’t reach any of those boxes.","forms":[],"tip":"名詞用複數，前面配 ces，後面加 -là。比較 ce sac-là 和 ces sacs-là。"},
+{"id":"fr_0046","category":"基礎名詞1","word":"un","lang":"french","meaning":"one","zh":"數量一","ark":{"kind":"word","noSolo":false,"id":"0046","lesson":5,"index":6,"okDist":true,"avoid":[],"segments":[[[21,23]],[[12,14]],[[17,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"un","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je n’ai besoin que d’un billet.","sentence1_en":"I only need one ticket.","sentence2":"Il n’y a qu’un lit dans cette chambre.","sentence2_en":"There’s only one bed in this room.","sentence3":"On essaie encore une fois.","sentence3_en":"Let’s try one more time.","forms":["un","une"],"tip":"un 和 une 要配合名詞的性別。比較 un café 和 une tasse，數量都是一。"},
+{"id":"fr_0047","category":"基礎名詞1","word":"deux","lang":"french","meaning":"two","zh":"數量二","ark":{"kind":"word","noSolo":false,"id":"0047","lesson":5,"index":7,"okDist":true,"avoid":[],"segments":[[[14,18]],[[17,21]],[[20,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"deux","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je peux avoir deux cafés ?","sentence1_en":"Can I get two coffees?","sentence2":"J’attends depuis deux heures.","sentence2_en":"I’ve been waiting for two hours.","sentence3":"Il nous faut encore deux chaises.","sentence3_en":"We need two more chairs.","forms":["deux"],"tip":"deux 單獨讀時 x 不發音。deux ans 裡跟後面的母音連音，能聽到 z。"},
+{"id":"fr_0048","category":"基礎名詞1","word":"trois","lang":"french","meaning":"three","zh":"數量三","ark":{"kind":"word","noSolo":false,"id":"0048","lesson":5,"index":8,"okDist":true,"avoid":[],"segments":[[[19,24]],[[5,10]],[[21,26]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"trois","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Le train part dans trois minutes.","sentence1_en":"The train leaves in three minutes.","sentence2":"J’ai trois appels manqués.","sentence2_en":"I have three missed calls.","sentence3":"Nous y sommes restés trois nuits.","sentence3_en":"We stayed there for three nights.","forms":["trois"],"tip":"trois 單獨讀時 s 不發音。trois heures 裡跟後面的母音連音，能聽到 z。"},
+{"id":"fr_0049","category":"基礎名詞1","word":"ça","lang":"french","meaning":"it","zh":"回指／指認談論中的物品","ark":{"kind":"word","noSolo":false,"id":"0049","lesson":5,"index":9,"okDist":true,"avoid":["0042","2788"],"segments":[[[12,14]],[[13,15]],[[13,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ça","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"C’est quoi, ça ?","sentence1_en":"What is it?","sentence2":"C’est à toi, ça ?","sentence2_en":"Is it yours?","sentence3":"C’est cassé, ça ?","sentence3_en":"Is it broken?","forms":["ça"],"tip":"你們已經在談同一樣東西，接下來用 ça 指回它，就不用再說一次物品名稱。"},
+{"id":"fr_0050","category":"基礎名詞1","word":"œuf","lang":"french","meaning":"egg","zh":"食用雞蛋","ark":{"kind":"word","noSolo":false,"id":"0050","lesson":5,"index":10,"okDist":true,"avoid":[],"segments":[[[44,48]],[[2,5]],[[20,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"œuf","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Combien de temps faut-il faire bouillir les œufs ?","sentence1_en":"How long should I boil the eggs?","sentence2":"L’œuf est encore cru.","sentence2_en":"The egg is still raw.","sentence3":"J’ai fait tomber un œuf par terre.","sentence3_en":"I dropped an egg on the floor.","forms":["œufs","œuf"],"tip":"一顆是 un œuf，多顆是 des œufs。單數結尾的 f 聽得到，複數 œufs 裡的 f 和 s 都不發音。"},
+{"id":"fr_0051","category":"基礎名詞1","word":"pain","lang":"french","meaning":"bread","zh":"麵包","ark":{"kind":"word","noSolo":false,"id":"0051","lesson":6,"index":1,"okDist":true,"avoid":["1821","2604"],"segments":[[[3,7]],[[18,22]],[[15,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pain","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Le pain est dur.","sentence1_en":"The bread is hard.","sentence2":"Tu peux couper le pain ?","sentence2_en":"Can you cut the bread?","sentence3":"J’ai acheté du pain ce matin.","sentence3_en":"I bought some bread this morning.","forms":["pain"],"tip":"le pain 指眼前的麵包，du pain 是一些麵包。說一片麵包用 une tranche de pain，de 後面不再加 du。"},
+{"id":"fr_0052","category":"基礎名詞1","word":"lait","lang":"french","meaning":"milk","zh":"牛奶","ark":{"kind":"word","noSolo":false,"id":"0052","lesson":6,"index":2,"okDist":true,"avoid":["2603"],"segments":[[[21,25]],[[11,15]],[[25,29]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"lait","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu peux me verser du lait ?","sentence1_en":"Can you pour me some milk?","sentence2":"Tu veux du lait dans ton café ?","sentence2_en":"Do you want milk in your coffee?","sentence3":"Il faut qu’on rachète du lait.","sentence3_en":"We need to buy more milk.","forms":["lait"],"tip":"du lait 表示一些牛奶。前面已經說出量時改用 de，例如 un peu de lait、un verre de lait。"},
+{"id":"fr_0053","category":"基礎名詞1","word":"quatre","lang":"french","meaning":"four","zh":"數量四","ark":{"kind":"word","noSolo":false,"id":"0053","lesson":6,"index":3,"okDist":true,"avoid":[],"segments":[[[18,24]],[[14,20]],[[24,30]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"quatre","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"On pourrait avoir quatre petites assiettes ?","sentence1_en":"Could we have four small plates?","sentence2":"Notre chien a quatre ans.","sentence2_en":"Our dog is four years old.","sentence3":"D’ici à la gare, il y a quatre kilomètres.","sentence3_en":"It’s four kilometers from here to the station.","forms":["quatre"],"tip":"24 寫成 vingt-quatre，不用 et。對照二十一 vingt et un，二十一的個位是 un，要加 et。"},
+{"id":"fr_0054","category":"基礎名詞1","word":"cinq","lang":"french","meaning":"five","zh":"數量五","ark":{"kind":"word","noSolo":false,"id":"0054","lesson":6,"index":4,"okDist":true,"avoid":[],"segments":[[[18,22]],[[24,28]],[[10,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cinq","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu peux me donner cinq minutes ?","sentence1_en":"Can you give me five minutes?","sentence2":"Le bus passe toutes les cinq minutes.","sentence2_en":"The bus comes every five minutes.","sentence3":"J’ai payé cinq dollars pour ça.","sentence3_en":"I paid five dollars for this.","forms":["cinq"],"tip":"25 寫成 vingt-cinq，不用 et。對照二十一 vingt et un，二十一的個位是 un，要加 et。"},
+{"id":"fr_0055","category":"基礎名詞1","word":"six","lang":"french","meaning":"six","zh":"數量六","ark":{"kind":"word","noSolo":false,"id":"0055","lesson":6,"index":5,"okDist":true,"avoid":[],"segments":[[[17,20]],[[7,10]],[[11,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"six","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je me réveille à six heures.","sentence1_en":"I wake up at six.","sentence2":"Il y a six personnes dans la file.","sentence2_en":"There are six people in line.","sentence3":"On tient à six à cette table ?","sentence3_en":"Can we fit six people at this table?","forms":["six"],"tip":"six 單獨數時能聽到 s 音。six minutes 裡 x 不發音，six ans 則連音讀 z。"},
+{"id":"fr_0056","category":"基礎名詞1","word":"lit","lang":"french","meaning":"bed","zh":"睡床","ark":{"kind":"word","noSolo":false,"id":"0056","lesson":6,"index":6,"okDist":true,"avoid":[],"segments":[[[18,21]],[[33,36]],[[22,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"lit","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je suis encore au lit.","sentence1_en":"I’m still in bed.","sentence2":"J’ai laissé mon téléphone sur le lit.","sentence2_en":"I left my phone on the bed.","sentence3":"On peut rapprocher le lit du mur ?","sentence3_en":"Can we move the bed closer to the wall?","forms":["lit"],"tip":"sur le lit 裡，le 和 lit 一起放在 sur 後面。le 是陽性單數的冠詞。"},
+{"id":"fr_0057","category":"基礎名詞1","word":"rêver","lang":"french","meaning":"dream","zh":"睡著時作夢（動詞）","ark":{"kind":"word","noSolo":false,"id":"0057","lesson":6,"index":7,"okDist":true,"avoid":["0058"],"segments":[[[17,21]],[[21,26]],[[5,9]]],"cloze":[1],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"rêver","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Cette nuit, j’ai rêvé qu’il y avait un ours dans notre cuisine.","sentence1_en":"I dreamed there was a bear in our kitchen last night.","sentence2":"Ça t’arrive aussi de rêver du boulot ?","sentence2_en":"Do you ever dream about work too?","sentence3":"J’ai rêvé que j’avais oublié mon téléphone dans le train.","sentence3_en":"I dreamed I’d left my phone on the train.","forms":["rêvé","rêver"],"tip":"rêver de 加人或事物，rêver que 則引出夢裡發生的整件事。複合過去式用 j’ai rêvé。","sense":"in sleep"},
+{"id":"fr_0058","category":"基礎名詞1","word":"rêve","lang":"french","meaning":"dream","zh":"夢想／人生願望","ark":{"kind":"word","noSolo":false,"id":"0058","lesson":6,"index":8,"okDist":true,"avoid":["0057"],"segments":[[[22,26]],[[37,41]],[[3,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"rêve","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ça a toujours été mon rêve.","sentence1_en":"That has always been my dream.","sentence2":"Je travaille encore pour réaliser ce rêve.","sentence2_en":"I’m still working toward that dream.","sentence3":"Ce rêve s’est enfin réalisé.","sentence3_en":"The dream finally came true.","forms":["rêve"],"tip":"說人生的夢想也用 rêve。réaliser un rêve 表示把夢想實現，rêver 才是動詞。","sense":"ambition"},
+{"id":"fr_0059","category":"基礎名詞1","word":"papier toilette","lang":"french","meaning":"toilet paper","zh":"衛生紙","ark":{"kind":"phrase","noSolo":false,"id":"0059","lesson":6,"index":9,"okDist":true,"avoid":[],"segments":[[[10,25]],[[15,30]],[[21,36]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"papier toilette","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Où est le papier toilette ?","sentence1_en":"Where is the toilet paper?","sentence2":"On n’a plus de papier toilette.","sentence2_en":"We’re out of toilet paper.","sentence3":"Il y a un rouleau de papier toilette de rechange sous le lavabo.","sentence3_en":"There’s an extra roll of toilet paper under the sink.","forms":["papier toilette"],"tip":"le papier toilette 中的 le 是陽性單數冠詞。"},
+{"id":"fr_0060","category":"基礎名詞1","word":"argent","lang":"french","meaning":"money","zh":"金錢","ark":{"kind":"word","noSolo":false,"id":"0060","lesson":6,"index":10,"okDist":true,"avoid":["1957"],"segments":[[[20,26]],[[26,32]],[[17,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"argent","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Je n’ai pas assez d’argent.","sentence1_en":"I don’t have enough money.","sentence2":"Je n’ai pas pris autant d’argent avec moi aujourd’hui.","sentence2_en":"I didn’t bring that much money today.","sentence3":"J’économise de l’argent pour un voyage.","sentence3_en":"I’m saving money for a trip.","forms":["argent"],"tip":"argent 以母音開頭，說這筆錢用 l’argent，泛指有些錢可說 de l’argent。"},
+{"id":"fr_0061","category":"基礎名詞1","word":"économiser","lang":"french","meaning":"save","zh":"儲蓄金錢","ark":{"kind":"word","noSolo":false,"id":"0061","lesson":7,"index":1,"okDist":true,"avoid":["0567","0738"],"segments":[[[2,11]],[[11,21]],[[11,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"économiser","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"J’économise pour ça depuis des mois.","sentence1_en":"I’ve been saving for this for months.","sentence2":"On devrait économiser un peu d’argent pour plus tard.","sentence2_en":"We should save some money for later.","sentence3":"J’ai enfin économisé assez pour l’acheter.","sentence3_en":"I finally saved enough to buy it.","forms":["économise","économiser","économisé"],"tip":"économiser de l’argent 是存錢。例句 J’économise pour ça 裡，pour ça 說明為了什麼而存。","sense":"money"},
+{"id":"fr_0062","category":"基礎名詞1","word":"sept","lang":"french","meaning":"seven","zh":"數量七","ark":{"kind":"word","noSolo":false,"id":"0062","lesson":7,"index":2,"okDist":true,"avoid":[],"segments":[[[32,36]],[[10,14]],[[12,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sept","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"La livraison à elle seule coûte sept dollars ?","sentence1_en":"Is shipping alone seven dollars?","sentence2":"J’ai lavé sept chemises.","sentence2_en":"I washed seven shirts.","sentence3":"J’ai encore sept messages auxquels répondre.","sentence3_en":"I still have seven messages to answer.","forms":["sept"],"tip":"27 寫成 vingt-sept，不用 et。對照二十一 vingt et un，二十一的個位是 un，要加 et。"},
+{"id":"fr_0063","category":"基礎名詞1","word":"huit","lang":"french","meaning":"eight","zh":"數量八","ark":{"kind":"word","noSolo":false,"id":"0063","lesson":7,"index":3,"okDist":true,"avoid":[],"segments":[[[19,23]],[[13,17]],[[25,29]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"huit","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Le magasin ouvre à huit heures.","sentence1_en":"The store opens at eight.","sentence2":"Je travaille huit heures par jour.","sentence2_en":"I work eight hours a day.","sentence3":"La pièce peut accueillir huit personnes.","sentence3_en":"The room can hold eight people.","forms":["huit"],"tip":"huit 單獨讀時有 t 音，huit jours 裡通常聽不到 t，huit heures 又會聽見。"},
+{"id":"fr_0064","category":"基礎名詞1","word":"neuf","lang":"french","meaning":"nine","zh":"數量九","ark":{"kind":"word","noSolo":false,"id":"0064","lesson":7,"index":4,"okDist":true,"avoid":[],"segments":[[[5,9]],[[7,11]],[[13,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"neuf","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"J’ai neuf appels manqués.","sentence1_en":"I’ve got nine missed calls.","sentence2":"Il y a neuf noms sur la liste.","sentence2_en":"There are nine names on the list.","sentence3":"J’ai imprimé neuf exemplaires.","sentence3_en":"I printed nine copies.","forms":["neuf"],"tip":"neuf 單獨讀結尾是 f 音。在 neuf ans、neuf heures 這兩個常見搭配裡會變成 v 音。"},
+{"id":"fr_0065","category":"基礎名詞1","word":"zéro","lang":"french","meaning":"zero","zh":"數量零","ark":{"kind":"word","noSolo":false,"id":"0065","lesson":7,"index":5,"okDist":true,"avoid":[],"segments":[[[25,29]],[[25,29]],[[31,35]]],"cloze":[1,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"zéro","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Le minuteur est arrivé à zéro.","sentence1_en":"The timer reached zero.","sentence2":"Le score est toujours de zéro à zéro.","sentence2_en":"The score is still zero to zero.","sentence3":"La température est descendue à zéro.","sentence3_en":"The temperature dropped to zero.","forms":["zéro"],"tip":"zéro 的 é 有重音符號。說零度用 zéro degré，degré 用單數。"},
+{"id":"fr_0066","category":"數量限制","word":"au moins","lang":"french","meaning":"at least","zh":"至少","ark":{"kind":"phrase","noSolo":false,"id":"0066","lesson":7,"index":6,"okDist":true,"avoid":[],"segments":[[[11,19]],[[14,22]],[[16,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"au moins","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ça prendra au moins dix minutes.","sentence1_en":"It’ll take at least ten minutes.","sentence2":"Il faut avoir au moins dix-huit ans pour entrer.","sentence2_en":"You have to be at least eighteen to enter.","sentence3":"Je l’ai vérifié au moins trois fois.","sentence3_en":"I’ve checked it at least three times.","forms":["au moins"],"tip":"「au moins ＋ 數字」劃出下限。說至少三個，拿三個就夠了，四個也可以。"},
+{"id":"fr_0067","category":"數量限制","word":"minimum","lang":"french","meaning":"minimum","zh":"最低限度／最低數額","ark":{"kind":"word","noSolo":false,"id":"0067","lesson":7,"index":7,"okDist":true,"avoid":[],"segments":[[[10,17]],[[20,27]],[[11,18]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"minimum","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Le nombre minimum de joueurs est de deux.","sentence1_en":"The minimum number of players is two.","sentence2":"Y a-t-il un montant minimum à dépenser dans ce restaurant ?","sentence2_en":"Is there a minimum spend at this restaurant?","sentence3":"Le montant minimum à dépenser est de 200 dollars par personne.","sentence3_en":"The minimum spend is $200 per person.","forms":["minimum"],"tip":"說最低消費或最低門檻用 minimum。給對方一個數字，告訴他「至少要這麼多」可用 au moins。"},
+{"id":"fr_0068","category":"數量限制","word":"maximum","lang":"french","meaning":"maximum","zh":"最高限度","ark":{"kind":"word","noSolo":false,"id":"0068","lesson":7,"index":8,"okDist":true,"avoid":[],"segments":[[[26,33]],[[46,53]],[[15,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"maximum","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"On peut rester 90 minutes maximum.","sentence1_en":"We can stay for a maximum of 90 minutes.","sentence2":"L’ascenseur peut transporter dix personnes au maximum.","sentence2_en":"The elevator can carry a maximum of ten people.","sentence3":"Même au volume maximum, je l’entends à peine.","sentence3_en":"Even at maximum volume, I can barely hear it.","forms":["maximum"],"tip":"看到 maximum 要找的是上限。標示最多五人，五人剛好可以，第六個人就超過了。"},
+{"id":"fr_0069","category":"副詞","word":"trop","lang":"french","meaning":"too","zh":"超過合適程度的太","ark":{"kind":"word","noSolo":false,"id":"0069","lesson":7,"index":9,"okDist":true,"avoid":[],"segments":[[[19,23]],[[9,13]],[[20,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"trop","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Le café est encore trop chaud.","sentence1_en":"The coffee is still too hot.","sentence2":"Ça prend trop de temps.","sentence2_en":"This is taking too long.","sentence3":"Nous sommes arrivés trop tard.","sentence3_en":"We got there too late.","forms":["trop"],"tip":"一杯咖啡很燙還是能喝，燙到喝不了才是 trop 的語氣。只想加強程度可用 très。"},
+{"id":"fr_0070","category":"副詞","word":"très","lang":"french","meaning":"very","zh":"很／非常","ark":{"kind":"word","noSolo":false,"id":"0070","lesson":7,"index":10,"okDist":true,"avoid":[],"segments":[[[16,20]],[[8,12]],[[6,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"très","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Cette pièce est très calme.","sentence1_en":"This room is very quiet.","sentence2":"Je suis très occupé cette semaine.","sentence2_en":"I’m very busy this week.","sentence3":"C’est très loin d’ici.","sentence3_en":"It’s very far from here.","forms":["très"],"tip":"très 加強程度，本身沒有「超過可以接受的程度」這層意思。說太過頭可用 trop。"},
+{"id":"fr_0071","category":"基礎狀態1-描述自己","word":"content","lang":"french","meaning":"happy","zh":"自己高興、看得出別人開心","ark":{"kind":"word","noSolo":false,"id":"0071","lesson":8,"index":1,"okDist":true,"avoid":["1234","1235","1236","1238","1240"],"segments":[[[8,15]],[[12,19]],[[18,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":["1238.S1","1238.S2","1238.S3"],"tiles":[1,2,3],"speak":"content","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je suis content de l’entendre.","sentence1_en":"I’m happy to hear that.","sentence2":"Tu as l’air content. Tu as eu ton jour de congé ?","sentence2_en":"You look happy. Did you get the day off?","sentence3":"J’étais tellement content de retrouver cette photo.","sentence3_en":"Finding that photo made me so happy.","forms":["content"],"tip":"男性說 Je suis content.，女性說 Je suis contente. 寫成 contente 時，結尾的 t 也聽得到了。"},
+{"id":"fr_0072","category":"基礎狀態1-描述自己","word":"sourire","lang":"french","meaning":"smile","zh":"因為高興等原因而微笑","ark":{"kind":"word","noSolo":false,"id":"0072","lesson":8,"index":2,"okDist":true,"avoid":["1426","1631"],"segments":[[[12,18]],[[29,36]],[[15,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sourire","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Pourquoi tu souris ?","sentence1_en":"Why are you smiling?","sentence2":"Je ne peux pas m’empêcher de sourire quand je vois cette photo.","sentence2_en":"I can’t help smiling when I see this photo.","sentence3":"Tout le monde, souriez !","sentence3_en":"Everyone, smile!","forms":["souris","sourire","souriez"],"tip":"tu souris 是你在微笑，來自 sourire。注意 une souris 是一隻老鼠，前面的 tu 或 une 能幫你分辨。"},
+{"id":"fr_0073","category":"基礎狀態1-描述自己","word":"triste","lang":"french","meaning":"sad","zh":"難過／令人難過","ark":{"kind":"word","noSolo":false,"id":"0073","lesson":8,"index":3,"okDist":true,"avoid":[],"segments":[[[12,18]],[[22,28]],[[25,31]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"triste","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu as l’air triste aujourd’hui. Ça va ?","sentence1_en":"You look sad today. Are you alright?","sentence2":"La nouvelle m’a rendu triste.","sentence2_en":"The news made me sad.","sentence3":"Cette fin était vraiment triste.","sentence3_en":"That ending was really sad.","forms":["triste"],"tip":"Je suis triste. 是我很難過。triste 的陰性單數不變，複數才寫 tristes，例如 Elles sont tristes."},
+{"id":"fr_0074","category":"基礎狀態1-描述自己","word":"pleurer","lang":"french","meaning":"cry","zh":"哭泣","ark":{"kind":"word","noSolo":false,"id":"0074","lesson":8,"index":4,"okDist":true,"avoid":[],"segments":[[[22,29]],[[14,21]],[[12,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pleurer","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Le bébé s’est remis à pleurer.","sentence1_en":"The baby started crying again.","sentence2":"J’ai envie de pleurer en ce moment.","sentence2_en":"I feel like crying right now.","sentence3":"J’ai failli pleurer quand j’ai entendu ça.","sentence3_en":"I almost cried when I heard that.","forms":["pleurer"],"tip":"se remettre à pleurer 表示又哭起來了。à 後接原形，前面的 s’est remis 才交代是已經發生的事。"},
+{"id":"fr_0075","category":"基礎狀態1-描述自己","word":"en colère","lang":"french","meaning":"angry","zh":"生氣","ark":{"kind":"phrase","noSolo":false,"id":"0075","lesson":8,"index":5,"okDist":true,"avoid":[],"segments":[[[17,26]],[[31,40]],[[12,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"en colère","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je suis toujours en colère à cause de ce qu’il a dit.","sentence1_en":"I’m still angry about what he said.","sentence2":"Cette attitude me met vraiment en colère.","sentence2_en":"That attitude really makes me angry.","sentence3":"Tu as l’air en colère. Qu’est-ce qui s’est passé ?","sentence3_en":"You look angry. What happened?","forms":["en colère"],"tip":"être en colère 是生氣。說話的人換成女性，en colère 仍然一樣。對某人生氣可用 contre。"},
+{"id":"fr_0076","category":"基礎狀態1-描述自己","word":"faim","lang":"french","meaning":"hungry","zh":"飢餓","ark":{"kind":"noun_in_construction","noSolo":true,"id":"0076","lesson":8,"index":6,"okDist":false,"avoid":[],"segments":[[[20,24]],[[6,10]],[[19,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"faim","modes":["definition","matching","blank","sentenceTiles"],"multi":false},"sentence1":"Je commence à avoir faim.","sentence1_en":"I’m getting hungry.","sentence2":"Tu as faim ?","sentence2_en":"Are you hungry?","sentence3":"Je n’ai pas encore faim.","sentence3_en":"I’m not hungry yet.","forms":["faim"],"tip":"法文用 avoir faim 表示餓。說自己餓了是 J’ai faim.，很餓可說 J’ai très faim."},
+{"id":"fr_0077","category":"基礎狀態1-描述自己","word":"soif","lang":"french","meaning":"thirsty","zh":"口渴","ark":{"kind":"noun_in_construction","noSolo":true,"id":"0077","lesson":8,"index":7,"okDist":false,"avoid":[],"segments":[[[5,9]],[[29,33]],[[8,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"soif","modes":["definition","matching","blank","sentenceTiles"],"multi":false},"sentence1":"J’ai soif. Est-ce qu’il y a de l’eau ?","sentence1_en":"I’m thirsty. Is there any water?","sentence2":"C’est trop salé. Ça me donne soif.","sentence2_en":"This is too salty. It’s making me thirsty.","sentence3":"J’avais soif après avoir couru.","sentence3_en":"I was thirsty after running.","forms":["soif"],"tip":"口渴用 avoir soif，如 J’ai soif. 很渴用 très 加在 soif 前，說 J’ai très soif."},
+{"id":"fr_0078","category":"核心問句詞","word":"qu’est-ce que","lang":"french","meaning":"what","zh":"詢問事物／行動的什麼","ark":{"kind":"phrase","noSolo":false,"id":"0078","lesson":8,"index":8,"okDist":true,"avoid":[],"segments":[[[0,13]],[[0,13]],[[0,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"qu’est-ce que","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Qu’est-ce que tu fais ?","sentence1_en":"What are you doing?","sentence2":"Qu’est-ce que tu as dit ?","sentence2_en":"What did you say?","sentence3":"Qu’est-ce que je devrais faire ?","sentence3_en":"What should I do?","forms":["Qu’est-ce que"],"tip":"qu’est-ce que 問事情或內容。若你已經把兩個選項擺出來讓人選，可改用 lequel 問「哪一個」。"},
+{"id":"fr_0079","category":"核心問句詞","word":"être","lang":"french","meaning":"be","zh":"人在某處的be","ark":{"kind":"word","noSolo":false,"id":"0079","lesson":8,"index":9,"okDist":true,"avoid":[],"segments":[[[3,8]],[[16,20]],[[3,8]]],"cloze":[1,2],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"être","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je serai chez moi ce soir.","sentence1_en":"I’ll be home tonight.","sentence2":"Il devrait déjà être ici.","sentence2_en":"He should be here by now.","sentence3":"Où étais-tu hier ?","sentence3_en":"Where were you yesterday?","forms":["serai","être","étais"],"tip":"Je serai chez moi. 是我到時會在家。serai 是 être 的將來式，現在就在家則說 Je suis chez moi."},
+{"id":"fr_0080","category":"核心問句詞","word":"où","lang":"french","meaning":"where","zh":"詢問地點","ark":{"kind":"word","noSolo":false,"id":"0080","lesson":8,"index":10,"okDist":true,"avoid":["0024"],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"où","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Où suis-je ?","sentence1_en":"Where am I?","sentence2":"Où est-ce que je peux remplir ma gourde ?","sentence2_en":"Where can I refill my water bottle?","sentence3":"Où sont les toilettes ?","sentence3_en":"Where is the toilet?","forms":["Où"],"tip":"用 où 等對方回答地點。要問的是出發地或來處，還得留意表示「從」的 de。"},
+{"id":"fr_0081","category":"核心問句詞","word":"venir","lang":"french","meaning":"come","zh":"來／來到說話者的所在","ark":{"kind":"word","noSolo":false,"id":"0081","lesson":9,"index":1,"okDist":true,"avoid":["0627","2487"],"segments":[[[3,8]],[[8,12]],[[13,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"venir","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu viens à quelle heure ?","sentence1_en":"What time are you coming?","sentence2":"Je suis venu ici en bus.","sentence2_en":"I came here by bus.","sentence3":"Merci d’être venu.","sentence3_en":"Thanks for coming.","forms":["viens","venu"],"tip":"suis venu 把 être 的形式 suis 和 venir 的過去分詞 venu 放在一起。"},
+{"id":"fr_0082","category":"核心問句詞","word":"de","lang":"french","meaning":"from","zh":"從某處而來的來源","ark":{"kind":"word","noSolo":false,"id":"0082","lesson":9,"index":2,"okDist":true,"avoid":[],"segments":[[[21,23]],[[22,24]],[[17,19]]],"cloze":[1,2],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"de","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tu viens directement du bureau ?","sentence1_en":"Did you come straight from the office?","sentence2":"Ces biscuits viennent de la boulangerie d’à côté.","sentence2_en":"These cookies are from the bakery next door.","sentence3":"Ce fromage vient d’Italie.","sentence3_en":"This cheese came from Italy.","forms":["du","de","d’"],"tip":"說旅程時，de 標出從哪裡出發。把起點和要去的地方分開看，你就知道它跟哪個地名一起用。"},
+{"id":"fr_0083","category":"核心問句詞","word":"devoir au conditionnel","lang":"french","meaning":"should","zh":"建議／詢問該不該","ark":{"kind":"construction","noSolo":true,"id":"0083","lesson":9,"index":3,"okDist":false,"avoid":["0531","2328"],"segments":[[[14,21]],[[3,10]],[[3,10]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"devoir au conditionnel","modes":["definition","matching","sentenceTiles"],"multi":false},"sentence1":"Est-ce que je devrais apporter quelque chose ?","sentence1_en":"Should I bring anything?","sentence2":"Tu devrais d’abord recharger ton téléphone.","sentence2_en":"You should charge your phone first.","sentence3":"On devrait partir avant qu’il commence à pleuvoir.","sentence3_en":"We should leave before it starts raining.","forms":["devrais","devrait"],"tip":"devoir 用條件式提建議。對朋友說 tu devrais，說自己應該做則用 je devrais，後接原形。"},
+{"id":"fr_0084","category":"核心問句詞","word":"se retrouver","lang":"french","meaning":"meet","zh":"約定碰面","ark":{"kind":"phrase","noSolo":false,"id":"0084","lesson":9,"index":4,"okDist":true,"avoid":["2209","2730"],"segments":[[[24,36]],[[3,14]],[[3,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"se retrouver","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Quand est-ce qu’on peut se retrouver ?","sentence1_en":"When can we meet?","sentence2":"On se retrouve à l’entrée.","sentence2_en":"Let’s meet at the entrance.","sentence3":"On se retrouve en bas.","sentence3_en":"I’ll meet you downstairs.","forms":["se retrouver","se retrouve"],"tip":"se retrouver 裡的代名詞要跟著主詞變。在「se retrouve」裡用 se，放在變位動詞前面。"},
+{"id":"fr_0085","category":"核心問句詞","word":"pourquoi","lang":"french","meaning":"why","zh":"詢問原因","ark":{"kind":"word","noSolo":false,"id":"0085","lesson":9,"index":5,"okDist":true,"avoid":[],"segments":[[[0,8]],[[15,23]],[[8,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pourquoi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Pourquoi est-ce que la porte est ouverte ?","sentence1_en":"Why is the door open?","sentence2":"Je ne sais pas pourquoi mon téléphone est si lent.","sentence2_en":"I don’t know why my phone is so slow.","sentence3":"Tu sais pourquoi ça a un goût différent ?","sentence3_en":"Do you know why this tastes different?","forms":["Pourquoi","pourquoi"],"tip":"pourquoi 問原因，回答時用 parce que 引出完整的理由。"},
+{"id":"fr_0086","category":"核心問句詞","word":"parce que","lang":"french","meaning":"because","zh":"解釋原因的因為","ark":{"kind":"phrase","noSolo":false,"id":"0086","lesson":9,"index":6,"okDist":true,"avoid":[],"segments":[[[23,32]],[[28,37]],[[12,21]]],"cloze":[1,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"parce que","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je ne peux pas y aller parce que je suis malade.","sentence1_en":"I can’t go because I’m sick.","sentence2":"Je suis resté à l’intérieur parce qu’il pleuvait.","sentence2_en":"I stayed inside because it was raining.","sentence3":"J’ai appelé parce que j’avais besoin d’aide.","sentence3_en":"I called because I needed help.","forms":["parce que","parce qu’"],"tip":"parce que 後面接一句理由。接 il 要省音，寫成 parce qu’il，兩個詞仍分開。"},
+{"id":"fr_0087","category":"核心問句詞","word":"donc","lang":"french","meaning":"so","zh":"因果結果的所以","ark":{"kind":"word","noSolo":false,"id":"0087","lesson":9,"index":7,"okDist":true,"avoid":[],"segments":[[[40,44]],[[18,22]],[[22,26]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"donc","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Mon téléphone n’avait plus de batterie, donc je n’ai pas pu t’appeler.","sentence1_en":"My phone died, so I couldn’t call you.","sentence2":"On est en avance, donc on a le temps de prendre un café.","sentence2_en":"We’re early, so we have time for coffee.","sentence3":"La route est bloquée, donc on ne peut pas passer par ici.","sentence3_en":"The road is blocked, so we can’t go this way.","forms":["donc"],"tip":"donc 接結果。前面說下雨，接著說活動取消，donc 就放在引出取消決定的地方。"},
+{"id":"fr_0088","category":"核心問句詞","word":"mais","lang":"french","meaning":"but","zh":"轉折的但是","ark":{"kind":"word","noSolo":false,"id":"0088","lesson":9,"index":8,"okDist":true,"avoid":["1659"],"segments":[[[17,21]],[[13,17]],[[18,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mais","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Je suis fatigué, mais je n’arrive pas à dormir.","sentence1_en":"I’m tired, but I can’t sleep.","sentence2":"J’ai appelé, mais personne n’a répondu.","sentence2_en":"I called, but no one answered.","sentence3":"Je veux celui-ci, mais il est trop cher.","sentence3_en":"I want this one, but it’s too expensive.","forms":["mais"],"tip":"先答應，再補一句「可是我得早點走」，轉折用 mais。後半句才是對方需要留意的限制。"},
+{"id":"fr_0089","category":"核心問句詞","word":"quand","lang":"french","meaning":"when","zh":"詢問時間的何時","ark":{"kind":"word","noSolo":false,"id":"0089","lesson":9,"index":9,"okDist":true,"avoid":[],"segments":[[[0,5]],[[0,5]],[[0,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"quand","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Quand est-ce que le train part ?","sentence1_en":"When does the train leave?","sentence2":"Quand est-ce que je dois revenir ?","sentence2_en":"When should I come back?","sentence3":"Quand est-ce que c’est arrivé ?","sentence3_en":"When did this happen?","forms":["Quand"],"tip":"quand 問事情發生在什麼時候，可以回答明天或下午三點。想知道要花多久，改問 Combien de temps ça prend 。"},
+{"id":"fr_0090","category":"核心問句詞","word":"combien","lang":"french","meaning":"how much","zh":"詢問金錢數額","ark":{"kind":"word","noSolo":false,"id":"0090","lesson":9,"index":10,"okDist":true,"avoid":["0360"],"segments":[[[9,16]],[[11,18]],[[8,15]]],"cloze":[1,2,3],"unique":[2,3],"related":[],"tiles":[1,2,3],"speak":"combien","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ça coûte combien ?","sentence1_en":"How much is this?","sentence2":"Je te dois combien ?","sentence2_en":"How much do I owe you?","sentence3":"Tu sais combien coûte la livraison ?","sentence3_en":"Do you know how much delivery costs?","forms":["combien"],"tip":"結帳時用 combien 問金額，可以指著商品問單價，也可以在拿好幾樣以後問總共多少。"},
+{"id":"fr_0091","category":"核心問句詞","word":"dix","lang":"french","meaning":"ten","zh":"數量十","ark":{"kind":"word","noSolo":false,"id":"0091","lesson":10,"index":1,"okDist":true,"avoid":["0373","0382"],"segments":[[[17,20]],[[22,25]],[[21,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dix","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Avance encore de dix mètres.","sentence1_en":"Walk another ten meters.","sentence2":"Mon rendez-vous est à dix heures.","sentence2_en":"My appointment is at ten.","sentence3":"On se connaît depuis dix ans.","sentence3_en":"We’ve known each other for ten years.","forms":["dix"],"tip":"dix 單獨數讀時能聽到結尾的 s 音，dix ans 連音讀 z，dix jours 裡 x 不發音。"},
+{"id":"fr_0092","category":"核心問句詞","word":"cent","lang":"french","meaning":"hundred","zh":"數量一百","ark":{"kind":"word","noSolo":false,"id":"0092","lesson":10,"index":2,"okDist":true,"avoid":[],"segments":[[[11,15]],[[8,12]],[[22,26]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cent","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ce livre a cent pages.","sentence1_en":"This book has a hundred pages.","sentence2":"Plus de cent personnes sont venues.","sentence2_en":"More than a hundred people came.","sentence3":"Le bâtiment a plus de cent ans.","sentence3_en":"The building is over a hundred years old.","forms":["cent"],"tip":"二百是 deux cents。後面還有數字就去掉 s，例如 deux cent trois。"},
+{"id":"fr_0093","category":"核心問句詞","word":"mille","lang":"french","meaning":"thousand","zh":"數量一千","ark":{"kind":"word","noSolo":false,"id":"0093","lesson":10,"index":3,"okDist":true,"avoid":[],"segments":[[[22,27]],[[13,18]],[[16,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mille","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Cette vidéo a plus de mille vues.","sentence1_en":"This video has over a thousand views.","sentence2":"J’ai plus de mille photos sur mon téléphone.","sentence2_en":"I have more than a thousand photos on my phone.","sentence3":"C’est à près de mille kilomètres.","sentence3_en":"It’s nearly a thousand kilometers away.","forms":["mille"],"tip":"mille 作數字時不加複數 s。兩千寫成 deux mille，跟 deux cents 的寫法不同。"},
+{"id":"fr_0094","category":"基礎地點","word":"toilettes","lang":"french","meaning":"toilet","zh":"廁所／使用廁所的場所","ark":{"kind":"word","noSolo":false,"id":"0094","lesson":10,"index":4,"okDist":true,"avoid":["0886","0887","0888","1378","1379","1380","1381","1382","1383","1384"],"segments":[[[24,33]],[[11,20]],[[4,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"toilettes","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"J’ai besoin d’aller aux toilettes.","sentence1_en":"I need to go to the toilet.","sentence2":"Il y a des toilettes près d’ici ?","sentence2_en":"Is there a toilet nearby?","sentence3":"Les toilettes sont là-bas.","sentence3_en":"The toilet is over there.","forms":["toilettes"],"tip":"問洗手間在哪裡常說 Où sont les toilettes ?toilettes 在這個用法通常用複數，動詞也用 sont。","sense":"restroom"},
+{"id":"fr_0095","category":"基礎地點","word":"ici","lang":"french","meaning":"here","zh":"此處","ark":{"kind":"word","noSolo":false,"id":"0095","lesson":10,"index":5,"okDist":true,"avoid":["0096","0828","0829","0830","0831","0832","0833"],"segments":[[[8,11]],[[8,11]],[[29,32]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ici","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Je suis ici.","sentence1_en":"I’m here.","sentence2":"Attends ici, s’il te plaît.","sentence2_en":"Please wait here.","sentence3":"Est-ce que je peux m’asseoir ici ?","sentence3_en":"Can I sit here?","forms":["ici"],"tip":"ici 指說話的人所在的地方。通話時，兩個人各自說「這裡」，指的可能是兩個不同的地方。"},
+{"id":"fr_0096","category":"基礎地點","word":"là","lang":"french","meaning":"there","zh":"彼處","ark":{"kind":"word","noSolo":false,"id":"0096","lesson":10,"index":6,"okDist":true,"avoid":["0095","0722","0828","0829","0830","0831","0832","0833"],"segments":[[[22,24]],[[15,17]],[[13,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"là","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Qu’est-ce que tu fais là ?","sentence1_en":"What are you doing there?","sentence2":"Je te retrouve là.","sentence2_en":"I’ll meet you there.","sentence3":"C’est encore là ?","sentence3_en":"Is it still there?","forms":["là"],"tip":"là 指你說的那個地方。電話中問對方那邊的情況時，跟自己這邊的 ici 分開用。"},
+{"id":"fr_0097","category":"基礎地點","word":"maison","lang":"french","meaning":"home","zh":"回家／以家為目的地","ark":{"kind":"word","noSolo":false,"id":"0097","lesson":10,"index":7,"okDist":true,"avoid":["0287"],"segments":[[[15,21]],[[24,30]],[[25,31]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"maison","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Je rentre à la maison.","sentence1_en":"I’m going home.","sentence2":"Tu peux me ramener à la maison ?","sentence2_en":"Can you take me home?","sentence3":"Je viens de rentrer à la maison.","sentence3_en":"I just got home.","forms":["maison"],"tip":"à la maison 裡，la 和 maison 一起放在 à 後面。la 是陰性單數的冠詞。"},
+{"id":"fr_0098","category":"基礎地點","word":"en chemin","lang":"french","meaning":"on the way","zh":"前往目的地的途中","ark":{"kind":"phrase","noSolo":false,"id":"0098","lesson":10,"index":8,"okDist":true,"avoid":[],"segments":[[[21,30]],[[8,17]],[[24,33]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"en chemin","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"J’achèterai de l’eau en chemin.","sentence1_en":"I’ll buy some water on the way.","sentence2":"Je suis en chemin maintenant.","sentence2_en":"I’m on my way now.","sentence3":"Nous nous sommes perdus en chemin.","sentence3_en":"We got lost on the way.","forms":["en chemin"],"tip":"對方問你到了沒，回答 en chemin 表示已經出發、還沒到。後面可以補充目的地或還要多久。"},
+{"id":"fr_0099","category":"基礎動作5-行動","word":"aller","lang":"french","meaning":"go","zh":"去某處","ark":{"kind":"word","noSolo":false,"id":"0099","lesson":10,"index":9,"okDist":true,"avoid":["1276"],"segments":[[[10,15]],[[15,20]],[[8,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"aller","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Je dois y aller maintenant.","sentence1_en":"I need to go now.","sentence2":"Par où dois-je aller ?","sentence2_en":"Which way should I go?","sentence3":"Je suis allé à la réception.","sentence3_en":"I went to the front desk.","forms":["aller","allé"],"tip":"suis allé 把 être 的形式 suis 和 aller 的過去分詞 allé 放在一起。"},
+{"id":"fr_0100","category":"基礎動作5-行動","word":"à","lang":"french","meaning":"to","zh":"移動的目的地","ark":{"kind":"word","noSolo":false,"id":"0100","lesson":10,"index":10,"okDist":true,"avoid":["0102"],"segments":[[[13,14]],[[10,11]],[[18,19]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"à","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Je suis allé à la gare à pied.","sentence1_en":"I walked to the station.","sentence2":"Ce bus va à l’aéroport.","sentence2_en":"This bus goes to the airport.","sentence3":"Tu peux m’emmener à l’hôtel ?","sentence3_en":"Can you take me to the hotel?","forms":["à"],"tip":"aller à la gare 是去車站。à 後接 le 時合成 au，例如 aller au marché。à la 保持分開。"}
 );
