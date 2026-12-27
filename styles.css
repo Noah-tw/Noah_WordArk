@@ -2,11 +2,7 @@
    TOKENS
 ═══════════════════════════════════════ */
 :root{
-  /* READABILITY (Aug 2026): global text-scale bump. Everything below uses rem,
-     so this one line raises every font-size in the app ~12.5% at once (16px→18px
-     base) without touching each rule. The primary word/question text is sized
-     with clamp(...,Nvw,...) and is driven by the vw term, not rem, so it is
-     unaffected by this and stays exactly as large as it already was. */
+  /* Original type scale. Keep device text scaling and the card width cap. */
   font-size:112.5%;
   --bg:#F4F6F9;
   --card:#FFFFFF;
@@ -116,7 +112,6 @@ html.is-standalone .screen{height:100vh;}
 /* Mastery filter chips on landing */
 .l-mastery{display:flex;gap:8px;width:100%;}
 
-
 .l-mchip{
   flex:1;padding:11px 6px;border-radius:14px;
   border:2px solid var(--border);background:var(--card);
@@ -126,7 +121,6 @@ html.is-standalone .screen{height:100vh;}
   box-shadow:0 2px 6px rgba(26,26,46,.05);
   min-width:0; white-space:nowrap; letter-spacing:-0.2px;
 }
-
 
 .l-mchip:active{transform:scale(.94);}
 .l-mchip.sel{border-color:var(--green);background:var(--green-lt);color:var(--green-dk);}
@@ -300,7 +294,7 @@ html.is-standalone .screen{height:100vh;}
 #scr-game.hdr-collapsed:not(.review-active) .g-header,
 #scr-game.hdr-collapsed:not(.review-active) .g-subbar{
   max-height:0;padding-top:0;padding-bottom:0;
-  border-bottom-width:0;overflow:hidden;opacity:0;pointer-events:none;
+  border-bottom-width:0;overflow:hidden;opacity:0;pointer-events:none;visibility:hidden;
 }
 /* Slim icon strip — stands in for panel 1+2 while collapsed. It can become the
    topmost visible row (when .g-header collapses away), so it needs its own
@@ -492,7 +486,6 @@ html.is-standalone .screen{height:100vh;}
 /* Pool chips inside filter sheet — full rules defined later in cat-sheet section */
 .fs-pool-row{display:flex;gap:5px;}
 
-
 .fs-pool-chip{
   flex:1;padding:9px 4px 12px;border-radius:12px 12px 0 0;
   border:1.5px solid var(--border2);border-bottom:1.5px solid var(--border2);
@@ -503,7 +496,6 @@ html.is-standalone .screen{height:100vh;}
   margin-top:5px;position:relative;z-index:1;
   display:flex;flex-direction:column;align-items:center;
 }
-
 
 .fs-pool-chip.sel{margin-top:0;padding-bottom:16px;z-index:3;border-bottom:none!important;border-width:3px;}
 .fs-pool-chip-icon{display:block;font-size:1rem;margin-bottom:2px;}
@@ -517,6 +509,9 @@ html.is-standalone .screen{height:100vh;}
   padding:16px 14px 16px;
   display:flex;flex-direction:column;gap:13px;
   -webkit-overflow-scrolling:touch;}
+/* The quiz prompt provides its own spacing. Keep ready and review layouts intact. */
+#q-area:has(>.wcard){gap:5px}
+@media(max-height:760px){#q-area:has(>.rebuild){gap:2px;padding-block:8px}}
 /* Loading skeleton shown while buildQueue runs on large pools */
 @keyframes shimmer{0%{opacity:.4}50%{opacity:.9}100%{opacity:.4}}
 .q-skeleton{height:160px;border-radius:var(--r);background:var(--border);
@@ -526,8 +521,8 @@ html.is-standalone .screen{height:100vh;}
    WORD CARD
 ═══════════════════════════════════════ */
 .wcard{background:var(--card);border-radius:var(--r);border:2px solid var(--border);
-  padding:18px 16px 16px;box-shadow:var(--shadow);flex-shrink:0;}
-.wc-top{display:flex;align-items:center;gap:9px;margin-bottom:14px;}
+  padding:12px 14px;box-shadow:var(--shadow);flex-shrink:0;}
+.wc-top{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
 .wc-badge{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.9px;
   color:var(--green-dk);background:var(--green-lt);padding:4px 12px;border-radius:50px;
   border:1.5px solid rgba(61,181,74,.25);}
@@ -538,26 +533,141 @@ html.is-standalone .screen{height:100vh;}
 .wc-tts:active{transform:translateY(3px);box-shadow:none;}
 .wc-romaji{font-size:.72rem;font-weight:800;color:var(--blue);background:var(--blue-lt);
   border:1.5px solid rgba(41,121,255,.2);border-radius:50px;padding:4px 12px;cursor:pointer;}
-/* Primary word — big & clear */
+/* WordArk — shared study styles.
+   Match the original card and its V41–43 centered Mandarin line.
+   Role selectors live together so Spotlight and review inherit the same
+   hierarchy. Keep feedback states, note panels and navigation independent. */
+:root{
+  --learn-font:'Rubik','Noto Sans Hebrew','Hiragino Sans','Yu Gothic','Noto Sans CJK JP',sans-serif;
+  --learn-copy:'Nunito','PingFang TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif;
+  --learn-mono:'DM Mono',ui-monospace,monospace;
+  --learn-ink:var(--ink);
+  --learn-reading:var(--ink3);
+  --learn-meaning:var(--blue);
+  --learn-zh:var(--ink2);
+  --learn-translation:#0B7DAF;
+  --learn-focus:#9069CD;
+  --learn-head:clamp(1rem,6vw,2.2rem);
+  --learn-list:clamp(1rem,5vw,1.4rem);
+  --learn-compact:1.08rem;
+  --learn-romaji:.9rem;
+  --learn-ruby-min:.81rem;
+  --learn-gloss:1.05rem;
+  --learn-list-en:.9rem;
+  --learn-list-zh:.88rem;
+  --learn-example:.95rem;
+  --learn-example-en:.9rem;
+}
+/* Use the same reference width for a word in portrait, landscape and
+   wide windows. The game container caps the usable card width. */
+@supports (font-size:1cqw){
+  #scr-game{--learn-head:clamp(1rem,6cqw,2.2rem);--learn-list:clamp(1rem,5cqw,1.4rem)}
+}
+@media(max-width:430px){
+  :root{--learn-example:1rem;--learn-example-en:1.03rem;
+    --learn-list-en:1.04rem;--learn-list-zh:1.02rem}
+}
+/* Headwords. Compact lists and answer buttons have different space. */
+.intro-word,.wc-word,.ks-word,.ct-target,.sp-spell{
+  font:900 var(--learn-head)/1.35 var(--learn-font);
+  color:var(--learn-ink);letter-spacing:normal;
+}
+.intro-word,.wc-word,.ks-word,.ct-target,.ielts-word,.sp-spell,.ic-term{
+  word-break:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+.intro-word,.wc-word,.ielts-word,.ic-term{hyphens:auto;text-wrap:balance}
+.ielts-word-row>div,.r-card-toggle>div:first-child,.wc-sent-content{min-width:0}
+:is(.intro-word,.wc-word,.ks-word,.ielts-word,.ic-term,.sp-spell)[data-study-size="long"]{font-size:min(var(--learn-head),var(--learn-compact))}
+@media(max-width:360px){:is(.intro-word,.wc-word,.ks-word,.ielts-word,.ic-term,.sp-spell)[data-study-size="medium"]{font-size:min(var(--learn-head),var(--learn-compact))}}
+/* Allow the left spacer to shrink first. Keep the speaker reachable. */
+.intro-word-row::before{content:"";flex:0 1 48px}
+.intro-word{flex:none;width:fit-content}
+.r-word,.rtip-term{font:900 var(--learn-list)/1.35 var(--learn-font);color:var(--learn-ink)}
+.mc-t,.mbtn,.tile{font:700 1rem/1.4 var(--learn-font);color:var(--learn-ink)}
+.tile{font-size:.95rem}
+.mc-t[data-role=meaning],.mbtn.meaning{font-family:var(--learn-copy)}
+.mbtn.meaning{font-size:.88rem;color:var(--ink2)}
+.match-ja .match-head{font:700 1.23rem/1.3 var(--learn-font)}
+.tile-word,.match-ja .match-head{color:inherit}
+.wc-kanji{font:700 .95rem/1.4 var(--learn-font);color:var(--ink3)}
+.r-word,.mbtn,.mc-t,.tile-word{hyphens:auto}
+.mc-body,.mc-t,.r-word,.r-meaning,.r-hint{overflow-wrap:anywhere}
+
+/* The card's own blue or amber accent also controls its meaning. */
+.intro-meaning,.wc-meaning,.ks-meaning,.ct-meaning,.sp-trans strong,.r-meaning{
+  font:800 var(--learn-gloss)/1.4 var(--learn-copy);
+  color:var(--intro-accent,var(--learn-meaning));overflow-wrap:anywhere;
+}
+.intro-zh-word,.tile-zh,.r-zh,.sp-trans span,.rtip-zh{
+  font:900 var(--learn-gloss)/1.45 var(--learn-copy);
+  color:var(--learn-zh);overflow-wrap:anywhere;
+}
+/* The compact word list and tip index share the V43 review scale. */
+.r-meaning{font-size:var(--learn-list-en);font-weight:700}
+.r-zh,.rtip-zh{font-size:var(--learn-list-zh);font-weight:800}
+.intro-zh-def,.r-zh-def{font:700 .88rem/1.5 var(--learn-copy);color:var(--learn-zh);overflow-wrap:anywhere}
+
+/* Sound cues, independent of definition language. Keep the original
+   monospaced line separate from Japanese kana and actual examples. */
+.intro-romaji,.intro-ipa,.wc-pron,.r-hint,.sp-roman,.ic-translit,.rtip-pron{
+  font:500 var(--learn-romaji)/1.45 var(--learn-mono);
+  color:var(--learn-reading);letter-spacing:normal;overflow-wrap:anywhere;
+}
+.intro-romaji,.wc-pron,.wc-reading{text-wrap:balance}
+.intro-reading,.wc-reading{font:700 1.1rem/1.45 var(--learn-font);color:var(--intro-accent,var(--learn-meaning));overflow-wrap:anywhere}
+.wc-reading{text-align:center;margin:2px 0 6px}
+.wc-sent-reading,.match-ja .match-kana,.sp-reading,.word-audio-example{
+  font:700 .88rem/1.4 var(--learn-font);color:var(--learn-reading);overflow-wrap:anywhere;
+}
+.jp-card .wc-pron{margin-top:3px}
+.jp-card .ks-word{padding-top:6px}
+.ct-tile-label,.ct-slot-rom,.ct-slot-num{white-space:nowrap;color:var(--learn-reading);font-family:var(--learn-mono)}
+.ct-char{font-family:var(--learn-font)}
+.jp-card .intro-word,.jp-card .wc-word,.jp-card .ks-word,.jp-card .r-word,
+.mc-t-script[lang|=ja],.blank-box[lang|=ja],.rtip-term[lang|=ja],.ic-term-cjk{
+  line-height:1.7;letter-spacing:0;word-break:normal;line-break:strict;
+}
+.intro-word ruby,.wc-word ruby,.ks-word ruby,.r-word ruby,.mc-t ruby,.blank-box ruby,
+.intro-word rt,.wc-word rt,.ks-word rt,.r-word rt,.mc-t rt,.blank-box rt{white-space:nowrap}
+
+/* Example, translation and highlighted expression. */
+.intro-sent,.wc-sent-text,.r-sent,.sp-sen{
+  color:var(--learn-ink);font:600 var(--learn-example)/1.8 var(--learn-font);
+  overflow-wrap:anywhere;
+}
+.intro-sent b,.wc-sent-text b,.r-sent b,.sp-sen b,.blank-filled{
+  color:var(--learn-focus);font-weight:900
+}
+.intro-sent-en,.wc-sent-en,.r-sent-trans,.sp-en{
+  font:italic 700 var(--learn-example-en)/1.5 var(--learn-copy);
+  color:var(--intro-accent-dk,var(--learn-translation));overflow-wrap:anywhere;
+}
+.intro-sent-en[lang|=zh],.wc-sent-en[lang|=zh],.r-sent-trans[lang|=zh],.sp-en[lang|=zh]{
+  color:var(--learn-zh);font-style:normal;
+}
+/* Exercise-specific prompts retain the green secondary cues and feedback. */
+.blank-filled{font-size:.95em}
+.blank-box,.listen-sent,.st-foreign{font:700 1.1rem/1.8 var(--learn-font);color:var(--learn-ink);overflow-wrap:anywhere}
+.listen-sent,.st-foreign{font-size:1.3rem;line-height:1.55}
+.blank-eng,.st-english,.listen-eng{font:italic 700 .95rem/1.45 var(--learn-copy);color:var(--green-dk);overflow-wrap:anywhere}
+.listen-eng{font:800 1.35rem/1.35 var(--learn-font)}
+.mc-sub,.tile-trans{font:600 .88rem/1.32 var(--learn-copy);color:var(--ink3);overflow-wrap:anywhere}
+
 /* FIX #60 (Hebrew Maqaf U+05BE line overflow): The Hebrew Maqaf ־ is a high hyphen
    used in construct chains (בֵּית־סֵפֶר). Browsers treat it as non-breaking by default,
    so long Maqaf-joined chains overflow off-screen. This pseudo-element trick inserts a
    zero-width space after each Maqaf, giving the browser a valid line-break opportunity
    without visually splitting the character. Applied globally since Maqaf only appears in Hebrew. */
 .wc-word::after{content:'\200B';}
-/* For Hebrew RTL word containers specifically: allow break at Maqaf boundaries */
-[dir="rtl"] .wc-word,[dir="rtl"] .tile-word{word-break:break-all;overflow-wrap:anywhere;}
-.wc-word{font-family:'Rubik',sans-serif;font-weight:900;font-size:clamp(1.5rem,8vw,2.4rem);line-height:1.1;
-  color:var(--ink);text-align:center;padding:4px 0 2px;word-break:break-word;}
+
+.wc-word{text-align:center;padding:4px 0 2px;}
 /* BUG-FIX (bdi WebKit overlap): Safari occasionally mishandles line-height on wrapped
    inline <bdi> elements, causing text lines to physically overlap. display:inline-block
    forces a proper block formatting context, preventing the overlap. max-width:100% ensures
    long Hebrew phrases still wrap correctly within the card. */
 bdi{display:inline-block;max-width:100%;white-space:normal;}
 /* Kanji sub-label (JP only) */
-.wc-kanji{font-family:'Rubik',sans-serif;font-weight:700;font-size:.95rem;
-  color:var(--ink3);text-align:center;margin-bottom:2px;letter-spacing:.5px;}
-
+.wc-kanji{text-align:center;margin-bottom:2px;}
 
 /* Furigana ruby */
 /* BUG-FIX #78 (Firefox Android rt line-height bleed): Firefox on Android ignores
@@ -566,7 +676,7 @@ bdi{display:inline-block;max-width:100%;white-space:normal;}
    explicitly on <ruby> prevents the bleed on all browsers. */
 ruby { ruby-align: center; line-height: 1; }
 rt {
-  font-size: max(.55em, 11px);
+  font-size:max(.55em,var(--learn-ruby-min));
   font-weight: 800;
   color: var(--ink3);
   letter-spacing: .3px;
@@ -574,13 +684,8 @@ rt {
   font-family: 'Rubik', sans-serif;
 }
 
-
-
-/* Meaning sub-label — blue = the learning target, most important after the word */
-.wc-meaning{
-  font-family:'Nunito',sans-serif;font-size:1.15rem;font-weight:900;
-  color:var(--blue);text-align:center;margin:2px 0 6px;
-}
+/* Meaning and reading layout */
+.wc-meaning{text-align:center;margin:2px 0 6px;}
 /* BIG question stimulus — used for spelling & sentenceTiles where meaning IS the question */
 .wc-question-big{
   font-family:'Rubik',sans-serif;font-size:1.7rem;font-weight:900;
@@ -601,19 +706,16 @@ rt {
   text-align:center;
 }
 /* Pronunciation (IPA / romaji) — muted, reference-only, recedes behind meaning */
-.wc-pron{
-  font-family:'DM Mono',monospace;font-size:.88rem;font-weight:500;
-  color:var(--ink3);text-align:center;margin-bottom:5px;letter-spacing:.4px;
-}
+.wc-pron{text-align:center;margin-bottom:5px;}
 .wc-hint{font-size:.92rem;color:var(--blue);font-weight:800;text-align:center;margin-bottom:4px;}
 .q-prompt{
-  font-size:.72rem;font-weight:900;color:var(--ink3);
+  font-size:.72rem;font-weight:900;color:var(--learn-reading);
   text-align:center;text-transform:uppercase;letter-spacing:.6px;
   padding:6px 0 2px;flex-shrink:0;
 }
 
 /* Collapsible example sentence */
-.wc-sent-row{margin-top:13px;padding-top:11px;border-top:1.5px solid var(--border);}
+.wc-sent-row{margin-top:10px;padding-top:9px;border-top:1.5px solid var(--border);}
 .wc-sent-toggle{
   display:inline-flex;align-items:center;gap:5px;
   min-height:44px;padding:6px 13px;border-radius:50px;
@@ -632,13 +734,8 @@ rt {
 .wc-sent-body.open{display:flex;}
 .wc-sent-content{flex:1;}
 
-
-.wc-sent-text{font-family:'Rubik',sans-serif;font-size:1rem;font-weight:600;
-  color:var(--ink);line-height:1.8;}
-
-
-.wc-sent-reading{font-size:.88rem;color:var(--ink3);font-weight:700;margin-top:5px;}
-.wc-sent-en{font-size:.88rem;color:var(--green-dk);font-weight:700;font-style:italic;margin-top:5px;line-height:1.5;}
+.wc-sent-reading{margin-top:5px;}
+.wc-sent-en{margin-top:5px;}
 .wc-sent-tts{flex-shrink:0;width:44px;height:44px;border-radius:50%;
   border:2px solid var(--border);background:var(--card);color:var(--ink2);
   font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
@@ -648,18 +745,18 @@ rt {
 /* ═══════════════════════════════════════
    MULTIPLE CHOICE
 ═══════════════════════════════════════ */
-.mc-opts{display:flex;flex-direction:column;gap:9px;}
-.mc-opt{display:flex;align-items:center;gap:13px;background:var(--card);
-  border:2px solid var(--border2);border-radius:var(--r2);padding:14px 15px;
+.mc-opts{display:flex;flex-direction:column;}
+.mc-opt+.mc-opt{margin-top:9px}
+.mc-l{margin-right:13px}
+.mc-opt{display:flex;align-items:center;background:var(--card);
+  border:2px solid var(--border2);border-radius:var(--r2);padding:8px 14px;
   font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink);
-  cursor:pointer;text-align:left;min-height:58px;box-shadow:0 3px 0 var(--border2);}
+  cursor:pointer;text-align:left;min-height:54px;box-shadow:0 3px 0 var(--border2);}
 .mc-opt:active:not(.done){transform:translateY(3px);box-shadow:none;}
 .mc-l{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--border);
   color:var(--ink2);font-size:.8rem;font-weight:900;
   display:flex;align-items:center;justify-content:center;}
-.mc-t{flex:1;line-height:1.4;word-break:break-word;overflow-wrap:anywhere;}
-/* Hebrew / RTL script in MC options — needs larger size to be readable */
-.mc-t-script[dir="rtl"]{font-size:1.2rem;font-family:'Rubik','Noto Sans Hebrew',David,Arial,sans-serif;font-weight:700;}
+.mc-t{flex:1;word-break:break-word;overflow-wrap:anywhere;}
 .mc-opt.ok{background:var(--green-lt);border-color:var(--green);box-shadow:0 3px 0 var(--green-dk);}
 .mc-opt.ok .mc-l{background:var(--green);color:#fff;}
 .mc-opt.no{background:var(--red-lt);border-color:var(--red);box-shadow:0 2px 0 #b71c1c;}
@@ -682,11 +779,9 @@ rt {
 }
 /* MC option with translation sub-label */
 .mc-body{display:flex;flex-direction:column;flex:1;gap:2px;}
-.mc-sub{font-size:.82rem;font-weight:700;color:var(--ink3);line-height:1.2;opacity:.8;}
 /* English sentence above blank */
-.blank-eng{font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;
-  color:var(--green-dk);text-align:center;margin-bottom:8px;font-style:italic;
-  padding:6px 4px;border-bottom:1.5px solid var(--green-lt);}
+.blank-eng{text-align:center;margin-bottom:8px;
+  padding:0 4px 6px;border-bottom:1.5px solid var(--green-lt);}
 /* Blank sentence translation hint */
 .blank-trans{font-size:.82rem;font-weight:700;color:var(--ink2);
   text-align:center;margin-top:7px;font-style:italic;}
@@ -694,45 +789,39 @@ rt {
 /* Listening big play button */
 .wcard-listen{}
 .listen-stimulus{display:flex;flex-direction:column;align-items:center;
-  gap:10px;padding:18px 0 10px;}
+  gap:10px;padding:10px 0 6px;}
 .listen-big-btn{width:80px;height:80px;border-radius:50%;
   border:3px solid var(--green);background:var(--green-lt);
   color:var(--green-dk);font-size:2.2rem;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 5px 0 var(--green-dk);}
 .listen-big-btn:active{transform:translateY(5px);box-shadow:none;}
-.listen-big-label{font-size:.8rem;font-weight:800;color:var(--ink3);
+.listen-big-label{font-size:.8rem;font-weight:800;color:var(--learn-reading);
   text-transform:uppercase;letter-spacing:.5px;}
 /* English sentence shown big above the play button */
-.listen-eng{font-family:'Rubik',sans-serif;font-size:1.35rem;font-weight:800;
-  color:var(--green-dk);text-align:center;padding:10px 4px 4px;line-height:1.35;}
+.listen-eng{text-align:center;padding:4px;}
 /* Listening sentence display */
-.listen-sent{font-family:'Rubik',sans-serif;font-size:1.3rem;font-weight:700;
-  color:var(--ink);text-align:center;padding:14px 8px;line-height:1.5;}
+.listen-sent{text-align:center;padding:14px 8px;}
 /* Feedback meaning reveal */
 .fb-meaning{font-weight:700;opacity:.85;}
 /* Sentence tiles card */
 
+.st-foreign{text-align:center;padding:10px 4px 2px;}
 
-.st-foreign{font-family:'Rubik',sans-serif;font-size:1.3rem;font-weight:800;
-  color:var(--ink);text-align:center;padding:10px 4px 2px;line-height:1.7;}
-
-
-.st-english{font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;
-  color:var(--green-dk);text-align:center;padding:2px 4px 6px;font-style:italic;}
+.st-english{text-align:center;padding:2px 4px 6px;}
 
 /* ═══════════════════════════════════════
    FILL THE BLANK
 ═══════════════════════════════════════ */
 .blank-box{background:var(--card);border-radius:var(--r2);border:2px solid var(--border);
-  padding:16px;font-family:'Rubik',sans-serif;font-size:1.1rem;font-weight:700;
-  color:var(--ink);text-align:center;line-height:1.8;box-shadow:var(--shadow);flex-shrink:0;}
+  padding:10px 12px;
+  text-align:center;box-shadow:var(--shadow);flex-shrink:0;}
 /* Correct answer fills the ___ */
 .blank-filled{
   display:inline-block;
-  background:var(--purple-lt);color:#9069CD;
-  font-weight:900;border-radius:6px;
-  padding:0 6px;font-size:.95em;
+  background:var(--purple-lt);
+  border-radius:6px;
+  padding:0 6px;
 }
 /* Grammar note: talo → talossa: inessive case... */
 .blank-form-note{
@@ -750,9 +839,9 @@ rt {
 /* ═══════════════════════════════════════
    SENTENCE TILES
 ═══════════════════════════════════════ */
-.tile-zone{display:flex;flex-direction:column;gap:11px;}
+.tile-zone{display:flex;flex-direction:column;}
 .t-slots{min-height:58px;background:var(--card);border:2px dashed var(--border2);
-  border-radius:var(--r2);padding:11px;display:flex;flex-wrap:wrap;gap:8px;
+  border-radius:var(--r2);padding:7px;display:flex;flex-wrap:wrap;
   justify-content:center;align-items:center;}
 /* FIX #65 (RTL Flexbox hitbox inversion): When dir="rtl" flips tile order in Safari,
    hit-targets can remain anchored to the OLD LTR positions. Using flex-direction:row
@@ -762,11 +851,11 @@ rt {
 .t-bank[dir="rtl"]{flex-direction:row-reverse;}
 .t-slots.shake{animation:wiggle .4s ease;border-color:var(--red);}
 @keyframes wiggle{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}60%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
-.t-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
-.t-ph{color:var(--ink3);font-size:.85rem;font-weight:700;}
+.t-bank{display:flex;flex-wrap:wrap;justify-content:center;margin-top:7px}
+.t-bank>.tile,.t-slots>.tile,.t-slots>.t-ghost{margin:4px;max-width:calc(100% - 8px)}
+.t-ph{color:var(--learn-reading);font-size:.85rem;font-weight:700;}
 .tile{border-radius:12px;padding:9px 14px;cursor:pointer;min-height:46px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-family:'Rubik',sans-serif;font-size:.95rem;font-weight:700;
   text-align:center;position:relative;z-index:1;}
 /* BUG FIX (z-index drag): when a tile is actively being dragged, lift it above all
    other tiles and the drop zone so it never slips behind the background or gets stuck.
@@ -775,11 +864,31 @@ rt {
 .tile.bank{background:var(--card);border:2px solid var(--border2);border-bottom:4px solid var(--border2);color:var(--ink);}
 .tile.bank:active{transform:translateY(4px);border-bottom-width:0;}
 .tile.tile-wrong{background:var(--red-lt)!important;border-color:var(--red)!important;color:var(--red)!important;animation:wiggle .4s ease;}
+/* Preserve both lines on short screens. Spend less space on the frame,
+   let word hints wrap, keep all choices in the same bank. */
+@media(max-height:760px){
+  .wcard.rebuild{padding:8px 10px}
+  .rebuild .wc-top{margin-bottom:3px}
+  .rebuild .st-foreign,.rebuild .st-english{padding:1px 0}
+  .rebuild+.q-prompt{padding-block:4px}
+  .tile-zone .t-slots{min-height:46px;padding:4px}
+  .tile-zone .t-bank{margin-top:4px}
+  .tile-zone .tile{padding:5px 9px}
+  .tile-zone .t-ghost{width:40px;height:37px}
+  .tile-zone .tile-trans{margin-top:1px}
+}
+@media(max-height:650px){
+  .tile-zone .tile{padding-inline:6px}
+  .rebuild+.q-prompt{font-size:.76rem}
+  .wcard.rebuild{padding:6px 8px}
+  .rebuild .listen-stimulus{flex-direction:row;justify-content:center;padding:3px 0}
+  .rebuild .listen-big-btn{width:56px;height:56px;font-size:1.65rem;margin-inline-end:8px}
+}
 /* Tile with translation sub-label */
 .tile-word{display:block;line-height:1.2;white-space:normal;word-break:break-word;overflow-wrap:anywhere;max-width:200px;}
-.tile-trans{display:block;font-size:.88rem;font-weight:600;color:var(--ink3);
-  margin-top:3px;line-height:1.2;max-width:130px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tile-trans{display:block;
+  margin-top:3px;max-width:130px;
+  white-space:normal;overflow-wrap:anywhere;}
 /* Ghost underline slot — shows remaining positions in listening sentence mode */
 .t-ghost{
   width:52px;height:46px;border-radius:10px;
@@ -792,30 +901,29 @@ rt {
 /* ═══════════════════════════════════════
    CHARACTER TILES (Hebrew)
 ═══════════════════════════════════════ */
-.ct-meaning{font-size:.78rem;font-weight:900;color:var(--ink3);text-transform:uppercase;
-  letter-spacing:.8px;text-align:center;margin-top:4px;}
-.ct-target{font-family:'Rubik',sans-serif;font-weight:900;font-size:2.2rem;
-  color:var(--ink);text-align:center;padding:4px 0 6px;line-height:1;direction:rtl;}
+.ct-meaning{text-align:center;margin-top:4px;}
+.ct-target{text-align:center;padding:4px 0 6px;direction:rtl;}
 .ct-target.ct-complete{color:var(--green);}
-.ct-zone{display:flex;flex-direction:column;gap:11px;}
-.ct-slots{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;
-  align-items:center;gap:5px;
+.ct-zone{display:flex;flex-direction:column;}
+.ct-actions{margin:11px 0 6.5px}
+.ct-slots{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;
+  align-items:center;
   background:var(--card);border:2px solid var(--border);border-radius:var(--r2);
-  padding:12px 10px;box-shadow:var(--shadow);direction:rtl;
+  padding:9.5px 7.5px;box-shadow:var(--shadow);direction:rtl;
   overflow-x:auto;-webkit-overflow-scrolling:touch;}
-.ct-slot{flex:0 0 auto;
+.ct-slot{flex:0 0 auto;margin:2.5px;
   width:var(--cs,44px);min-height:calc(var(--cs,44px)*1.5);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   background:var(--bg);border:2px dashed var(--border2);border-radius:9px;
   padding:5px 2px 4px;gap:4px;}
-.ct-slot-num{font-size:calc(var(--cs,44px)*0.26);font-weight:800;
-  color:var(--ink3);line-height:1;font-family:'DM Mono',monospace;}
+.ct-slot-num{font-size:max(.68rem,calc(var(--cs,44px)*0.26));font-weight:800;
+  line-height:1;}
 .ct-slot .ct-char{font-size:calc(var(--cs,44px)*0.62);line-height:1;color:var(--ink);margin-top:auto;}
 /* Empty slot underline placeholder */
 .ct-slot-line{display:block;width:55%;height:2.5px;background:var(--border2);border-radius:2px;margin-top:auto;margin-bottom:6px;}
 .ct-slot.filled{background:var(--card);border-color:var(--border2);border-style:solid;
   box-shadow:0 3px 0 var(--border2);}
-.ct-slot.filled .ct-slot-num{color:var(--ink3);}
+.ct-slot.filled .ct-slot-num{color:var(--learn-reading);}
 .ct-slot.filled.ct-slot-done{background:var(--green-lt);border-color:var(--green);
   box-shadow:0 3px 0 var(--green-dk);}
 .ct-slot.filled.ct-slot-done .ct-slot-num{color:var(--green-dk);}
@@ -824,31 +932,24 @@ rt {
 .ct-hint-btn{padding:7px 15px;border-radius:50px;
   font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:900;cursor:pointer;min-height:44px;
   border:2px solid var(--yellow);background:var(--yellow-lt);color:var(--yellow-dk);}
-.ct-bank{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;}
+.ct-bank{display:flex;flex-wrap:wrap;justify-content:center;}
+.ct-bank>.ct-tile{margin:4.5px}
 .ct-tile{width:calc(var(--cs,44px)*1.2);min-height:calc(var(--cs,44px)*1.6);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:var(--card);border:2px solid var(--border2);border-bottom:4px solid var(--border2);
   border-radius:12px;cursor:pointer;transition:.1s;padding:4px 2px;gap:2px;}
 .ct-tile:active:not(.used){transform:translateY(4px);border-bottom-width:0;}
 .ct-tile.used{opacity:.2;pointer-events:none;border-bottom-width:0;transform:translateY(4px);}
-.ct-char{font-family:'Rubik',sans-serif;font-size:calc(var(--cs,44px)*0.62);font-weight:700;color:var(--ink);line-height:1;}
-.ct-tile-label{font-size:calc(var(--cs,44px)*0.26);font-weight:900;
-  color:var(--ink3);line-height:1;font-family:'DM Mono',monospace;}
+.ct-char{font-size:calc(var(--cs,44px)*0.62);font-weight:700;color:var(--ink);line-height:1;}
+.ct-tile-label{font-size:max(.68rem,calc(var(--cs,44px)*0.26));font-weight:900;
+  line-height:1;}
 
 /* ═══════════════════════════════════════
    KANA SPELLING (Japanese character tiles)
 ═══════════════════════════════════════ */
-/* Meaning displayed big as the question prompt */
-.ks-meaning{
-  font-family:'Nunito',sans-serif;font-size:1.3rem;font-weight:900;
-  color:var(--blue);text-align:center;margin:4px 0 6px;line-height:1.3;
-}
-/* Kanji word shown above — smaller, reference only */
-.ks-word{
-  font-family:'Rubik',sans-serif;font-weight:900;
-  font-size:clamp(1.4rem,7vw,2.2rem);
-  color:var(--ink);text-align:center;padding:2px 0 4px;line-height:1.4;
-}
+/* Kana spelling uses the shared word and definition scale. */
+.ks-meaning{text-align:center;margin:4px 0 6px;}
+.ks-word{text-align:center;padding:2px 0 4px;}
 /* Kana bank tiles — wider than Hebrew to fit 2-char digraphs + romaji label */
 .ks-tile{
   min-width:calc(var(--cs,44px)*1.4)!important;
@@ -867,10 +968,8 @@ rt {
 }
 /* Romaji label inside a filled kana slot (below the kana char) */
 .ct-slot-rom{
-  font-family:'DM Mono',monospace;
-  font-size:calc(var(--cs,44px)*0.24);
+  font-size:max(.68rem,calc(var(--cs,44px)*0.24));
   font-weight:800;
-  color:var(--ink3);
   line-height:1;
   letter-spacing:.3px;
 }
@@ -880,44 +979,34 @@ rt {
 ═══════════════════════════════════════ */
 .match-hdr{text-align:center;margin-bottom:10px;flex-shrink:0;}
 .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;}
-.match-col{display:flex;flex-direction:column;gap:8px;min-height:312px;}
+.match-col{display:flex;flex-direction:column;min-height:312px;}
+.match-grid:not(.match-ja) .mbtn+.mbtn{margin-top:8px}
 .mbtn{width:100%;padding:14px 8px;border-radius:var(--r2);border:2px solid var(--border2);
-  background:var(--card);font-family:'Rubik',sans-serif;font-size:1rem;font-weight:700;
-  color:var(--ink);cursor:pointer;min-height:56px;text-align:center;
-  box-shadow:0 3px 0 var(--border2);line-height:1.4;
+  background:var(--card);
+  cursor:pointer;min-height:56px;text-align:center;
+  box-shadow:0 3px 0 var(--border2);
   white-space:normal;word-break:break-word;hyphens:auto;
   display:flex;align-items:center;justify-content:center;}
 
-
-.mbtn ruby { 
-  position: relative; 
-  display: inline-block; 
+/* Matching only. Both lines take part in layout, even with large type.
+   Keep the full reading directly over its word, never over the next button. */
+.match-grid.match-ja{
+  grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(var(--match-rows),auto);align-content:start;
 }
-.mbtn rt { 
-  position: absolute; 
-  bottom: 85%; /* Floats the furigana exactly above the kanji */
-  left: 50%; 
-  transform: translateX(-50%); 
-  font-size: max(.6em, 12px); 
-  font-weight: 800; 
-  color: var(--ink3); 
-  white-space: nowrap;
-  line-height: 1;
-}
+.match-ja .match-col{display:contents}
+.match-ja .mbtn{min-height:72px;flex-shrink:0}
+.match-ja .mbtn.word{padding:9px 6px;flex-direction:column;justify-content:center;}
+.match-ja .match-kana,.match-ja .match-head{display:block;width:100%;max-width:100%;min-width:0;
+  word-break:normal;line-break:strict;white-space:normal;
+  overflow-wrap:anywhere;hyphens:none;pointer-events:none;text-wrap:balance;}
+.match-ja .match-unit{display:inline-block;max-width:100%;vertical-align:top}
+.match-ja .match-kana{margin-bottom:4px;}
+.match-ja .mbtn.sel .match-head{color:#08659d}
+.match-ja .mbtn.hit .match-head{color:#316800}
 
-
-.mbtn.meaning{font-family:'Nunito',sans-serif;font-size:.88rem;color:var(--ink2);
-  white-space:normal;word-break:break-word;}
-/* FIX #7/#25 (Long word overflow in MC buttons): Finnish compounds and IELTS academic words
-   can be 20+ chars. clamp() ensures text scales down instead of overflowing the button.
-   FIX #25 (Accent clipping on uppercase): overflow:visible lets tall accented capitals
-   (Á É Í Ó Ú Ñ Ä Ö) render fully without being clipped by the button's bounding box. */
-/* BUG-FIX (Aug 2026): was `clamp(.75rem,3.5vw,1.2rem)` using viewport `vw`, plus a
-   duplicate override further down in the max-width:430px block using `4.5vw`. Both
-   read off the physical screen width, which flips when the phone rotates even though
-   the game's own container (#scr-game/.screen) stays capped at 430px — so portrait
-   sat pinned near its floor while landscape jumped to the ceiling. Single rule now,
-   using cqw (percentage of #scr-game's own width) so it's orientation-independent. */
+.mbtn.meaning{white-space:normal;word-break:break-word;}
+/* Allow accented text to wrap without clipping. */
 .mc-opt .mc-t{font-size:clamp(1.05rem,5.5cqw,1.3rem);word-break:break-word;overflow-wrap:anywhere;overflow:visible;}
 /* FIX #37 (Italian micro-targets): short Italian words (a, e, i, o, su, da) rendered as
    matching tiles can be too small to tap accurately on mobile. Enforce a minimum width
@@ -1077,7 +1166,6 @@ html.is-standalone #bot-bar{position:static;}
   min-width:0; white-space:nowrap; letter-spacing:-0.2px;
 }
 
-
 .rev-tab span{font-size:1rem;line-height:1;}
 .rev-tab.on[data-f="all"]        {background:#EDE7F6;color:#9069CD;border-color:#9069CD;}
 .rev-tab.on[data-f="new"]        {background:#DDF4FF;color:#0B7DAF;border-color:#1CB0F6;}
@@ -1090,8 +1178,7 @@ html.is-standalone #bot-bar{position:static;}
 .r-card{background:var(--card);border-radius:14px;padding:14px;border:2px solid var(--border);
   margin-bottom:10px;box-shadow:var(--shadow);}
 .r-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-.r-word{font-family:'Rubik',sans-serif;font-weight:900;font-size:clamp(1rem,5vw,1.4rem);color:var(--ink);line-height:1.1;
-  word-break:break-word;overflow-wrap:anywhere;}
+.r-word{overflow-wrap:anywhere;}
 /* RTL FIX: .r-word gets dir="rtl" for Hebrew so mixed Hebrew+punctuation orders
    correctly — but a block element's default text-align follows `direction`
    ("start" = right under rtl), so the word visually jams up against the ❤️/🔊
@@ -1099,8 +1186,8 @@ html.is-standalone #bot-bar{position:static;}
    language's review card. dir stays rtl (still needed for correct character
    ordering); only the alignment anchor is forced back to the left. */
 .r-word[dir="rtl"]{text-align:left;}
-.r-meaning{font-size:.9rem;font-weight:700;color:var(--ink2);margin-top:4px;}
-.r-hint{font-size:.82rem;font-weight:800;color:var(--blue);margin-top:3px;}
+.r-meaning{margin-top:4px;}
+.r-hint{margin-top:3px;}
 .r-tts{width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--green-lt);
   border:2px solid var(--border);color:var(--green-dk);font-size:.95rem;cursor:pointer;
   display:flex;align-items:center;justify-content:center;}
@@ -1109,27 +1196,19 @@ html.is-standalone #bot-bar{position:static;}
   display:flex;align-items:center;justify-content:center;transition:background .12s,border-color .12s;}
 .r-fav.on{background:#FFE4E6;border-color:#F43F5E;}
 
-
 .r-sent-group{
   margin-top:9px;
   background:var(--bg);border-radius:9px;
   border-left:4px solid var(--blue);
   overflow:hidden;
 }
-.r-sent{
-  padding:9px 12px 6px;
-  font-family:'Rubik',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink);
-  line-height:1.8;
-}
-.r-sent b{color:#9069CD;font-weight:900;}
-.r-sent-trans{
-  font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:700;
-  color:var(--ink3);font-style:italic;
-  padding:0 12px 9px;line-height:1.6;
-}
+.r-sent{padding:9px 12px 6px;}
+.r-sent-trans{padding:0 12px 9px;}
 /* collapsible review card */
 .r-card-body{display:none;}
 .r-card.r-open .r-card-body{display:block;}
+/* Leave room for long Japanese ruby runs beside both 44px controls. */
+@media(max-width:360px){.r-card.jp-card{padding-inline:9px}}
 .r-card-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;width:100%;}
 .r-chev{font-size:.75rem;color:var(--ink3);transition:transform .2s;flex-shrink:0;}
 .r-card.r-open .r-chev{transform:rotate(180deg);}
@@ -1139,10 +1218,7 @@ html.is-standalone #bot-bar{position:static;}
   margin:10px -14px -14px;height:28px;
 }
 .r-card-chevron-row .r-chev{font-size:1.5rem;color:var(--ink2);line-height:1;}
-.r-zh{font-size:.88rem;font-weight:800;color:var(--ink2);margin-top:4px;}
-.r-zh-def{font-weight:700;color:var(--ink3);}
-
-
+.r-zh{margin-top:4px;}
 
 .rev-empty{text-align:center;padding:64px 20px;color:var(--ink3);font-size:.95rem;font-weight:800;line-height:1.9;}
 
@@ -1522,8 +1598,6 @@ html.is-standalone #bot-bar{position:static;}
   box-shadow:0 4px 16px rgba(79,70,229,.10);
 }
 
-
-
 /* Context sentence at top — gold accent bar */
 /* Context sentence at top — theme accent bar */
 .ielts-context{
@@ -1533,7 +1607,7 @@ html.is-standalone #bot-bar{position:static;}
   padding:13px 14px;
   display:flex;align-items:flex-start;gap:10px;
   border-radius:var(--r) var(--r) 0 0;
-  margin:-18px -16px 14px;
+  margin:-12px -14px 14px;
 }
 .ielts-sent{
   flex:1;
@@ -1557,7 +1631,7 @@ html.is-standalone #bot-bar{position:static;}
   font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;
   color:#4F46E5;line-height:1;letter-spacing:.5px;
 }
-.ielts-sub{display:flex;align-items:center;gap:7px;margin-top:4px;}
+.ielts-sub{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:4px;}
 .ielts-pos{
   background:#EDE9FE;color:#7C3AED;
   font-size:.68rem;font-weight:900;font-style:italic;
@@ -1609,9 +1683,9 @@ html.is-standalone #bot-bar{position:static;}
      box, TTS buttons, dict text). Default = New Word (blue); .intro-review below
      overrides them to yellow, so both card variants share one set of rules instead
      of duplicating the whole block. */
-  --intro-accent:var(--blue);
+  --intro-accent:var(--learn-meaning);
   --intro-accent-lt:var(--blue-lt);
-  --intro-accent-dk:#0B7DAF;
+  --intro-accent-dk:var(--learn-translation);
   --intro-accent-glow:rgba(28,176,246,.15);
   --intro-accent-ring:rgba(28,176,246,.45);
   --intro-accent-ring-sh:rgba(28,176,246,.22);
@@ -1644,32 +1718,21 @@ html.is-standalone #bot-bar{position:static;}
   background:var(--intro-accent-lt);border-bottom:1.5px solid #a8e4fc;
   padding:13px 14px;
 }
-.intro-sent{font-family:'Rubik',sans-serif;font-size:.95rem;
-  font-weight:600;color:var(--ink);line-height:1.8;}
-.intro-sent b{color:#9069CD;font-weight:900;}
-.intro-sent.ielts-highlight b{color:#9069CD;}
 .intro-word-row{position:relative;display:flex;align-items:center;justify-content:center;
-  padding:14px 52px 4px;}
-.intro-word{font-family:'Rubik',sans-serif;font-size:clamp(1rem,6vw,2.2rem);font-weight:900;
-  color:var(--ink);line-height:1.2;text-align:center;word-break:break-word;overflow-wrap:anywhere;}
-.intro-tts{position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  min-height:56px;padding:14px 58px 4px 10px;}
+.intro-word{text-align:center;overflow-wrap:anywhere;}
+.intro-tts{position:absolute;right:8px;top:50%;transform:translateY(-50%);
   width:44px;height:44px;border-radius:50%;flex-shrink:0;
   border:2px solid var(--intro-accent-lt);background:var(--intro-accent-lt);
   color:var(--intro-accent);font-size:1rem;cursor:pointer;
   display:flex;align-items:center;justify-content:center;}
-.intro-reading{font-family:'Rubik',sans-serif;font-size:1.1rem;font-weight:700;
-  color:var(--intro-accent);text-align:center;padding:0 16px 2px;}
-.intro-romaji{font-family:'DM Mono',monospace;font-size:.9rem;font-weight:500;
-  color:var(--ink3);text-align:center;padding:0 16px 4px;}
+.intro-reading{text-align:center;padding:0 16px 2px;}
+.intro-romaji{text-align:center;padding:0 16px 4px;}
 .intro-meta{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px 4px;flex-wrap:wrap;}
-.intro-ipa{font-family:'DM Mono',monospace;font-size:.9rem;font-weight:500;color:var(--ink3);}
-.intro-meaning{font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:800;
-  color:var(--intro-accent);padding:2px 16px 8px;text-align:center;}
-.intro-zh{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;
+.intro-meaning{padding:2px 16px 8px;text-align:center;}
+.intro-zh{display:flex;justify-content:center;text-align:center;align-items:baseline;flex-wrap:wrap;gap:5px;
   padding:4px 16px 14px;}
-.intro-zh-word{font-size:1.05rem;font-weight:900;color:var(--intro-accent);}
 .intro-zh-sep{color:var(--ink3);font-size:.85rem;}
-.intro-zh-def{font-size:.88rem;font-weight:700;color:var(--ink2);line-height:1.5;}
 
 /* IELTS Specific Dictionary UI/UX */
 .intro-dict {
@@ -1730,9 +1793,6 @@ html.is-standalone #bot-bar{position:static;}
   color: var(--ink2);
   line-height: 1.4;
 }
-
-/* Grammar tip on intro card — always visible, no toggle */
-
 
 /* Grammar tip on intro card — always visible, no toggle */
 .intro-tip{
@@ -1803,10 +1863,7 @@ html.is-standalone #bot-bar{position:static;}
 
 /* Intro card sentence translation */
 .intro-sent-block{flex:1;}
-.intro-sent-en{
-  font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;
-  color:var(--intro-accent-dk);font-style:italic;margin-top:6px;line-height:1.5;
-}
+.intro-sent-en{margin-top:6px;}
 /* Only RTL languages (Hebrew) center the sentence + its translation — matches
    .intro-word's existing center treatment. Everything else stays left-aligned. */
 .intro-sent-box[dir="rtl"] .intro-sent,
@@ -1863,6 +1920,12 @@ html.is-standalone #bot-bar{position:static;}
   display: flex; flex-direction: column; align-items: center;
   gap: 10px; height: 100%; box-sizing: border-box;
 }
+
+/* The narrow empty-state card keeps both recovery actions usable. */
+.empty-rebuild{gap:0}
+.empty-rebuild .ready-topic-label{letter-spacing:normal;text-align:center;margin:6px 0 10px}
+.empty-rebuild .btn-cc{min-height:44px;padding:9px 5px}
+.empty-rebuild .btn-cc+.btn-cc{margin-top:10px}
 
 /* Lesson progress number */
 .lesson-progress {
@@ -2103,6 +2166,7 @@ html.is-standalone #bot-bar{position:static;}
 /* CJK: no Latin-tuned negative tracking (decorative quote marks removed
    below entirely, not just for CJK — see the BUG-FIX comment there). */
 .ic-term-cjk {
+  line-height:1.7;
   letter-spacing: 0;
 }
 
@@ -2158,15 +2222,8 @@ html.is-standalone #bot-bar{position:static;}
 
 /* Transliteration subtitle (romaji / romanization) — small, muted, always LTR
    even when it sits under an RTL Hebrew term. */
-.ic-translit {
-  font-family: 'DM Mono', monospace;
-  font-size: .78rem;
-  font-weight: 500;
-  color: var(--ink3);
-  letter-spacing: .01em;
-  margin-top: -6px;
-  margin-bottom: 12px;
-}
+.ic-translit {margin-top: -6px;
+  margin-bottom: 12px;}
 
 /* Readability fix: swap the italic serif for the app's own rounded display
    font, upright, high-contrast ink color, generous line-height.
@@ -2217,7 +2274,6 @@ html.is-standalone #bot-bar{position:static;}
 }
 .ic-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dk), 0 2px 6px rgba(88,204,2,.3); }
 
-
 /* ── Mascot: lives inside the Session Complete page (#mascot-host is
    created fresh by showComplete()'s template each time) ──────────── */
 #mascot-host.cc-mascot {
@@ -2239,12 +2295,12 @@ html.is-standalone #bot-bar{position:static;}
   overflow:visible;
   transform-origin: center bottom;
 }
-#mascot-host #fox.mascot-svg { animation: mascotIdle 2.6s ease-in-out infinite; }
+#mascot-host:not([data-cast]) #fox.mascot-svg { animation: mascotIdle 2.6s ease-in-out infinite; }
 @keyframes mascotIdle {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
-#mascot-host svg.mascot-svg.cheer { animation: mascotCheer .7s ease-out; }
+#mascot-host:not([data-cast]) svg.mascot-svg.cheer { animation: mascotCheer .7s ease-out; }
 @keyframes mascotCheer {
   0% { transform: translateY(0) scale(1); }
   30% { transform: translateY(-14px) scale(1.06,0.94); }
@@ -2254,31 +2310,31 @@ html.is-standalone #bot-bar{position:static;}
 }
 
 /* ── Semantic layered rigs: every selector below targets a real body part. */
-#mascot-host .mascot-rig .rig-body,
-#mascot-host .mascot-rig .rig-body-motion,
-#mascot-host .mascot-rig .rig-torso-motion,
-#mascot-host .mascot-rig .rig-head,
-#mascot-host .mascot-rig .rig-eye,
-#mascot-host .mascot-rig .rig-pupil,
-#mascot-host .mascot-rig .rig-moss,
-#mascot-host .mascot-rig .rig-hand-shape {
+#mascot-host:not([data-cast]) .mascot-rig .rig-body,
+#mascot-host:not([data-cast]) .mascot-rig .rig-body-motion,
+#mascot-host:not([data-cast]) .mascot-rig .rig-torso-motion,
+#mascot-host:not([data-cast]) .mascot-rig .rig-head,
+#mascot-host:not([data-cast]) .mascot-rig .rig-eye,
+#mascot-host:not([data-cast]) .mascot-rig .rig-pupil,
+#mascot-host:not([data-cast]) .mascot-rig .rig-moss,
+#mascot-host:not([data-cast]) .mascot-rig .rig-hand-shape {
   transform-box:fill-box;
   transform-origin:center;
 }
 
 /* Mime idle: face and torso breathe independently; eyes blink and look. */
-#mascot-host .mascot-svg--fr-b-mime:not(.mascot-action-play):not(.mascot-action-dance):not(.mascot-action-wall) #fr-b-mime-torso-motion {
+#mascot-host:not([data-cast]) .mascot-svg--fr-b-mime:not(.mascot-action-play):not(.mascot-action-dance):not(.mascot-action-wall) #fr-b-mime-torso-motion {
   animation:mimeIdleBody 2.8s ease-in-out infinite;
   transform-origin:center bottom;
 }
-#mascot-host .mascot-svg--fr-b-mime:not(.mascot-action-play):not(.mascot-action-dance):not(.mascot-action-wall) #fr-b-mime-head {
+#mascot-host:not([data-cast]) .mascot-svg--fr-b-mime:not(.mascot-action-play):not(.mascot-action-dance):not(.mascot-action-wall) #fr-b-mime-head {
   animation:mimeIdleHead 2.8s ease-in-out infinite;
   transform-origin:center bottom;
 }
-#mascot-host .mascot-svg--fr-b-mime:not(.mascot-action-play):not(.mascot-action-dance):not(.mascot-action-wall) .rig-eye {
+#mascot-host:not([data-cast]) .mascot-svg--fr-b-mime:not(.mascot-action-play):not(.mascot-action-dance):not(.mascot-action-wall) .rig-eye {
   animation:mimeBlink 4.2s ease-in-out infinite;
 }
-#mascot-host .mascot-svg--fr-b-mime:not(.mascot-action-play):not(.mascot-action-dance):not(.mascot-action-wall) .rig-pupil {
+#mascot-host:not([data-cast]) .mascot-svg--fr-b-mime:not(.mascot-action-play):not(.mascot-action-dance):not(.mascot-action-wall) .rig-pupil {
   animation:mimeLook 5.4s ease-in-out infinite;
 }
 @keyframes mimeIdleBody { 0%,100%{transform:scale(1)} 50%{transform:scale(1.01,.992)} }
@@ -2288,15 +2344,15 @@ html.is-standalone #bot-bar{position:static;}
 
 /* Mime pull: landmark-derived variable-width arms and tapered legs carry the
    force while the approved hand-pose layers move with each wrist. */
-#mascot-host .mascot-svg--fr-b-mime.mascot-action-play #fr-b-mime-head { animation:mimePullHead 1.5s ease-in-out both; transform-origin:center bottom; }
-#mascot-host .mascot-svg--fr-b-mime.mascot-action-play .rig-pupil { animation:mimePullEyes 1.5s ease-in-out both; }
+#mascot-host:not([data-cast]) .mascot-svg--fr-b-mime.mascot-action-play #fr-b-mime-head { animation:mimePullHead 1.5s ease-in-out both; transform-origin:center bottom; }
+#mascot-host:not([data-cast]) .mascot-svg--fr-b-mime.mascot-action-play .rig-pupil { animation:mimePullEyes 1.5s ease-in-out both; }
 @keyframes mimePullHead { 0%,100%{transform:rotate(0)} 24%,68%{transform:rotate(3deg)} 44%{transform:rotate(5.5deg)} }
 @keyframes mimePullEyes { 0%,100%{transform:translateX(0)} 24%,68%{transform:translateX(3px)} 44%{transform:translateX(2px)} }
 
 /* Mime two-step: all limb geometry is driven by the SVG pose timeline. These
    small head and eye accents keep the face following the alternating steps. */
-#mascot-host .mascot-svg--fr-b-mime.mascot-action-dance #fr-b-mime-head { animation:mimeDanceHead 2.2s ease-in-out both; transform-origin:center bottom; }
-#mascot-host .mascot-svg--fr-b-mime.mascot-action-dance .rig-pupil { animation:mimeDanceEyes 2.2s ease-in-out both; }
+#mascot-host:not([data-cast]) .mascot-svg--fr-b-mime.mascot-action-dance #fr-b-mime-head { animation:mimeDanceHead 2.2s ease-in-out both; transform-origin:center bottom; }
+#mascot-host:not([data-cast]) .mascot-svg--fr-b-mime.mascot-action-dance .rig-pupil { animation:mimeDanceEyes 2.2s ease-in-out both; }
 @keyframes mimeDanceHead {
   0%,100%{transform:rotate(0) translateY(0)}
   12%,40%{transform:rotate(4deg) translateY(0)}
@@ -2315,13 +2371,13 @@ html.is-standalone #bot-bar{position:static;}
    as the fixed palms, articulated legs, and root weight transfer. */
 
 /* MossRock idle: the rock breathes, moss sways, pupils look, and eyelids blink. */
-#mascot-host .mascot-svg--fi-c-mossrock:not(.mascot-action-play) #fi-c-mossrock-body-motion {
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock:not(.mascot-action-play) #fi-c-mossrock-body-motion {
   animation:mossIdleBreathe 2.9s ease-in-out infinite;
   transform-origin:center bottom;
 }
-#mascot-host .mascot-svg--fi-c-mossrock:not(.mascot-action-play) #fi-c-mossrock-moss { animation:mossIdleLeaf 3.2s ease-in-out infinite; transform-origin:center bottom; }
-#mascot-host .mascot-svg--fi-c-mossrock:not(.mascot-action-play) .rig-eye { animation:mossBlink 4.6s ease-in-out infinite; }
-#mascot-host .mascot-svg--fi-c-mossrock:not(.mascot-action-play) .rig-pupil { animation:mossLook 6s ease-in-out infinite; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock:not(.mascot-action-play) #fi-c-mossrock-moss { animation:mossIdleLeaf 3.2s ease-in-out infinite; transform-origin:center bottom; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock:not(.mascot-action-play) .rig-eye { animation:mossBlink 4.6s ease-in-out infinite; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock:not(.mascot-action-play) .rig-pupil { animation:mossLook 6s ease-in-out infinite; }
 @keyframes mossIdleBreathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.012,.987)} }
 @keyframes mossIdleLeaf { 0%,100%{transform:rotate(0)} 50%{transform:rotate(1.8deg)} }
 @keyframes mossBlink { 0%,40%,46%,100%{transform:scaleY(1)} 43%{transform:scaleY(.08)} }
@@ -2329,12 +2385,12 @@ html.is-standalone #bot-bar{position:static;}
 
 /* MossRock play: the body squash-and-stretches while both independent arms
    lift; the open pupils switch to the happy eye and mouth layers. */
-#mascot-host .mascot-svg--fi-c-mossrock #fi-c-mossrock-arm-left { transform-box:view-box; transform-origin:103px 322px; }
-#mascot-host .mascot-svg--fi-c-mossrock #fi-c-mossrock-arm-right { transform-box:view-box; transform-origin:252px 322px; }
-#mascot-host .mascot-svg--fi-c-mossrock.mascot-action-play #fi-c-mossrock-body-motion { animation:mossRigBounce 1.4s cubic-bezier(.2,.75,.3,1) both; transform-origin:center bottom; }
-#mascot-host .mascot-svg--fi-c-mossrock.mascot-action-play #fi-c-mossrock-arm-left { animation:mossArmLeft 1.4s ease-out both; }
-#mascot-host .mascot-svg--fi-c-mossrock.mascot-action-play #fi-c-mossrock-arm-right { animation:mossArmRight 1.4s ease-out both; }
-#mascot-host .mascot-svg--fi-c-mossrock.mascot-action-play #fi-c-mossrock-shadow { animation:mossShadow 1.4s ease-out both; transform-box:fill-box; transform-origin:center; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock #fi-c-mossrock-arm-left { transform-box:view-box; transform-origin:103px 322px; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock #fi-c-mossrock-arm-right { transform-box:view-box; transform-origin:252px 322px; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock.mascot-action-play #fi-c-mossrock-body-motion { animation:mossRigBounce 1.4s cubic-bezier(.2,.75,.3,1) both; transform-origin:center bottom; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock.mascot-action-play #fi-c-mossrock-arm-left { animation:mossArmLeft 1.4s ease-out both; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock.mascot-action-play #fi-c-mossrock-arm-right { animation:mossArmRight 1.4s ease-out both; }
+#mascot-host:not([data-cast]) .mascot-svg--fi-c-mossrock.mascot-action-play #fi-c-mossrock-shadow { animation:mossShadow 1.4s ease-out both; transform-box:fill-box; transform-origin:center; }
 @keyframes mossRigBounce { 0%{transform:translateY(6px) scale(1.04,.92)} 30%{transform:translateY(-18px) scale(.95,1.09)} 56%{transform:translateY(3px) scale(1.025,.97)} 76%{transform:translateY(-5px) scale(.985,1.025)} 100%{transform:translateY(0) scale(1)} }
 @keyframes mossArmLeft { 0%,100%{transform:rotate(0)} 28%,74%{transform:rotate(106deg)} 48%{transform:rotate(92deg)} }
 @keyframes mossArmRight { 0%,100%{transform:rotate(0)} 28%,74%{transform:rotate(-106deg)} 48%{transform:rotate(-92deg)} }
@@ -2366,21 +2422,7 @@ html.is-standalone #bot-bar{position:static;}
   100% { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(1) rotate(var(--rot)); }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   iPhone / narrow-phone readability pass
-   Typography only: no dimensions, positioning, overflow, or game logic changes.
-   The primary word and question sizes were already large, so they stay untouched.
-
-   Follow-up pass: multiple-choice answer text was still reading small on iPhone
-   after the first pass (its own font-size rule has since been moved out of this
-   block — see the cqw-based BUG-FIX near .mc-opt .mc-t's base definition, which
-   now handles portrait and landscape consistently on its own). Everything else
-   that's primary reading content the player actually reads to answer/understand
-   (definitions, translations, romaji/IPA, review text, answer-tile text) gets a
-   further bump too. Chrome — badges, tab labels, pills, counts, settings/category
-   management labels — is left as-is on purpose so it stays visually secondary to
-   the content.
-═══════════════════════════════════════════════════════════ */
+/* Narrow screens. Interface labels and teaching notes keep their own sizes. */
 @media (max-width:430px){
   /* Landing */
   .l-byline,.l-lang-label,.l-lang-code,.l-sl{font-size:.8rem;}
@@ -2402,21 +2444,16 @@ html.is-standalone #bot-bar{position:static;}
   /* Question cards and playable answers */
   .wc-badge{font-size:.76rem;}
   .wc-romaji,.q-prompt{font-size:.88rem;}
-  .wc-pron{font-size:1rem;}
   .wc-hint{font-size:1.05rem;}
-  .wc-sent-toggle{font-size:.86rem;}
-  .wc-sent-reading,.wc-sent-en{font-size:1.02rem;}
-  .mc-opt{font-size:1.08rem;}
-  /* .mc-opt .mc-t font-size now lives as a single cqw-based rule near its base
-     definition — see the BUG-FIX comment there. Removed the duplicate that used
-     to be here so portrait/landscape stop disagreeing on the size. */
-  .mc-sub,.blank-trans{font-size:1rem;}
-  .listen-big-label{font-size:.96rem;}
   .tile{font-size:1.08rem;}
-  .tile-trans{font-size:1rem;}
-  .ct-meaning{font-size:.96rem;}
-  .ct-hint-btn{font-size:.9rem;}
+  .tile-trans,.mc-sub{font-size:1rem;}
   .mbtn.meaning{font-size:1.06rem;}
+  .wc-sent-toggle{font-size:.86rem;}
+  .mc-opt{font-size:1.08rem;}
+
+  .blank-trans{font-size:1rem;}
+  .listen-big-label{font-size:.96rem;}
+  .ct-hint-btn{font-size:.9rem;}
   .tip-toggle,.tip-body{font-size:1.02rem;}
   .r-tip-wrap{font-size:1rem;}
 
@@ -2425,9 +2462,6 @@ html.is-standalone #bot-bar{position:static;}
   /* Five review/filter tabs already use nearly all available width; keep their
      compact label size so "Practice" / "Mastered" cannot collide. */
   .r-cat{font-size:.88rem;}
-  .r-meaning{font-size:1.04rem;}
-  .r-hint{font-size:.96rem;}
-  .r-zh{font-size:1.02rem;}
   .lc-n{font-size:.9rem;}
   .fs-section-label,.cat-topic-label,.ss-lbl{font-size:.78rem;}
   .cat-action-label{font-size:.78rem;}
@@ -2438,19 +2472,280 @@ html.is-standalone #bot-bar{position:static;}
 
   /* Intro, IELTS detail, and interstitial cards */
   .ielts-pos{font-size:.75rem;}
-  .ielts-ipa{font-size:.92rem;}
   .ielts-def-toggle{font-size:.88rem;}
+  .intro-badge{font-size:.82rem;}
+  .intro-dict-zh-inline,.intro-dict-zh-def{font-size:1.02rem;}
+  .intro-dict-def{font-size:1rem;}
+  .ielts-ipa{font-size:.92rem;}
   .ielts-def-text{font-size:1.02rem;}
   .ielts-meaning-pill,.ielts-zh-def{font-size:.96rem;}
-  .intro-badge{font-size:.82rem;}
-  .intro-sent{font-size:1rem;}
-  .intro-dict-zh-inline{font-size:1.02rem;}
-  .intro-dict-def{font-size:1rem;}
-  .intro-dict-zh-def{font-size:1.02rem;}
   .intro-tip{font-size:1.02rem;}
   .intro-sent-next{font-size:.94rem;}
-  .intro-sent-en{font-size:1.03rem;}
   .ic-eyebrow{font-size:.8rem;}
-  .ic-translit{font-size:.92rem;}
   .ic-zh{font-size:1.02rem;}
 }
+
+/* Keep the original card design. Separate Mandarin from the existing meaning. */
+
+.tile-zh{text-align:center;margin:0 0 6px;}
+.intro-sent-en,.wc-sent-en,.r-sent-trans,.tile-trans,.intro-romaji,.wc-pron{direction:ltr;unicode-bidi:isolate;}
+.intro-sent,.r-sent,.wc-sent-text,.mc-t,.blank-box,.r-word{unicode-bidi:isolate;}
+.ark-ref{overflow-wrap:anywhere;}
+.ark-ref div[dir="auto"]{padding-top:9px;}
+/* Keep all the characters and hints reachable on narrow devices. */
+
+.mc-body,.match-col,.r-sent-group>div{min-width:0;}
+.mbtn,.tile,.wc-word,.st-foreign,.intro-tip,.r-tip-wrap,.r-sent,.r-word,.wc-meaning,.ks-meaning,.ct-meaning{overflow-wrap:anywhere;max-width:100%;}
+.t-slots[dir="rtl"],.t-bank[dir="rtl"]{flex-direction:row;}
+.intro-tip[data-source="sense"]{text-align:center;}
+
+/* Preserve the original result slot. Fit 320 × 284 frames to its height. */
+#mascot-host.cc-mascot[data-cast]{width:min(100%,293px)}
+
+/* Word Spotlight · ready screen only. The buttons above keep their own geometry. */
+.spot{
+ flex:none; position:relative; margin:5px 12px 0; min-width:0;
+ background:var(--card); border:2px solid #ffd163; border-radius:22px;
+ box-shadow:0 3px 0 #f4bb43,0 6px 14px #be842417;
+ text-align:left;color:var(--ink);font-family:Nunito,"Noto Sans CJK TC",sans-serif;
+}
+@supports not (inset:0){.spot{margin-top:18px}}
+.sp-body{padding:10px 16px 12px}
+.sp-top,.sp-title,.sp-toggle,.sp-word,.sp-trans,.sp-info{display:flex;align-items:center;}
+.sp-top,.sp-info{justify-content:space-between;}
+.sp-top{flex-wrap:wrap;}
+.sp-title{
+ font-size:.75rem;font-weight:900;line-height:1.4;letter-spacing:1.2px;
+ text-transform:uppercase;color:#aa5b00;-webkit-text-stroke:.2px;
+}
+.sp-title svg{height:21px;width:21px;flex:none;margin:0 7px 0 -1px}
+.sp-toggle{
+ position:relative;z-index:1;cursor:pointer;
+ font:800 .78rem/1.35 Nunito,sans-serif;color:var(--ink2);
+ padding:9px 3px 9px 6px;margin:-5px -2px -5px auto;
+ border:none;background:transparent;white-space:nowrap;
+}
+.sp-toggle svg{height:14px;width:14px;margin-left:6px;transition:transform .24s ease}
+.sp-toggle[aria-expanded=true] svg{transform:rotate(-180deg)}
+.sp-toggle:active{color:#0a7fbf;transform:scale(.95)}
+.sp-info{min-height:79px;position:relative;cursor:pointer}
+.sp-main{flex:1;min-width:0;padding:4px 0 1px;overflow-wrap:anywhere}
+.sp-word{flex-wrap:nowrap;margin:0 0 -5px}
+.sp-word>*{margin:0 10px 5px 0;max-width:100%}
+.sp-word>:last-child{margin-right:0}
+.sp-spell{overflow-wrap:anywhere;}
+.sp-ielts .sp-info,.sp-wide .sp-info{display:flow-root;}
+.sp-ielts .sp-buddy,.sp-wide .sp-buddy{float:right;margin-bottom:6px;}
+/* Lay out the heading independently of the float, even on wide cards.
+   Reserve the speaker's space before allowing a headword to wrap. */
+.sp-spell{min-width:0;line-break:strict}
+.sp-reading{flex:none;max-width:100%;line-break:strict}
+.sp-stacked .sp-word{flex-wrap:wrap}
+.sp-stacked .sp-spell{max-width:calc(100% - 46px)}
+.sp-stacked .sp-reading{order:3;flex-basis:100%;margin-right:0}
+.sp-word .match-unit{display:inline-block;vertical-align:top;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sp-measure .match-unit{white-space:nowrap;max-width:none}
+.sp-room .sp-info{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.sp-room .sp-main{display:contents}
+.sp-room .sp-word{grid-area:1/1/2/3;padding-top:5px}
+.sp-room .sp-buddy{grid-area:2/2;float:none;margin-bottom:0}
+.sp-room .sp-details{grid-area:2/1;min-width:0;overflow-wrap:anywhere}
+.sp-split .sp-trans{display:block}
+.sp-split .sp-trans span{display:block;margin:4px 0 0;padding:0;border:none}
+.sp-split .sp-trans strong{display:block}
+.sp-measure .sp-spell,.sp-measure .sp-reading,.sp-measure .sp-trans strong,.sp-measure .sp-trans span{
+ position:absolute;visibility:hidden;max-width:none;width:max-content;white-space:nowrap;
+ padding:0;margin-left:0;border:none;
+}
+
+.sp-roman{unicode-bidi:isolate}
+.sp-say{display:inline-flex;position:relative;align-items:center;justify-content:center;
+ width:36px;height:34px;background:#e0f4ff;color:#068dce;border:1.7px solid #a1dfff;
+ box-shadow:0 2px 0 #8fd0ef;border-radius:50%;cursor:pointer;flex:none;}
+.sp-say:before{content:'';position:absolute;inset:-5px;}
+.sp-say svg{width:20px;height:20px;pointer-events:none}
+.sp-say:active{background:#1cb0f6;color:white;box-shadow:0 1px #058acb;transform:translateY(2px)}
+.sp-say:focus-visible,.sp-toggle:focus-visible{outline:3px solid #0775b5;outline-offset:3px}
+.sp-trans{margin-top:5px;flex-wrap:wrap;}
+.sp-trans>*{max-width:100%;overflow-wrap:anywhere;}
+.sp-spell,.sp-trans strong{unicode-bidi:isolate;}
+.sp-info .sp-main .sp-spell[lang=he]{unicode-bidi:isolate;}
+.sp-trans span{margin-left:10px;padding-left:10px;border-left:2px solid #e0e2ee}
+.sp-wide .sp-trans,.sp-ielts .sp-trans{display:block;}
+.sp-wide .sp-trans span,.sp-ielts .sp-trans span{display:block;margin:4px 0 0;padding:0;border:none;}
+.sp-buddy{order:2;position:relative;width:85px;height:77px;flex:none;margin:2px 3px 0 10px;pointer-events:none;}
+.sp-halo{width:76px;height:70px;position:absolute;left:4px;bottom:2px;background:#fff2c7;border-radius:50%}
+.sp-glints{position:absolute;width:105px;height:78px;left:-10px;top:2px}
+.sp-figure{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);width:111px;height:98.5px;}
+.sp-buddy[data-name=mime]{height:91px}
+.sp-buddy[data-name=mime] .sp-halo{bottom:8px}
+.sp-buddy[data-name=mime] .sp-glints{top:9px}
+.sp-figure[data-name=mime]{width:126px;height:112px;bottom:-6px}
+.sp-figure[data-name=chilli],.sp-figure[data-name=fox]{width:106px;height:94px;bottom:-5px}
+.sp-figure[data-name=tanuki]{left:46%}
+.sp-figure[data-name=moss]{width:103px;height:92px}
+.sp-figure[data-name=chef]{width:91px;height:82px}
+.sp-figure[data-name=dog]{width:113px;height:100px;bottom:-1px}
+.sp-figure[data-name=camel]{width:97px;height:86px;bottom:2px}
+.sp-ex{height:0;overflow:hidden;transition:height .23s ease;}
+.sp-ex-in{margin:0 16px;border-top:2px solid #f6ebd3;padding:10px 0 13px;transition:opacity .2s ease;}
+.sp-ex[aria-hidden=true] .sp-ex-in{opacity:0;pointer-events:none}
+.sp-example-line{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.sp-example-copy{flex:1;min-width:0}
+.sp-example-line .sp-say{margin:2px 3px 4px;flex:none}
+.sp-say[aria-busy="true"]{background:var(--blue);color:white;box-shadow:0 2px 0 #058acb}
+.sp-example-line[dir="rtl"] .sp-en{text-align:left}
+.sp-sen{text-align:start;overflow-wrap:anywhere;unicode-bidi:isolate}
+.sp-sen[lang=ja]{line-break:strict}
+
+.sp-en{margin-top:3px;overflow-wrap:anywhere;unicode-bidi:isolate}
+@media(max-width:360px){
+ /* A new vertical scrollbar must not push the second game button off screen. */
+ .ready-dual{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ready-card-wrap{min-width:0}
+ .ready-card-inner{padding-left:4px;padding-right:4px;}
+ .ready-card-inner .ready-round-count{flex-wrap:wrap;max-width:100%}
+ .ready-card-inner .ready-title{font-size:1rem;overflow-wrap:anywhere}
+ .ready-card-inner .ready-lesson-cta{padding-left:9px;padding-right:9px}
+ .ready-card-inner .ready-topic-label{max-width:100%;overflow-wrap:anywhere}
+ .sp-body{padding:9px 10px 10px}
+ .sp-title{letter-spacing:.5px;font-size:.65rem}
+ .sp-toggle svg{margin-left:4px;width:12px}
+ .sp-top .sp-toggle{font-size:.7rem}
+ .sp-title svg{margin-right:4px}
+ .sp-buddy{transform:scale(.8);transform-origin:left center;margin-right:-17px;margin-left:8px}
+ .sp-stacked .sp-spell{max-width:calc(100% - 39px)}
+ .sp-word>*{margin-right:7px}
+ .sp-say{height:30px;width:32px}
+ .sp-trans span{margin-left:7px;padding-left:7px}
+
+ .sp-ex-in{margin:0 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sp-toggle svg,.sp-ex,.sp-ex-in{transition:none}
+}
+
+/* Language tips can include both a reading and two explanations. Let the
+   existing question area scroll when these won't fit a short screen. */
+#q-area .interstitial-card.ic-tip {
+  flex: 1 0 auto;
+  height: auto;
+}
+.ic-tip .ic-term-row {
+  max-width: min(320px, calc(100% + 52px)); /* include both side insets */
+}
+.ic-tip .ic-term,
+.ic-tip .ic-translit,
+.ic-tip .ic-en,
+.ic-tip .ic-zh {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Keep the original fonts first. Some offline browsers need an explicit
+   local fallback for the right arrow on Continue. */
+.ic-tip .ic-btn {
+  font-family: 'Outfit', sans-serif, 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans';
+}
+
+/* Tips uses the same primary navigation as Game and Review. Keep the
+   text label visible at narrow widths. The icon alone is decorative. */
+.g-header{gap:6px;padding-left:calc(10px + var(--sal));padding-right:calc(10px + var(--sar))}
+.g-tabs{min-width:0}
+.g-tabs .g-tab{flex:1 0 auto;white-space:nowrap;padding-inline:4px;min-width:44px}
+#rtip-open,#gm-tips{display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.tip-bulb{display:inline-block;font-size:.94rem;line-height:1}
+#gm-tips{width:auto;min-width:72px;padding:0 10px;font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:900}
+#gm-tips::before{content:'';position:absolute;inset:-4px 0}
+#gm-tips{position:relative}
+@media (max-width:399px){
+  .g-header{gap:4px;padding-left:calc(6px + var(--sal));padding-right:calc(6px + var(--sar))}
+  .g-tabs .g-tab{padding-inline:3px}
+}
+@media (max-width:383px){
+  #rtip-open .tip-bulb{display:none}
+}
+@media (max-width:355px){
+  .g-header .btn-cfg{width:36px}
+  .g-header .btn-lang-sw{width:44px;height:46px}
+  .g-tabs .g-tab{padding-inline:2px}
+  #g-mini{gap:6px;padding-left:calc(var(--sal) + 8px);padding-right:calc(var(--sar) + 8px)}
+}
+@media(max-width:329px){
+ .g-header{gap:3px;padding-left:calc(4px + var(--sal));padding-right:calc(4px + var(--sar))}
+}
+/* Wider user fonts or a narrow split-screen can use a second line. */
+.g-header{flex-wrap:wrap}
+.g-header .g-tabs{flex:1 0 auto}
+@media(max-width:319px){
+ .g-header .g-tabs{order:4;flex-basis:100%}
+ .g-header .btn-cfg:first-child{margin-right:auto}
+ #g-mini{flex-wrap:wrap}
+}
+/* Tip reader */
+#rtip-back,.rtip-nav button,.rtip-say {
+  font:800 .83rem/1.15 'Nunito',sans-serif;cursor:pointer;white-space:nowrap;
+  min-height:42px;padding:0 11px;border:2px solid #e1ccfc;border-radius:13px;
+  background:#f7efff;color:#7840b7;flex:none;
+}
+.rtip-say:active,.rtip-nav button:active{transform:translateY(2px)}
+#subbar-review #rev-topic-btn:not(.browse-trigger){flex:0 1 auto;max-width:35%;height:44px;padding:0 10px}
+.rev-tools .rev-search-wrap input{flex:1;min-width:0;width:100%}
+#subbar-review .rev-tools{column-gap:6px}
+#subbar-review #rev-topic-btn:not(.browse-trigger){gap:5px;max-width:40%;padding:0 8px}
+#rtip-back::before,.rtip-nav button:first-child::before,.rtip-nav button:last-child::after{
+  content:"";display:inline-block;width:.42em;height:.42em;border-style:solid;
+  border-color:currentColor;border-width:0 .14em .14em 0;transform:rotate(135deg);margin:0 .42em .06em .1em}
+.rtip-nav button:last-child::after{transform:rotate(-45deg);margin:0 .1em .06em .42em}
+#rtip-panel button:focus:not(:focus-visible){outline:0}
+@media(max-width:380px){
+  #subbar-review #rev-topic-btn:not(.browse-trigger){gap:4px;padding:0 7px}
+  #subbar-review .rev-tools .btn-filter>svg{display:none}
+  #subbar-review .rev-tools .rev-search-wrap{padding:0 6px}
+  #subbar-review .rev-tools .rev-search-wrap input::placeholder{font-size:12px}
+}
+#scr-game.review-tips #g-subbar,#scr-game.review-tips #rev-list,
+#rtip-panel[hidden],#rtip-panel [hidden]{display:none!important}
+#rtip-panel{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+.rtip-head{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px 14px 8px;
+  background:var(--card);border-bottom:1px solid var(--border)}
+#rtip-back{min-height:40px;border-color:var(--border);color:var(--ink2);background:var(--bg);font-size:.76rem}
+#rtip-title{font:900 1rem/1.18 Nunito,sans-serif;letter-spacing:-.2px;text-align:center;color:var(--ink);margin:0}
+#rtip-count{font:800 .74rem/1.2 Nunito,sans-serif;min-width:62px;white-space:nowrap;text-align:right;color:#6b4f9d;font-variant-numeric:tabular-nums}
+#rtip-tools{padding:8px 14px 10px;background:var(--card);border-bottom:2px solid var(--border)}
+#rtip-tools .rev-search-wrap:focus-within{border-color:#ac78e7}
+#rtip-list,#rtip-detail{overflow-y:auto;flex:1;min-height:0;padding:14px 14px 28px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#rtip-detail{padding-bottom:16px;}
+#rtip-detail .interstitial-card{height:auto;min-height:100%;flex:none;}
+#rtip-list{display:block;}
+.rtip-item{display:flex;background:var(--card);align-items:center;border:2px solid var(--border);border-radius:18px;
+  box-shadow:0 3px var(--border);margin-bottom:12px;gap:4px;min-width:0;position:relative}
+.rtip-preview{display:flex;background:none;border:none;cursor:pointer;gap:11px;text-align:left;min-width:0;
+  align-items:flex-start;padding:15px 4px 15px 12px;color:var(--ink);flex:1;font:inherit;border-radius:16px}
+.rtip-preview:only-child{padding-right:14px}
+.rtip-icon{flex:none;display:flex;justify-content:center;align-items:center;
+  background:#f6edff;border-radius:12px;width:38px;height:38px;font-size:1.12rem}
+.rtip-text{display:flex;flex-direction:column;min-width:0;gap:5px;flex:1;overflow-wrap:anywhere}
+.rtip-term{display:block;}
+.rtip-term[dir=rtl]{text-align:right;}
+.rtip-say{width:42px;height:42px;border-radius:50%;background:#f6edff;border:0;
+  padding:0;text-align:center;box-shadow:0 3px #e1ccfc;margin-right:10px;font-size:1rem}
+.rtip-nav{display:flex;align-items:center;justify-content:center;margin-top:20px;outline:none}
+.rtip-nav button{height:44px;min-width:94px;box-shadow:0 3px #e1ccfc;}
+.rtip-nav button:disabled{opacity:.46;box-shadow:none;cursor:default}
+.rtip-nav button+button{margin-left:14px}
+#rtip-detail .ic-term-cjk{text-wrap:balance}
+#btn-next,.t-ph{font-family:Nunito,sans-serif,'Apple Symbols','Segoe UI Symbol','DejaVu Sans'}
+.g-tab:focus-visible,#gm-tips:focus-visible,#rtip-panel button:focus-visible{outline:3px solid #8f56cf;outline-offset:1px}
+@media(max-width:370px){
+  #rtip-back{padding:0 7px;font-size:.73rem}
+  #rtip-title{font-size:.87rem}
+  #rtip-count{min-width:53px;font-size:.67rem}
+  .rtip-icon{width:30px;height:30px;font-size:1rem}
+  .rtip-preview{gap:7px;padding-left:8px}
+  .rtip-say{margin-right:7px}
+  #subbar-review #rev-topic-btn{font-size:.75rem;gap:3px;max-width:30%;padding:0 6px}
+  .rtip-nav button+button{margin-left:10px}
+}
+.word-audio-example{overflow-wrap:anywhere;margin:2px 0 6px}
+.mbtn .word-audio-example{margin:3px 0 0;}
+.mbtn.word:has(.word-audio-example){height:auto;flex-shrink:0}

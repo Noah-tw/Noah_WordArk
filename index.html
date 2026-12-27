@@ -15,7 +15,7 @@
      time you ship an actual update after that point. -->
 <script>
   const CACHE_DEV_MODE = false;     // release: allow browser/PWA caching
-  const RELEASE_VERSION = '51-v72-vocabulary'; // V72 vocabulary; compact word browser
+  const RELEASE_VERSION = '57-v72-tips-spotlight'; // V72 vocabulary; compact word browser
   window.APP_VERSION = CACHE_DEV_MODE ? Date.now() : RELEASE_VERSION;
 </script>
 <meta charset="UTF-8">
@@ -102,7 +102,7 @@
   }
 </script>
 <title>Noah's WordArk</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Outfit:wght@700;800;900&family=Rubik:wght@500;700;900&family=Playfair+Display:wght@700;900&family=DM+Mono:wght@500&family=Noto+Sans+Hebrew:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Outfit:wght@700;800;900&family=Rubik:wght@500;600;700;800;900&family=Playfair+Display:wght@700;900&family=DM+Mono:wght@500&family=Noto+Sans+Hebrew:wght@500;700;900&display=swap" rel="stylesheet">
 <script>document.write('<link rel="stylesheet" href="styles.css?v='+encodeURIComponent(window.APP_VERSION)+'">');</script>
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 </head>
@@ -138,7 +138,8 @@
   </div>
 
   <!-- CTA -->
-  <button class="btn-go" id="btn-go">Start 🚀</button>
+  <div id="language-error" role="alert" hidden></div>
+  <button class="btn-go" id="btn-go" disabled>Start 🚀</button>
   <button class="btn-ghost" onclick="G_openOv('ov-settings')">⚙️ Settings &amp; Export/Import</button>
 </div><!-- /l-inner -->
 </div>
@@ -149,9 +150,10 @@
   <!-- Header: notch-safe -->
   <div class="g-header">
     <button class="btn-cfg" onclick="G_goHome()" title="Home">←</button>
-    <div class="g-tabs">
-      <button class="g-tab on" data-t="play"   onclick="G_tab('play')">Game</button>
-      <button class="g-tab"    data-t="review" onclick="G_tab('review')">Review</button>
+    <div class="g-tabs" role="group" aria-label="Study sections">
+      <button class="g-tab on" aria-pressed="true" data-t="play"   onclick="G_tab('play')">Game</button>
+      <button class="g-tab" aria-pressed="false" data-t="review" onclick="G_tab('review')">Review</button>
+      <button class="g-tab" id="rtip-open" data-t="tips" aria-pressed="false" aria-label="Language Tips" aria-controls="rtip-panel" onclick="G_tab('tips')"><span class="tip-bulb" aria-hidden="true">💡</span>Tips</button>
     </div>
     <button class="btn-cfg" onclick="G_openOv('ov-modes')" title="Question modes">🎮</button>
     <button class="btn-lang-sw" id="cur-lang" onclick="G_openOv('ov-lang')">
@@ -226,6 +228,7 @@
     <button class="gm-btn gm-lang" onclick="G_openOv('ov-lang')" title="Language"><span id="gm-lang-flag">🇫🇮</span></button>
     <button class="gm-btn" onclick="G_openOv('ov-cats')" title="Words to practice"><span id="gm-pool-icon">📂</span></button>
     <span class="gm-spacer"></span>
+    <button id="gm-tips" class="gm-btn" aria-label="Language Tips" aria-controls="rtip-panel" onclick="G_tab('tips')"><span class="tip-bulb" aria-hidden="true">💡</span>Tips</button>
     <button class="gm-btn gm-toggle" onclick="G_toggleHdr()" title="Show language/pool controls">▾</button>
   </div>
 
@@ -243,6 +246,22 @@
   <!-- REVIEW PANEL -->
   <div class="g-panel" id="panel-review">
     <div id="rev-list"></div>
+    <section id="rtip-panel" aria-label="Language Tips" hidden>
+      <div class="rtip-head">
+        <button id="rtip-back" onclick="TipShelf.back()">Review</button>
+        <h2 id="rtip-title">Language Tips</h2>
+        <span id="rtip-count" role="status" aria-live="polite"></span>
+      </div>
+      <div id="rtip-tools">
+        <div class="rev-search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="rtip-search" type="search" placeholder="Search tips / 中文" aria-label="Search tips" maxlength="120"
+            autocomplete="off" autocapitalize="off" spellcheck="false" oninput="TipShelf.filter()">
+        </div>
+      </div>
+      <div id="rtip-list"></div>
+      <div id="rtip-detail" hidden></div>
+    </section>
   </div>
 
   <!-- Bottom bar -->
@@ -384,13 +403,16 @@
 <script>document.write('<script src="engine/engine_modes.js?v='+window.APP_VERSION+'"></'+'script>');</script>
 <script>document.write('<script src="engine/engine_session.js?v='+window.APP_VERSION+'"></'+'script>');</script>
 <script>document.write('<script src="engine/engine_catalog.js?v='+window.APP_VERSION+'"></'+'script>');</script>
+<script>document.write('<script src="engine/engine_wordark39.js?v='+window.APP_VERSION+'"></'+'script>');</script>
 <!-- Interstitial tip cards (tips/tips_<lang>.js) now load lazily alongside that
      language's vocab data — same reasoning as lang_rules/word_forms above.
      They used to all load upfront here (8 files, ~150KB each = ~1.2MB every visit,
      regardless of which language you're actually practicing). Now only the
      current language's tips load, inside loadScript() in engine_data.js. -->
 <script>document.write('<script src="engine/engine_render.js?v='+window.APP_VERSION+'"></'+'script>');</script>
-<script>document.write('<script src="engine/engine_mascot_base_actions_only_v7.js?v='+window.APP_VERSION+'"></'+'script>');</script>
+<script>document.write('<script src="engine/engine_cast.js?v='+window.APP_VERSION+'"></'+'script>');</script>
+<script>document.write('<script src="engine/engine_mascot.js?v='+window.APP_VERSION+'"></'+'script>');</script>
+<script>document.write('<script src="engine/engine_spotlight.js?v='+window.APP_VERSION+'"></'+'script>');</script>
 <script>document.write('<script src="engine/engine_actions.js?v='+window.APP_VERSION+'"></'+'script>');</script>
 <script>
   // ⚠️ 上線前把這裡改成 false
