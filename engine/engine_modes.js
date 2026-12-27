@@ -71,7 +71,7 @@ function genDefinition(r,pool,lc){
     displayHint:isJP?null:(r.ipa||null),
     prompt:'What does this word mean?', answer:r.meaning,
     options:shuffle([r.meaning,...d]),
-    tts:isJP?(r.reading||r.word):(r.tts_override||r.word),
+    tts:r.lang==='english_ielts'?_englishSpeech(r):isJP?(r.reading||r.word):(r.tts_override||r.word),
     sentence1:sent.s, sentence1_en:sent.se,
     sentence1_hl:sent.hl,
     sentence1_reading:sent.sr,
@@ -447,6 +447,7 @@ function canBlank(r,lc){
 
 
 function genSentenceTiles(r,pool,lc){
+  if(r?.ark)return Ark39.make(r,'sentenceTiles',pool,lc);
   const allCandidates=[{sent:r.sentence1, sentEn:r.sentence1_en||null},{sent:r.sentence2, sentEn:r.sentence2_en||null},{sent:r.sentence3, sentEn:r.sentence3_en||null}].filter(s=>s.sent&&s.sent.split(' ').length>=3);
   // RUNTIME GUARD: if no sentence has ≥3 words, fall back to matching rather than
   // returning a broken 0-tile SentenceTiles question.
@@ -625,6 +626,7 @@ function genSentenceTiles(r,pool,lc){
 
 
 function canSentenceTiles(r,lc){
+  if(r?.ark)return Ark39.allowed(r,'sentenceTiles')&&r.ark.tiles.length>0;
   // BUG-FIX (IELTS contradiction): previously hardcoded lc.type==='ielts' exclusion here
   // while buildQueue's singles filter was also removing sentenceTiles for IELTS — creating
   // double-exclusion with conflicting ownership. Now canSentenceTiles() is the single source
@@ -640,6 +642,7 @@ function canSentenceTiles(r,lc){
 
 
 function genListeningWord(r,pool,lc){
+  if(r?.ark)return Ark39.make(r,'listening',pool,lc);
   const isJP=lc.type==='japanese';
   const ttsWord=isJP?(r.reading||r.word):(r.lang==='english_ielts'?_englishSpeech(r):(r.tts_override||r.word));
   // BUG FIX (furigana cheat): in listening mode the player must identify the kanji by ear.
@@ -681,6 +684,7 @@ function genListeningWord(r,pool,lc){
 }
 
 function genListeningSentence(r,pool,lc){
+  if(r?.ark)return Ark39.listeningSentence(r,pool,lc);
   const isJP=lc.type==='japanese';
   // Pick a random sentence that exists
   const candidates=[
@@ -785,6 +789,7 @@ function genListening(r,pool,lc){
 }
 function canListening(r){return !!(r.word&&r.meaning);}
 function canListeningSentence(r,lc){
+  if(r?.ark)return Ark39.allowed(r,'listening')&&canSentenceTiles(r,lc);
   // listeningSentence requires at least one sentence AND space-delimited language
   // (Japanese uses splitKana which makes it a separate tile mode; Hebrew excluded)
   if(lc.type==='japanese'||lc.type==='hebrew'||lc.type==='ielts') return false;
@@ -829,7 +834,7 @@ function genSpelling(r,pool,lc){
     answer:ansWord,
     options:shuffle([ansWord,...dWords]),
     optMeanings,
-    tts:isJP?(r.reading||r.word):(r.tts_override||r.word),
+    tts:r.lang==='english_ielts'?_englishSpeech(r):isJP?(r.reading||r.word):(r.tts_override||r.word),
     sentence1:sent.s, sentence1_en:sent.se,
     sentence1_hl:sent.hl,
     sentence1_reading:sent.sr,
@@ -885,7 +890,7 @@ function genCharacterTiles(r,pool,lc){
   return {mode:'characterTiles',wordId:r.id,lang:r.lang,
     displayWord:r.word, displayMeaning:r.meaning, displayHint:null,
     displayRomaji:r.romaji||null,
-    prompt:'Tap the letters in the correct order',
+    prompt:'Tap letters in order. Labels show possible sounds.',
     answer:r.word, chars, bank, tts:r.word, meta:{}};
 }
 function canCharacterTiles(r,lc){return lc.type==='hebrew'&&!!(r.word)&&_heGraphemes(r.word).length>=2;}
@@ -1040,7 +1045,18 @@ function kanaArrayToRomaji(tokens){
  * Get the romaji label for a single tile token.
  * For っ/ッ we show a special "×" hint since we can't double without context.
  */
-function tileRomaji(token){
+function kanaParticle(token,q){
+  if(token==='を')return 'お';
+  if(token==='は'&&['こんにちは','こんばんは','おなまえはなんですか','ふだんは','いまでは','じつは'].includes(q?.displayReading))return 'わ';
+  return '';
+}
+function kanaTileSpeech(token,q){
+  if(['っ','ッ','ー'].includes(token))return '';
+  return kanaParticle(token,q)||token;
+}
+function tileRomaji(token,q){
+  const p=kanaParticle(token,q);
+  if(p)return p==='わ'?'wa':'o';
   if(token==='っ'||token==='ッ') return '×';  // "doubles next"
   if(token==='ん'||token==='ン') return 'n';
   if(token==='ー') return '—';
@@ -1050,8 +1066,8 @@ function tileRomaji(token){
 
 // Split a kana string into a token array, treating digraphs (e.g. しゃ, きゅ) as one unit
 function splitKana(str){
-  const small=new Set(['ぁ','ぃ','ぅ','ぇ','ぉ','っ','ゃ','ゅ','ょ','ゎ',
-    'ァ','ィ','ゥ','ェ','ォ','ッ','ャ','ュ','ョ','ヮ','ー']);
+  const small=new Set(['ぁ','ぃ','ぅ','ぇ','ぉ','ゃ','ゅ','ょ','ゎ',
+    'ァ','ィ','ゥ','ェ','ォ','ャ','ュ','ョ','ヮ','ー']);
   const arr=[...str];
   const out=[];
   for(let i=0;i<arr.length;i++){
@@ -1080,6 +1096,8 @@ function genKanaSpelling(r,pool,lc){
     if(used.has(a))      distPool=distPool.filter(c=>c!==b);
     else if(used.has(b)) distPool=distPool.filter(c=>c!==a);
   }
+  if(used.has('を'))distPool=distPool.filter(c=>c!=='お');
+  if(used.has('は')&&kanaParticle('は',{displayReading:target}))distPool=distPool.filter(c=>c!=='わ');
   const extras=shuffle(distPool.filter(c=>!used.has(c))).slice(0,Math.min(4,chars.length+1));
   const bank=shuffle([
     ...chars.map((c,i)=>({char:c,srcIdx:i})),
@@ -1090,7 +1108,7 @@ function genKanaSpelling(r,pool,lc){
     displayReading:target,    // hiragana reading (the answer)
     displayMeaning:r.meaning,
     displayRomaji:r.romaji||null,
-    prompt:'Tap the kana in the correct order',
+    prompt:chars.some(c=>c==='っ'||c==='ッ')?'Tap kana in order. × marks a short pause before the next sound.':'Tap the kana in the correct order',
     answer:target, chars, bank, tts:target, meta:{}};
 }
 function canKanaSpelling(r,lc){
@@ -1148,6 +1166,7 @@ function canReading(r,lc){
 
 /* ─── SESSION BUILDER ─────────────────────────────────────── */
 function buildQueue(recs, modeIds, pool, lc) {
+  if(recs[0]?.ark)recs=recs.filter(r=>modeIds.some(m=>Ark39.allowed(r,m)));
   const q = [];
   const SESSION_LIMIT = 12; 
   
@@ -1224,16 +1243,13 @@ function buildQueue(recs, modeIds, pool, lc) {
     }
   }
 
-  // D. Shuffle selected words, update lastSessionWords and persist (BUG-6 FIX)
-  const prevSession = new Set(S.lastSessionWords); // snapshot BEFORE overwriting
-  const sh = shuffle(selected);
-  if(lc.type!=='ielts'){
-    S.lastSessionWords = new Set(sh.map(r => r.id));
-    Prog.saveLastSession(S.lastSessionWords);
-  }
-  // How many of this round's words are fresh (weren't in the previous round)
+  // Creating a preview queue does not mean that those words were studied.
+  // Record each actual encounter in the session renderer.
+  const prevSession=S.lastSessionWords;
+  const sh=shuffle(selected);
   S.freshCount = sh.filter(r => !prevSession.has(r.id)).length;
   
+  if(pool[0]?.ark)return Ark39.queue(sh,modeIds,pool,lc);
   const useM = modeIds.includes('matching') && sh.length >= 2;
   let since = 0;
   
@@ -1264,7 +1280,7 @@ function buildQueue(recs, modeIds, pool, lc) {
   if(lc.type==='ielts'&&useM&&!singles.length){
     let remaining=[...sh];
     while(remaining.length>=2){
-      const match=genMatchingSet(remaining,lc,3);
+      const match=genMatchingSet(remaining,lc,remaining.length===4?2:3);
       if(!match)break;
       q.push(match);
       const ids=new Set(match.wordIds);
@@ -1274,7 +1290,7 @@ function buildQueue(recs, modeIds, pool, lc) {
     for(const record of remaining){
       for(const partner of sh.filter(r=>r.id!==record.id)){
         const match=genMatchingSet([record,partner],lc,2);
-        if(match){q.push(match);break;}
+        if(match){match.practicePartner=partner.id;q.push(match);break;}
       }
     }
     return q;

@@ -65,6 +65,10 @@ function G_leaveAndNew(){
   startSession(true);
 }
 function G_goHome(){
+  window.WordSpotlight?.clear();
+  ++_langSwitchSeq;
+  S._interstitialQ=null;TipShelf.close(false);
+  S.q=null;S.queue=[];S._cardFlow=null;S._introCard=null;S.qi=0;
   SFX.click();_cancelQueuedTTS();TTS.stop();
   cancelSessionBuild();
   S.lessonGroup=null;S._viewingLessonMap=false;S._lessonAutoStart=false;
@@ -74,14 +78,54 @@ function G_goHome(){
   eid('scr-game').classList.add('hidden');
   eid('scr-landing').classList.remove('hidden');
 }
-function G_tab(t){
+function _studyNav(t){
+  for(const button of qsa('.g-tab')){
+    const on=button.dataset.t===t;
+    button.classList.toggle('on',on);
+    button.setAttribute('aria-pressed',String(on));
+  }
+}
+function G_tab(t,openingTips=false){
+  // Tips shares Review's read-only panel, never its word filters.
+  if(t==='tips'){
+    if(TipShelf.active())return;
+    if(!Store.isLoadedFor(S.lang)){toast('Wait for this language to load.');return;}
+    const from=S.activeTab;
+    if(from!=='review')G_tab('review',true);
+    else SFX.click();
+    TipShelf.open(from);
+    return;
+  }
   if(t!=='play'&&t!=='review')return;
+  const previousTab=S.activeTab;
+  const leavingTips=TipShelf.active();
+  if(t==='review'&&leavingTips&&TipShelf.origin()==='review'){
+    // Use the mounted review list. Rebuilding it would reset its scroll position.
+    SFX.click();TipShelf.close(false);_syncTabChrome();return;
+  }
+  // Reselecting the visible game tab must not silence the pending question
+  // or cancel the only callback that unlocks a listening exercise.
+  if(t==='play'&&previousTab===t&&S.q&&S.phase==='waiting'&&
+      eid('panel-play')?.classList.contains('on')&&!S._viewingLessonMap){
+    _syncTabChrome();return;
+  }
   SFX.click();_cancelQueuedTTS();TTS.stop();
+  if(t!=='review'||leavingTips)TipShelf.close(false);
   S.activeTab=t;
-  qsa('.g-tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  _studyNav(t);
   qsa('.g-panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+t));
   _syncTabChrome();
-  if(t==='review'){buildRevTopics();renderReview(S.revFilter);}
+  if(previousTab!==t)window.WordSpotlight?.tabChanged(t,leavingTips);
+  if(t==='review'){if(!openingTips){buildRevTopics();renderReview(S.revFilter);}}
+  else if(previousTab==='review'){
+    const area=eid('q-area');
+    if(S._interstitialQ===S.q&&S.q){
+      const btn=area.querySelector('.ic-say-btn');
+      if(btn&&btn.dataset.spoken!=='1')_queueTipVoice(S.q,btn);
+    }else if(!S.q?._heard&&area.querySelector('.listen-big-btn'))_playListening(S.q);
+    else if(S._introCard&&area.querySelector('.intro-card'))G_introSpeak();
+    else if(S.q&&S.phase==='waiting'&&!S._interstitialQ&&!S._viewingLessonMap&&area.querySelector('.wcard'))_autoQuestion(S.q);
+  }
 }
 function _syncTabChrome(){
   const review=S.activeTab==='review',map=!review&&S._viewingLessonMap;
@@ -90,7 +134,7 @@ function _syncTabChrome(){
   if(sr)sr.style.display=review?'flex':'none';
   // The map hides the PARENT, so restoring only the Review child cannot work.
   if(sb){sb.style.display=map?'none':'';sb.classList.toggle('review-mode',review);}
-  if(bb)bb.style.display=review||map?'none':'flex';
+  if(bb)bb.style.display=review||map||S._interstitialQ?'none':'flex';
   // Review always has its full header, including when visited mid-round.
   eid('scr-game')?.classList.toggle('review-active',review);
 }
@@ -161,15 +205,42 @@ function _syncRomajiBtn(){
     if(thumb) thumb.style.left=S.romaji?'14px':'2px';
   }
 }
+function G_loadError(id){
+  if(S.lang!==id || !Store.failed(id))return;
+  cancelSessionBuild();
+  const msg='<div role="alert" style="padding:12px;text-align:center">'+
+    LC[id].name+' could not load. Check that all game folders are present.'+
+    '<br><button type="button" class="btn-go" onclick="G_retryLang()">Retry</button></div>';
+  const err=eid('language-error');
+  err.hidden=false;err.innerHTML=msg;
+  eid('btn-go').disabled=true;eid('btn-go').style.display='none';
+  eid('l-total').textContent='—';
+  if(eid('scr-landing').classList.contains('hidden')){
+    if(S.activeTab==='review')G_tab('play');
+    eid('q-area').innerHTML=msg;
+  }
+}
+function G_retryLang(){
+  const id=S.lang,seq=++_langSwitchSeq;
+  _showLanguageLoadingState();
+  eid('q-area').textContent='Loading vocabulary…';
+  Store.load(id,ok=>{
+    if(!ok||id!==S.lang||seq!==_langSwitchSeq)return;
+    updateLangBtn();updateCatBtn();updatePoolBtn();updateLandingStats();_syncRomajiBtn();
+    if(eid('scr-landing').classList.contains('hidden')){G_tab('play');startSession(true);}
+  });
+}
 function G_switchLang(id){
   SFX.click();
-  if(id===S.lang){G_closeOv('ov-lang');return;}
+  if(id===S.lang){G_closeOv('ov-lang');if(Store.failed(id))G_retryLang();return;}
 
+  window.WordSpotlight?.clear();
   const switchSeq=++_langSwitchSeq;
   cancelSessionBuild();
   _cancelQueuedTTS();
   TTS.stop();
 
+  S._interstitialQ=null;TipShelf.close(false);
   S.lang=id;S.cats=new Set();S.catsCleared=false;S.pool='all';
   _resetWordBrowse();
   // Always use the new language's full default modes — prevents blank screen
@@ -178,7 +249,7 @@ function G_switchLang(id){
   if(id==='japanese') S.romaji=true;
   // BUG-FIX: clear lesson state on lang switch to prevent _doStartSession guard blocking
   S.lessonGroup=null; S._viewingLessonMap=false; S._lessonAutoStart=false;
-  S.queue=[];S.qi=0;S.q=null;
+  S.queue=[];S.qi=0;S.q=null;S._introCard=null;S._cardFlow=null;
   G_closeOv('ov-lang');
 
   // Show loading indicator while vocab file fetches
@@ -253,6 +324,7 @@ function buildRevTopics(){
   const el=eid('rev-cat-list');if(!el)return;
 
   if(!Store.isLoadedFor(S.lang)){
+    if(Store.failed(S.lang)){G_loadError(S.lang);return;}
     el.innerHTML='<div class="cat-item cat-all"><span class="cat-item-name">Loading…</span></div>';
     const seq=++_revTopicsBuildSeq;
     setTimeout(()=>{ if(seq===_revTopicsBuildSeq) buildRevTopics(); },50);
@@ -318,18 +390,69 @@ function G_importProgress(){
   SFX.click();const box=eid('xp-box');if(!box)return;
   const code=box.value.trim();
   if(!code){toast('Paste your code first.');return;}
-  if(Prog.importCode(code)){toast('Imported! ✓');updateLandingStats();}
+  if(Prog.importCode(code)){
+    toast(Prog.temporary()?'Imported for this session. Copy a backup before leaving.':'Imported! ✓');
+    updateLandingStats();
+    if(S.activeTab==='review'&&Store.isLoadedFor(S.lang))renderReview(S.revFilter);
+  }
   else toast('Invalid code.');
 }
 function G_speakNow(){
-  SFX.click();const q=S.q;if(!q||!q.tts)return;
-  // In a blank question the replay is the full sentence, including the answer.
-  // Keep the useful audio button, but treat using it before answering as support.
+  SFX.click(true);const q=S.q;
+  if(q?.ark&&q.mode==='reading'){
+    _cancelQueuedTTS();TTS.say(q.speech[q.answer],LC[S.lang].ttsLang,0.9);return;
+  }
+  if(!q||!q.tts)return;
+  // IELTS counts a pre-answer replay as assistance. In the other courses
+  // hearing the whole example is a normal part of the exercise.
   if(S.lang==='english_ielts'&&q.mode==='blank'&&S.phase==='waiting')q._assisted=true;
   _cancelQueuedTTS(); // a manual tap must not be interrupted by an older auto-play timer
-  _sayLearning(Store.getById(S.lang,q.wordId),q.tts,LC[S.lang].ttsLang,['listeningWord','listeningSentence'].includes(q.mode)?0.85:0.9);
+  if(q.mode.startsWith('listening')&&S.phase==='waiting'){
+    _playListening(q);return;
+  }
+  _speakQuestion(q,q.tts,.9);
 }
-// Called by TTS when audio finishes in listeningWord mode — unlocks MC buttons
+let _listeningRequest=null;
+function _cancelListening(){
+  if(_listeningRequest)clearTimeout(_listeningRequest.timer);
+  _listeningRequest=null;
+}
+function _playListening(q){
+  if(!q||S.q!==q||!q.mode.startsWith('listening')||S.phase!=='waiting'||S._introCard||S.activeTab==='review')return;
+  _cancelListening();
+  const request=_listeningRequest={q};
+  const done=ok=>{
+    if(request!==_listeningRequest)return;
+    _cancelListening();
+    if(S.q!==q||S.phase!=='waiting'||S._introCard||S.activeTab==='review'||S._viewingLessonMap||S.lang!==q.lang)return;
+    if(ok){
+      q._heard=true;
+      G_unlockListenMC();
+      const hint=eid('btn-hint');if(hint)hint.disabled=false;
+      return;
+    }
+    // Replay failure must not replace a question that was heard successfully.
+    if(q._heard){toast('Audio unavailable.');return;}
+    if(q.ark){Ark39.audioFailed();return;}
+    const record=Store.getById(S.lang,q.wordId);
+    if(!record)return;
+    const pool=Store.getAll(),lc=getLc();
+    const replacement=canBlank(record,lc)?genBlank(record,pool,lc):genDefinition(record,pool,lc);
+    // Keep skip / hint / grading history and queue identity. A supported fallback
+    // is ordinary practice and cannot count as independent English listening.
+    Object.assign(q,replacement,{_audioFallback:true});
+    renderQ(q);
+    toast('Audio unavailable. Try a text question.',3500);
+  };
+  request.timer=setTimeout(()=>{
+    if(_listeningRequest!==request)return;
+    TTS.stop();
+    done(false);
+  },15000);
+  try{_sayLearning(Store.getById(S.lang,q.wordId),q.tts,LC[S.lang].ttsLang,0.85,false,done);}
+  catch(e){done(false);}
+}
+
 function G_unlockListenMC(){
   // BUG FIX (mc-locked bypass): buttons were rendered with disabled=true to block G_onMC.
   // Must remove both the CSS class AND the disabled attribute to make them interactive.
@@ -343,6 +466,7 @@ function G_unlockListenMC(){
 function G_toggleRomaji(){
   SFX.click();
   S.romaji=!S.romaji;
+  window.WordSpotlight?.syncRomaji();
   // Sync subbar toggle button
   const btn=eid('btn-romaji-toggle');
   if(btn){
@@ -357,10 +481,14 @@ function G_toggleRomaji(){
   if(pronEl) pronEl.style.display=S.romaji?'':'none';
   // Toggle romaji labels on kana spelling tiles (bank) and filled slots
   const disp=S.romaji?'':'none';
+  for(const cls of ['.ic-translit','.rtip-pron']){
+    qsa(cls).forEach(el=>{if(el.getAttribute('lang')==='ja-Latn')el.hidden=!S.romaji;});
+  }
+  qsa('.r-hint.jp-roman').forEach(el=>el.style.display=disp);
   qsa('.ct-tile-label').forEach(el=>el.style.display=disp);
   qsa('.ct-slot-rom').forEach(el=>el.style.display=disp);
 }
-function G_playSentTts(btn){SFX.click();_cancelQueuedTTS();TTS.say(btn.dataset.tts,btn.dataset.lang,0.85);}
+function G_playSentTts(btn){SFX.click(true);_cancelQueuedTTS();TTS.say(btn.dataset.tts,btn.dataset.lang,0.85);}
 function G_toggleSent(btn){
   SFX.click();
   const body=btn.nextElementSibling;
@@ -369,13 +497,14 @@ function G_toggleSent(btn){
   body.classList.toggle('open',!open);
   btn.textContent=open?'📖 Example':'📖 Hide';
 }
-function G_doReset(){SFX.click();Prog.reset();S.introSeen=new Set();S.lessonGroup=null;S._viewingLessonMap=false;S._lessonAutoStart=false;G_closeOv('ov-reset');updateLandingStats();startSession();toast('Progress reset.');}
+function G_doReset(){SFX.click();Prog.reset();S.lastSessionWords=new Set();S._roundWords=new Set();S.introSeen=new Set();S.lessonGroup=null;S._viewingLessonMap=false;S._lessonAutoStart=false;G_closeOv('ov-reset');updateLandingStats();startSession();toast(Prog.temporary()?'Reset for this session only. Storage unavailable.':'Progress reset.');}
 
 
 
 /* ─── INTERSTITIAL ACTIONS ───────────────────────────────── */
 function G_continueFromInterstitial(){
   const q=S.q;
+  if(S.activeTab!=='play'||!eid('q-area').querySelector('.interstitial-card'))return;
   // BUG-FIX (Aug 19 2026, per Noah): loadQ() (engine_session.js) returns early, BEFORE
   // its own renderQ()/TTS.say(), whenever an interstitial card is due — deferring both
   // to this "Continue" tap. This function was only ever doing the renderQ() half; the
@@ -383,7 +512,7 @@ function G_continueFromInterstitial(){
   // listening question immediately following an interstitial (tip/idiom card or
   // encouragement card, every 5 questions) was 100% silent, not an occasional race —
   // almost certainly the single biggest contributor to "especially after ... idiom card".
-  const _willAutoplay = !!(q && q.tts && (q.mode==='listeningWord'||q.mode==='listeningSentence'));
+  const _willAutoplay=!!(q&&(q.tts||q.ark));
   SFX.click(_willAutoplay); // skipBonus: same <audio>-collision fix as G_next()/G_skip()
   _cancelQueuedTTS();       // BUG-FIX: if tapped inside the 550ms auto-pronounce delay,
   TTS.stop();               // the pending timer would otherwise fire late and speak the
@@ -397,14 +526,18 @@ function G_continueFromInterstitial(){
   const strip=eid('game-strip');
   if(strip&&S.goal>0) strip.style.display='flex';
   _updateGameStrip();
-  if(q) renderQ(q);
-  if(_willAutoplay){
-    _sayLearning(Store.getById(S.lang,q.wordId),q.tts,LC[S.lang].ttsLang,0.85,false);
-  }
+  if(S._interstitialQ===q&&q){
+    S._interstitialQ=null;
+    _enterQuestion(q);
+  }else if(q)renderQ(q);
+
 }
 
 /* ─── LESSON MAP ACTIONS ─────────────────────────────────── */
 function G_openLessonMap(){
+  window.WordSpotlight?.clear();
+  if(!Store.isLoadedFor(S.lang))return;
+  _cancelQueuedTTS();TTS.stop();
   SFX.click();
   cancelSessionBuild(); // A queued ready screen must not overwrite the map.
   S._viewingLessonMap=true;
@@ -422,6 +555,8 @@ function G_closeLessonMap(){
   startSession();
 }
 function G_startLesson(groupNum){
+  if(!Store.isLoadedFor(S.lang))return;
+  S.q=null;S._introCard=null;S._cardFlow=null;
   SFX.click();
   S.lessonGroup=groupNum;
   S._viewingLessonMap=false; // BUG-FIX: clear map view flag before startSession fires
@@ -495,16 +630,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   S.lastSessionWords = Prog.loadLastSession(); // BUG-6 FIX: restore SRS spacing after reload
   const lc=LC[S.lang];
   S.modes=[...lc.defaultModes];
-  // BUG-FIX (race condition): use onReady callback to ensure UI builds only after
-  // vocab data is fully loaded. In normal operation the default vocab_<lang>.js is
-  // pre-loaded via <script> tag so this fires synchronously. In split-file or slow
-  // network scenarios it ensures btn-go never fires against an empty word store.
-  Store.load(S.lang, () => {
-    buildLandingLangs();buildLangGrid();buildModeBtns();
+  buildLandingLangs();buildLangGrid();buildModeBtns();
+  _showLanguageLoadingState();
+  const initialSwitch=_langSwitchSeq;
+  Store.load(S.lang, ok => {
+    if(!ok||initialSwitch!==_langSwitchSeq)return;
     updateLangBtn();updateCatBtn();updatePoolBtn();_updateFilterBtn();updateLandingStats();
     _syncRomajiBtn();
   });
   eid('btn-go').onclick=()=>{
+    if(!Store.isLoadedFor(S.lang))return;
     SFX.click();
     eid('scr-landing').classList.add('hidden');
     eid('scr-game').classList.remove('hidden');

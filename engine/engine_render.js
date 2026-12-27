@@ -1,7 +1,16 @@
 // English examples must highlight complete words and inflections, with longer
 // phrases first. Preserve the sentence's original spelling and punctuation.
-function _highlightEnglishForms(sentence, word, forms){
+function _highlightEnglishForms(sentence, word, forms, record){
   if(!sentence||!word)return sentence||'';
+  if(record){
+    if(word.endsWith('-')){
+      const part=word.slice(0,-1).replace(/[.*+?^{}$()|[\]\\]/g,'\\$&');
+      const re=new RegExp('(^|[^\\p{L}\\p{N}])('+part+')(?=-?[\\p{L}\\p{N}])','giu');
+      const marked=sentence.replace(re,'$1<b>$2</b>');
+      if(marked!==sentence)return marked;
+    }
+    forms=_englishFormsInSentence(record,sentence);
+  }
   const allForms=[_getCoreWord(word),...(forms||[]).map(f=>_getCoreWord(f))]
     .filter(Boolean).filter((f,i,a)=>a.indexOf(f)===i)
     .sort((a,b)=>b.length-a.length);
@@ -34,7 +43,7 @@ function _nextEnglishCard(){
   }
   if(flow.mode==='new'){
     S.introSeen.add(S.lang+':'+id);
-    _rememberEnglishQuestion({wordId:id,mode:'matching'});
+    _rememberQuestion({wordId:id,mode:'matching'});
   }
   showIntroCard({wordId:id},flow.mode);
   eid('btn-next').onclick=()=>{SFX.click(true);_cancelQueuedTTS();TTS.stop();_nextEnglishCard();};
@@ -48,6 +57,17 @@ function _showEnglishMatchReview(q,onDone){
   return true;
 }
 
+// All headlines use the same scale. Only a long, unbroken Latin word
+// needs the compact size. Spaces in a phrase remain natural break points.
+function _studySize(word){
+  const cjk=(String(word||'').match(/[一-龯々ぁ-んァ-ヶー]/gu)||[]).length;
+  if(cjk>=10)return 'long';
+  const len=(String(word||'').match(/\p{Script=Latin}+/gu)||[]).reduce((n,w)=>Math.max(n,w.length),0);
+  return len>=16?'long':len>=12||cjk>=8?'medium':'normal';
+}
+function _pronunciationLine(roman,ipa){
+  return roman&&ipa?`${roman} (${ipa})`:roman||ipa||'';
+}
 function showIntroCard(q,mode){
   S._introCard=q;
   // mode: 'new' (default, first-ever encounter), 'review' (reappears after a wrong
@@ -74,22 +94,13 @@ function showIntroCard(q,mode){
   const romaji=r.romaji||null;
   const meaning=r.meaning||'';
   const ipa=r.ipa||'';
-  // FIX (Hebrew showed romaji + IPA as two separate lines): dictionary convention —
-  // romaji as the primary reading, IPA as a parenthetical detail on the same line,
-  // e.g. "melekh (ˈmɛlɛχ)". IELTS keeps ipa in its own spot below (next to pos),
-  // so it's excluded here.
-  // FIX: the parens-around-ipa formatting only makes sense when it's paired with
-  // romaji on the same line — a language with IPA but no romaji (French/Spanish/
-  // etc. entries that give a tricky-pronunciation IPA but no separate romanization)
-  // was rendering as an orphaned "(ipa)" with nothing in front of it. Bare IPA now
-  // renders plain, no parens; the Hebrew romaji+ipa case is unchanged.
-  const pron = isIELTS ? '' : (romaji && ipa) ? `${romaji} (${ipa})` : (romaji || ipa || '');
+  const pron=isIELTS?'':_pronunciationLine(romaji,ipa);
   const sentence=(isJP?(r.sentence1_reading||r.sentence1):r.sentence1)||'';
 
   // Build all available sentences as carousel slides
   function _hlWord(sent, w){
     if(!sent||!w)return sent||'';
-    if(isIELTS)return _highlightEnglishForms(sent,w,r.forms);
+    if(isIELTS)return _highlightEnglishForms(sent,w,r.forms,r);
     const allForms=[_getCoreWord(w),...(r.forms||[]).map(f=>_getCoreWord(f))]
       .filter(Boolean).filter((f,i,a)=>f.length>0&&a.indexOf(f)===i);
     // BUG-FIX: guard against empty alts to prevent broken regex
@@ -112,7 +123,7 @@ function showIntroCard(q,mode){
     const ttsStr=isJP?(sentReading||sent):sent;
     return {hl, en:sentEn||'', tts:ttsStr};
   }
-  const introSlides=[
+  const introSlides=r.ark?r.slides:[
     // BUG-14: pass sentence1_hl for all languages (not just IELTS) — it is the
     // carefully authored highlight for slide 1. Slides 2 and 3 use _hlWord fallback.
     _buildSlide(r.sentence1, r.sentence1_reading, r.sentence1_en, r.sentence1_hl||null),
@@ -130,15 +141,17 @@ function showIntroCard(q,mode){
 
 
 
- const zh=r.zh||'';
+ const supplemental=r.ark&&!r.tip?r.studyNote:null;
+  const zh=supplemental?.kind==='sense'?'':r.zh||'';
   const zh_def=r.zh_def||'';
   const pos=r.pos||'';
   const definition=r.definition||'';
-  const tts=isJP?(r.reading||r.word):(isIELTS?_englishSpeech(r):r.word);
+  const tts=r.ark?r.voice:isJP?(r.reading||r.word):(isIELTS?_englishSpeech(r):r.word);
   const rtl=lc.rtl?' dir="rtl"':'';
 
-  const wordHtml=(isJP&&reading)?jpRuby(word,reading):word;
+  const wordHtml=isJP?ArkPron.ruby(word,reading):word;
 
+  area.scrollTop=0;
   // Cleaner UI layout for IELTS definitions vs other languages
   const dictHtml = isIELTS ? `
     <div class="intro-dict">
@@ -153,13 +166,13 @@ function showIntroCard(q,mode){
     </div>
   ` : `
     ${meaning?`<div class="intro-meaning">${meaning}</div>`:''}
-    ${zh?`<div class="intro-zh">
+    ${zh?`<div class="intro-zh" lang="zh-Hant">
       <span class="intro-zh-word">${zh}</span>
       ${zh_def?`<span class="intro-zh-sep">—</span><span class="intro-zh-def">${zh_def}</span>`:''}
     </div>`:''}
   `;
 
-  area.innerHTML=`<div class="intro-card${isReview?' intro-review':''}">
+  area.innerHTML=`<div class="intro-card${isJP?' jp-card':''}${isReview?' intro-review':''}">
     <div class="intro-badge">${isReview?'👀 Tricky Word':'✨ New Word'}</div>
     ${sentenceHl?`<div class="intro-sent-wrap">
       <div class="intro-sent-block">
@@ -169,16 +182,17 @@ function showIntroCard(q,mode){
             ${introSlides.length>1?`<span class="intro-sent-dots" id="intro-sent-dots">${introSlides.map((_,i)=>`<span class="intro-sent-dot${i===0?' on':''}"></span>`).join('')}</span>
             <button class="intro-sent-next" onclick="G_introNextSent()">next</button>`:''}
           </div>
-          <div class="intro-sent ${isIELTS?'ielts-highlight':''}"${rtl} id="intro-sent-text">${sentenceHl}</div>
-          <div class="intro-sent-en" id="intro-sent-en">${sentenceEn||''}</div>
+          <div lang="${lc.ttsLang}" class="intro-sent ${isIELTS?'ielts-highlight':''}"${rtl} id="intro-sent-text">${sentenceHl}</div>
+          <div class="intro-sent-en" id="intro-sent-en" dir="ltr" lang="${isIELTS?'zh-Hant':'en'}">${WordCatalog.html(sentenceEn||'')}</div>
         </div>
       </div>
     </div>`:''}
     <div class="intro-word-row">
-      <div class="intro-word"${rtl}>${wordHtml}</div>
+      <div class="intro-word" data-study-size="${_studySize(word)}" lang="${lc.ttsLang}"${rtl}>${wordHtml}</div>
       <button class="intro-tts" onclick="G_introSpeak()">🔊</button>
     </div>
-    ${pron?`<div class="intro-romaji" style="${S.romaji?'':'display:none'}">${pron}</div>`:''}
+    ${ArkPron.sample(r)}
+    ${pron?`<div class="intro-romaji" dir="ltr" style="${!isJP||S.romaji?'':'display:none'}">${pron}</div>`:''}
     ${isIELTS?`
       <div class="intro-meta">
         ${ipa?`<span class="intro-ipa">${ipa}</span>`:''}
@@ -194,21 +208,17 @@ function showIntroCard(q,mode){
     `:`
       ${dictHtml}
     `}
-    ${r.tip?`<div class="intro-tip">💬 <bdi dir="ltr">${parseTipRuby(r.tip)}</bdi></div>`:''}
+    ${r.tip?`<div class="intro-tip">💬 <bdi dir="ltr">${parseTipRuby(r.tip)}</bdi></div>`:
+      supplemental?`<div class="intro-tip" data-source="${supplemental.kind}">💬 <bdi dir="ltr">${WordCatalog.html(supplemental.text)}</bdi></div>`:''}
   </div>`;
-
-  // Long keywords ("counterintuitively", "characteristically") were wrapping to two
-  // lines — .intro-word's clamp(1rem,6vw,2.2rem) only responds to viewport width, not
-  // to how long the specific word is. Shrink it to fit on one line where needed.
-  // rAF so it runs after layout/fonts have actually settled, not against stale metrics.
-  if(typeof requestAnimationFrame==='function') requestAnimationFrame(_fitIntroWord);
-  else _fitIntroWord();
 
   // Store tts on q for G_introSpeak
   q._introTts=tts;
 
   // Auto-play — use _qTtsTimer so G_introDone can cancel this if tapped within 400ms.
-  _scheduleQueuedTTS(()=>_sayLearning(r,tts,lc.ttsLang,0.85),400);
+  _scheduleQueuedTTS(()=>{
+    if(S._introCard===q&&S.activeTab==='play')_sayLearning(r,tts,lc.ttsLang,.85,false);
+  },260);
 
   // Repurpose btn-next as Got it button
   const btnNext=eid('btn-next');
@@ -219,48 +229,16 @@ function showIntroCard(q,mode){
   if(btnHint)btnHint.style.display='none';
 }
 
-// Shrinks the New Word card's keyword font-size just enough that long words stay on
-// one line, instead of wrapping to two. Uses REAL measured width rather than a
-// character-count guess, since letter width varies a lot by font/weight and this
-// element shows every language (Latin words, Japanese kanji+furigana, Hebrew RTL) —
-// a length-based heuristic tuned for English would be wrong for the others.
-function _fitIntroWord(){
-  const el=document.querySelector('.intro-word');
-  if(!el) return;
-  const row=el.closest('.intro-word-row');
-  if(!row) return;
-  // Reserve room for the 🔊 button that overlaps this row (absolute-positioned at
-  // right:16px, 44px wide) so the word never measures against the full row width
-  // and then collides with it.
-  const available=row.clientWidth-120;
-  if(available<=0) return;
-
-  el.style.whiteSpace='nowrap'; // measure/shrink as a single line
-  const startPx=parseFloat(getComputedStyle(el).fontSize);
-  let size=startPx;
-  const minPx=startPx*0.55; // floor — below this it's reading as "shrunk to fit", not sized
-  while(el.scrollWidth>available && size>minPx){
-    size-=1;
-    el.style.fontSize=size+'px';
-  }
-  if(el.scrollWidth>available){
-    // Even the floor size doesn't fit (extreme edge case, e.g. a very narrow phone in
-    // split-screen). Let it wrap to two lines again rather than clipping or going
-    // smaller than minPx — a wrapped word is still more readable than a tiny one.
-    el.style.whiteSpace='';
-  }
-}
-
 function G_introSpeak(){
-  SFX.click();
+  SFX.click(true);
   _cancelQueuedTTS(); // manual replay wins; do not let the pending auto-play cut it off
   const q=S._introCard||S.q;if(!q)return;
   const tts=q._introTts||q.tts;
-  if(tts) _sayLearning(Store.getById(S.lang,q.wordId),tts,LC[S.lang].ttsLang,0.85);
+  if(tts) _sayLearning(Store.getById(S.lang,q.wordId),tts,LC[S.lang].ttsLang,0.85,false);
 }
 
 function G_introNextSent(){
-  SFX.click();
+  SFX.click(true);
   const q=S._introCard||S.q;if(!q||!q._introSlides)return;
   const slides=q._introSlides;
   q._introSlideIdx=(q._introSlideIdx+1)%slides.length;
@@ -292,13 +270,10 @@ function G_introDone(){
   // G_next()/G_skip(). Same fix: know up front whether a guaranteed TTS.say() is about
   // to follow, and skip the click-beep <audio> channel entirely when it is, instead of
   // just delaying it — see the SFX.click() comment in engine_data.js.
-  const _willAutoplay = !!(q && q.tts && (q.mode==='listeningWord'||q.mode==='listeningSentence'));
+  const _willAutoplay = !!(q && q.tts);
   SFX.click(_willAutoplay);
-  // BUG FIX (double TTS on fast tap): cancel any pending intro TTS timer first.
-  // showIntroCard() schedules a 400ms auto-play; if the player taps "Got it" before
-  // 400ms elapses, the old timer fires AFTER renderQ() schedules its own TTS,
-  // causing the word to play twice. Cancelling here ensures only one audio plays.
   _cancelQueuedTTS();
+  TTS.stop();
   // Restore btn-next to normal behavior
   const btnNext=eid('btn-next');
   const btnHint=eid('btn-hint');
@@ -306,13 +281,6 @@ function G_introDone(){
   if(btnHint)btnHint.style.display='flex';
   eid('btn-skip').style.display='flex';
   renderQ(q);
-  // Only auto-play for listening modes, where the audio IS the question stimulus
-  // and must play again now that the question card is visible.
-  // BUG-FIX (silent auto-play): call synchronously, inside this "Got it" tap, instead
-  // of via setTimeout — see matching fix + comment in engine_session.js loadQ().
-  if(_willAutoplay){
-    _sayLearning(Store.getById(S.lang,q.wordId),q.tts,LC[S.lang].ttsLang,0.85,false);
-  }
 }
 
 // Dismiss handler for the review card (showIntroCard(q,'review')). Unlike
@@ -350,12 +318,14 @@ function G_reviewDoneNoInc(){
 
 /* ─── RENDERER ────────────────────────────────────────────── */
 function getLc(){return LC[S.lang];}
+let toastTimer=null;
 function toast(msg, duration){
   const el=eid('toast');if(!el)return;
   el.textContent=msg;el.classList.add('on');
   // BUG-FIX: honour optional duration so storage warnings (8000ms) and
   // syntax error alerts have enough time to be read. Default stays 3000ms.
-  setTimeout(()=>el.classList.remove('on'), duration||3000);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('on'), duration||3000);
 }
 function renderProg(){
   _updateGameStrip();
@@ -363,7 +333,8 @@ function renderProg(){
 
 // ── IELTS context-first card ──────────────────────────────
 function ieltsCardHtml(q){
-  const sentHl=q.sentence1_hl||q.sentence1||'';
+  const record=Store.getById(q.lang,q.wordId);
+  const sentHl=q.sentence1_hl||(record?_highlightEnglishForms(q.sentence1,record.word,record.forms,record):q.sentence1)||'';
   const posLabel=q.pos?`<span class="ielts-pos">${q.pos}</span>`:'';
   const ipaLabel=q.displayHint?`<span class="ielts-ipa">${q.displayHint}</span>`:'';
   // Chinese translation row: 影響 — 對某情況或人產生的強烈效果
@@ -384,7 +355,7 @@ function ieltsCardHtml(q){
     </div>
     <div class="ielts-word-row">
       <div>
-        <div class="ielts-word">${q.displayWord||''}</div>
+        <div class="ielts-word" data-study-size="${_studySize(q.displayWord)}" lang="en">${q.displayWord||''}</div>
         <div class="ielts-sub">${ipaLabel}${posLabel}</div>
         ${zhLine}
       </div>
@@ -411,9 +382,9 @@ function wordCardHtml(q){
   // Spelling: show the WORD big — you see "Hola" and pick from [hoya][hoka][hola]
 
 
-  const display = _displayLearningWord(q.displayWord);
+  const display = q.ark?q.displayWord:_displayLearningWord(q.displayWord);
   const primary=(lc.type==='japanese'&&q.displayReading)
-    ?jpRuby(display,q.displayReading)
+    ?ArkPron.ruby(display,q.displayReading)
     :display;
 
 
@@ -425,7 +396,7 @@ function wordCardHtml(q){
   if(lc.type==='japanese'||lc.rtl){
     // Japanese: only show romaji if toggle is ON
     const romaji=q.meta?.romaji||'';
-    if(romaji&&(lc.type!=='japanese'||S.romaji)) pronLine=romaji;
+    pronLine=_pronunciationLine(romaji,lc.rtl?q.displayIpa:'');
   } else {
     // Definition: displayHint is IPA — show it
     // Spelling: displayHint is meaning (already shown) — use displayIpa instead
@@ -437,8 +408,9 @@ function wordCardHtml(q){
   let meaningLine='';
   if(lc.type==='japanese'){
     // Show meaning on definition AND reading — learning aid for both
-    if((q.mode==='definition'||q.mode==='reading')&&q.answer){
-      meaningLine=`<div class="wc-meaning">${q.answer}</div>`;
+    if(q.ark&&isSpelling){meaningLine=`<div class="wc-meaning">${WordCatalog.html(q.displayHint)}</div>`;}
+    else if((q.mode==='definition'||q.mode==='reading')&&q.answer){
+      meaningLine=`<div class="${isReading?'wc-reading':'wc-meaning'}">${q.answer}</div>`;
     }
   } else {
     if((q.mode==='definition'||q.mode==='spelling')&&q.answer){
@@ -447,24 +419,25 @@ function wordCardHtml(q){
   }
 
   // kanjiLine kept for any legacy use — ruby handles JP display now
-  const readingLine='';
+  const readingLine=q.ark?ArkPron.sample(Store.getById(S.lang,q.wordId)):'';
   const kanjiLine=q.displayKanji
     ?`<div class="wc-kanji">${q.displayKanji}</div>`:'';
 
-  // Romaji is always shown for Japanese — no toggle needed
+  // Use the existing global romaji switch.
   const romajiBtn='';
 
   // ── Collapsible example sentence ──
   const hasSent=q.sentence1&&(q.mode==='definition'||q.mode==='listening'||q.mode==='reading');
-  const sentTts=lc.type==='japanese'?(q.sentence1_reading||q.sentence1):q.sentence1;
-  const sentDisplay=lc.type==='japanese'&&q.sentence1_reading?jpRuby(q.sentence1,q.sentence1_reading):q.sentence1;
+  const sentTts=q.ark&&q.z?q.z.tts:(q.sentence1_reading||q.sentence1);
+  const sentDisplay=lc.type==='japanese'&&q.ark&&q.z?ArkPron.example(Store.getById(S.lang,q.wordId),q.z)
+    :lc.type==='japanese'&&q.sentence1_reading?jpRuby(q.sentence1,q.sentence1_reading):q.sentence1;
   const sentBlock=hasSent?`
     <div class="wc-sent-row">
       <button class="wc-sent-toggle" onclick="G_toggleSent(this)" aria-expanded="false">📖 Example</button>
       <div class="wc-sent-body">
         <div class="wc-sent-content">
-          <div class="wc-sent-text"${rtl}>${sentDisplay}</div>
-          ${q.sentence1_en?`<div class="wc-sent-en">${q.sentence1_en}</div>`:''}
+          <div class="wc-sent-text" lang="${lc.ttsLang}"${rtl}>${sentDisplay}</div>
+          ${q.sentence1_en?`<div class="wc-sent-en" dir="ltr" lang="${lc.type==='ielts'?'zh-Hant':'en'}">${q.sentence1_en}</div>`:''}
         </div>
         <button class="wc-sent-tts" data-tts="${(sentTts||'').replace(/"/g,'&quot;')}" data-lang="${lc.ttsLang}" onclick="G_playSentTts(this)" title="Play sentence">🔊</button>
       </div>
@@ -475,11 +448,12 @@ function wordCardHtml(q){
       <span class="wc-badge">${isListen?'🎧 '+label:label}</span>${romajiBtn}
       <button class="wc-tts" onclick="G_speakNow()">🔊</button>
     </div>
-    <div class="wc-word"${rtl}${lc.type==='japanese'?' lang="ja"':''}>${lc.rtl?`<bdi dir="rtl">${primary}</bdi>`:primary}</div>
+    <div class="wc-word" data-study-size="${_studySize(display)}"${rtl} lang="${lc.ttsLang}">${lc.rtl?`<bdi dir="rtl">${primary}</bdi>`:primary}</div>
     ${kanjiLine}
     ${readingLine}
-    ${pronLine?`<div class="wc-pron"${rtl}>${pronLine}</div>`:''}
+    ${pronLine?`<div class="wc-pron" dir="ltr"${lc.type==='japanese'&&!S.romaji?' style="display:none"':''}>${pronLine}</div>`:''}
     ${meaningLine}
+    ${q.ark&&(isSpelling||lc.type==='japanese'&&q.mode==='definition')&&q.zh?`<div class="tile-zh" lang="zh-Hant" dir="ltr">${WordCatalog.html(q.zh)}</div>`:''}
     ${sentBlock}
   </div>`;
 }
@@ -504,7 +478,7 @@ function mcHtml(options, q){
   }
   
   // RTL script sizing only for spelling — definition options are English meanings
-  const scriptMode=q?.mode==='spelling'&&lc.rtl;
+  const scriptMode=q?.mode!=='definition'&&lc.rtl;
   
   options=options.filter(o=>o&&o!=='—');
 
@@ -519,16 +493,16 @@ function mcHtml(options, q){
     // Hebrew script inside an English sentence (e.g. 'the house (הבית)').
     // Without <bdi>, the browser's bidi algorithm can mirror surrounding parentheses/
     // punctuation. Wrapping in <bdi> isolates the directionality of this inline segment.
-    const sub=(showSub&&m)?`<span class="mc-sub"><bdi>${m}</bdi></span>`:'';
+    const sub=(showSub&&m)?`<span class="mc-sub" lang="en" dir="ltr"><bdi dir="ltr">${WordCatalog.html(m)}</bdi></span>`:'';
     const rtlAttr=scriptMode?' dir="rtl"':'';
-    const langAttr=lc.type==='japanese'?' lang="ja"':'';
+    const langAttr=' lang="'+(q?.mode==='definition'?'en':lc.ttsLang)+'"';
     const isMeaningOption=q?.mode==='definition';
-    const displayOption=isMeaningOption?o.trim():_displayLearningWord(o);
+    const displayOption=q?.ark?(q.optReadings?.[o]?ArkPron.ruby(o,q.optReadings[o]):WordCatalog.html(o)):isMeaningOption?o.trim():_displayLearningWord(o);
     const lockCls=isListenWord?' mc-locked':'';
     const lockDisabled=isListenWord?' disabled':'';
     return `<button class="mc-opt${lockCls}"${lockDisabled} data-a="${e}" onclick="G_onMC(this)">
       <span class="mc-l">${String.fromCharCode(65+i)}</span>
-      <div class="mc-body"><span class="mc-t mc-t-script"${rtlAttr}${langAttr}><bdi>${displayOption}</bdi></span>${sub}</div></button>`;
+      <div class="mc-body"><span class="mc-t mc-t-script"${isMeaningOption?' data-role="meaning"':''}${rtlAttr}${langAttr}><bdi>${displayOption}</bdi></span>${sub}</div></button>`;
   }).join('')+`</div>`;
 }
 
@@ -541,13 +515,13 @@ function sentenceTilesCardHtml(q){
   const rtl=lc.rtl?' dir="rtl"':'';
   const foreignSent=q.sentence1||'';
   const engSent=q.sentence1_en||'';
-  return `<div class="wcard">
+  return `<div class="wcard rebuild">
     <div class="wc-top">
       <span class="wc-badge">Sentence Tiles</span>
       <button class="wc-tts" onclick="G_speakNow()">🔊</button>
     </div>
-    <div class="st-foreign"${rtl}>${foreignSent}</div>
-    ${engSent?`<div class="st-english">${engSent}</div>`:''}
+    <div class="st-foreign" lang="${lc.ttsLang}"${rtl}>${foreignSent}</div>
+    ${engSent?`<div class="st-english" lang="en" dir="ltr">${engSent}</div>`:''}
   </div>`;
 }
 
@@ -557,14 +531,14 @@ function blankCardHtml(q){
   const rtl=lc.rtl?' dir="rtl"':'';
   // For IELTS sentence1 = sentence1_en (both English) — don't show the translation twice
   const engLine=(q.sentenceEn&&lc.type!=='ielts')
-    ?`<div class="blank-eng">${q.sentenceEn}</div>`:'';
+    ?`<div class="blank-eng" lang="en" dir="ltr">${q.sentenceEn}</div>`:'';
   return `<div class="wcard">
     <div class="wc-top">
       <span class="wc-badge">Fill the Blank</span>
       <button class="wc-tts" onclick="G_speakNow()">🔊</button>
     </div>
     ${engLine}
-    <div class="blank-box"${rtl}>${q.sentenceDisplay}</div>
+    <div class="blank-box" lang="${lc.ttsLang}"${rtl}>${q.sentenceDisplay}</div>
   </div>`;
 }
 
@@ -589,10 +563,10 @@ function listeningWordHtml(q){
 function listeningSentenceHtml(q){
   // Show English sentence translation big as the question stimulus
   const engLine=q.sentence1_en
-    ?`<div class="listen-eng">${q.sentence1_en}</div>`:'';
+    ?`<div class="listen-eng" lang="en" dir="ltr">${q.sentence1_en}</div>`:'';
   // BUG-FIX (duplicate TTS button): removed the small 🔊 from wc-top — only the
   // large listen-big-btn remains, so the UI is unambiguous for listening questions.
-  return `<div class="wcard wcard-listen">
+  return `<div class="wcard wcard-listen rebuild">
     <div class="wc-top">
       <span class="wc-badge">🎧 Sentence</span>
     </div>
@@ -612,6 +586,9 @@ function _promptHtml(q){
 function renderQ(q){
   renderProg();
   const area=eid('q-area');if(!area)return;
+  area.scrollTop=0;
+  const next=eid('btn-next');next.textContent='Next →';next.onclick=G_next;
+  next.classList.remove('btn-next-yellow','btn-next-blue');
   if(window.Mascot) Mascot.onQuestion(S.lang,q);
   switch(q.mode){
     case 'definition':
@@ -657,6 +634,13 @@ function renderQ(q){
   eid('btn-skip').style.display='flex';
   const _bh=eid('btn-hint');
   if(_bh)_bh.style.display=(q.mode==='characterTiles'||q.mode==='kanaSpelling')?'none':'flex';
+  if(_bh)_bh.disabled=q.mode.startsWith('listening');
+  if(q.mode.startsWith('listening')){
+    q._heard=false;
+    if(q.mode==='listeningSentence')qsa('.tile.bank').forEach(b=>{b.disabled=true;b.classList.add('mc-locked');});
+    _playListening(q);
+  }else _autoQuestion(q);
+  if(getLc().type==='japanese')area.querySelector('.wcard')?.classList.add('jp-card');
 }
 
 // ── MC answer handler ──────────────────────────────────────
@@ -664,6 +648,7 @@ function renderQ(q){
 
 
 function G_onMC(btn){
+  if(!S.q||S._introCard||!S.q.options||S.q.mode==='listeningWord'&&!S.q._heard)return;
   if(S.phase==='done')return;
   // BUG FIX (double-tap crash): guard on disabled only — dataset.tapped is removed
   // because it conflicted with the wrong-answer retry flow (other buttons were locked
@@ -672,17 +657,24 @@ function G_onMC(btn){
   // Lock only THIS button immediately to prevent double-tap on the same option.
   // Other buttons stay enabled so the player can retry after a wrong answer.
   btn.disabled=true;
-  SFX.click();
+  SFX.click(S.q.mode!=='definition'||_qTtsTimer!==null);
   const enc=btn.dataset.a;
   const ans=decodeURIComponent(enc);
   // For blank mode, accept any inflected form (departs / departed / departing)
   const accepted=S.lang==='english_ielts'&&S.q.mode==='blank'?[S.q.answer]:(S.q.acceptedForms||[S.q.answer]);
   const ok=accepted.some(f=>ans===f)||ans===S.q.answer;
   // Speak the option if it's a foreign word (not an English meaning)
+  // Never let a queued prompt pre-empt feedback from a fast selection.
+  if(S.q.mode!=='definition')_cancelQueuedTTS();
+  else if(_qTtsTimer!==null&&S.q.ark&&S.q.tts){
+    // A fast answer must not beat the delayed definition prompt.
+    _cancelQueuedTTS();
+    _speakQuestion(S.q,S.q.tts,.85);
+  }
   const speakModes=['spelling','blank','reading','listeningWord'];
   if(speakModes.includes(S.q.mode)){
     const cleanText = ans.replace(/<rt>[^<]*<\/rt>/gi, '').replace(/<[^>]+>/g, '');
-    const spoken=S.lang==='english_ielts'?(S.q.optSpeech?.[ans]||_englishSpeech(Store.getById(S.lang,S.q.wordId),cleanText)):cleanText;
+    const spoken=S.q.ark?(S.q.speech[ans]||cleanText):S.lang==='english_ielts'?(S.q.optSpeech?.[ans]||_englishSpeech(Store.getById(S.lang,S.q.wordId),cleanText)):cleanText;
     _sayLearning(Store.getById(S.lang,S.q.optRecords?.[ans]||S.q.wordId),spoken,LC[S.lang].ttsLang,0.9);
   }
 
@@ -702,7 +694,9 @@ function G_onMC(btn){
       const box=document.querySelector('.blank-box');
       if(box){
         const fillText=S.lang==='english_ielts'?S.q.answer:(S.q.fillWord||S.q.answer);
-        const filled=box.innerHTML.replace('___',`<span class="blank-filled">${_displayLearningWord(fillText)}</span>`);
+        const filledText=S.q.optReadings?.[fillText]?ArkPron.ruby(fillText,S.q.optReadings[fillText]):
+          S.q.ark?WordCatalog.html(fillText):_displayLearningWord(fillText);
+        const filled=box.innerHTML.replace('___',`<span class="blank-filled">${filledText}</span>`);
         box.innerHTML=filled;
         // Grammar note: explain why word changed form
         const r=Store.getById(S.lang,S.q.wordId);
@@ -713,7 +707,7 @@ function G_onMC(btn){
           if(note){
             const noteEl=document.createElement('div');
             noteEl.className='blank-form-note';
-            noteEl.innerHTML=`<span class="bfn-icon">💡</span><span class="bfn-text"><b>${_displayLearningWord(r.word)}</b> → <b>${_displayLearningWord(fillText)}</b>: ${note}</span>`;
+            noteEl.innerHTML=`<span class="bfn-icon">💡</span><span class="bfn-text"><b>${_displayLearningWord(r.word)}</b> → <b>${(S.q.ark?WordCatalog.html(fillText):_displayLearningWord(fillText))}</b>: ${note}</span>`;
             box.parentNode.insertBefore(noteEl,box.nextSibling);
           }
         }
@@ -765,15 +759,24 @@ function refreshST(){
     const t2=t1.replace(/^[¿¡.,!?;:«»"()]+/,'');
     return tt[w]||tt[t1]||tt[t2]||tt[w.toLowerCase()]||tt[t1.toLowerCase()]||tt[t2.toLowerCase()]||'';
   };
-  const _tileHtml=(w,cls,onclick)=>{
-    const m=_tileMeaning(w);
+  // The bank can be reshuffled, and undo returns a suffix to the bank.
+  // Preserve the original occurrence without changing what counts as a hit.
+  const unplacedSlots=new Map();
+  if(q.answerHints)for(let n=st.placed.length;n<q.answerTiles.length;n++){
+    const word=q.answerTiles[n];
+    if(!unplacedSlots.has(word))unplacedSlots.set(word,[]);
+    unplacedSlots.get(word).push(n);
+  }
+  const _tileHtml=(w,cls,onclick,i)=>{
+    const slot=cls==='placed'?i:unplacedSlots.get(w)?.shift();
+    const m=q.answerHints?.[slot]??_tileMeaning(w);
     // BUG-FIX #318 (event bubbling): pointer-events:none on inner spans so event.target
     // is always the <button> itself, never a child span, regardless of where the tap lands.
-    const sub=m?`<span class="tile-trans" style="pointer-events:none">${m}</span>`:'';
+    const sub=m?`<span class="tile-trans" lang="en" dir="ltr" style="pointer-events:none">${WordCatalog.html(m)}</span>`:'';
     // BUG FIX 3: strip trailing (and leading) punctuation from the visible tile label
     // so "lähti." displays as "lähti" — _stClean already handles comparison; this is display only
-    const wDisplay=w.replace(/^[¿¡]+/,'').replace(/[.,!?;:«»"()]+$/,'').trim()||w;
-    return `<button class="tile ${cls}" ${onclick}><span class="tile-word" style="pointer-events:none">${wDisplay}</span>${sub}</button>`;
+    const wDisplay=WordCatalog.html(w.replace(/^[¿¡]+/,'').replace(/[.,!?;:«»"()]+$/,'').trim()||w);
+    return `<button class="tile ${cls}" ${onclick}><span class="tile-word" lang="${getLc().ttsLang}" style="pointer-events:none">${wDisplay}</span>${sub}</button>`;
   };
 
   // For listening sentence mode: show ghost slots for remaining unfilled positions
@@ -785,7 +788,7 @@ function refreshST(){
 
   let slotsHtml='';
   if(st.placed.length){
-    slotsHtml=st.placed.map((w,i)=>_tileHtml(w,'placed',`onclick="G_stRem(${i})"`)).join('');
+    slotsHtml=st.placed.map((w,i)=>_tileHtml(w,'placed',`onclick="G_stRem(${i})"`,i)).join('');
   }
   if(isListening&&remaining>0){
     // Append ghost underline slots for unfilled positions
@@ -794,7 +797,7 @@ function refreshST(){
     }
   }
   se.innerHTML=slotsHtml||'<span class="t-ph">Tap words below ↓</span>';
-  be.innerHTML=st.avail.map((w,i)=>_tileHtml(w,'bank',`onclick="G_stPut(${i})"`)).join('');
+  be.innerHTML=st.avail.map((w,i)=>_tileHtml(w,'bank',`onclick="G_stPut(${i})"`,i)).join('');
 }
 
 
@@ -813,11 +816,14 @@ function _stCleanTile(w){
   return w.split(' ').map(p=>_stClean(p)).join(' ').toLowerCase();
 }
 function G_stPut(i){
+  if(S.q?.mode==='listeningSentence'&&!S.q._heard)return;
   if(S.phase==='done')return;
-  SFX.click();
+  SFX.click(true);
   const st=S.st;
   const word=st.avail[i];
-  if(word) TTS.say(_displayLearningWord(word),LC[S.lang].ttsLang,0.9);
+  if(!word)return;
+  _cancelQueuedTTS();
+  TTS.say(S.q.ark?_getCoreWord(word):_displayLearningWord(word),LC[S.lang].ttsLang,0.9);
 
   const q=S.q;
   // Use answerTiles (per-token array) when available; fall back to splitting answerClean
@@ -826,7 +832,11 @@ function G_stPut(i){
   const nextIdx = st.placed.length;
   const tapped = st.avail[i];
 
-  const tappedClean = _stCleanTile(tapped);
+  // Choose the canonical token when identical buttons differ only in punctuation.
+  if(q.ark&&tapped!==answerTokens[nextIdx]&&_stCleanTile(tapped)===_stCleanTile(answerTokens[nextIdx])){
+    const actual=st.avail.indexOf(answerTokens[nextIdx]);if(actual!==-1)i=actual;
+  }
+  const tappedClean = q.ark?st.avail[i]:_stCleanTile(tapped);
   const expectedClean = answerTokens[nextIdx];
 
 
@@ -861,13 +871,15 @@ function G_stPut(i){
     return;
   }
 
-  // CORRECT — place the tile
+  // Store this index so undo restores the exact original shuffle.
+  (st.undoSlots||(st.undoSlots=[])).push(i);
   st.placed.push(st.avail.splice(i,1)[0]);
   refreshST();
 
+  if(st.avail.length)_keepTileBankInView();
   if(st.placed.length===totalCorrect){
     // Check if placed order matches answerTiles OR any altTiles entry (bug 20,54,79,80,81,197)
-    const placedClean=st.placed.map(w=>_stCleanTile(w));
+    const placedClean=q.ark?st.placed:st.placed.map(w=>_stCleanTile(w));
     const matchesAny=
       placedClean.every((t,i)=>t===answerTokens[i]) ||
       (q.altTiles||[]).some(alt=>alt.length===placedClean.length&&placedClean.every((t,i)=>t===alt[i]));
@@ -878,14 +890,28 @@ function G_stPut(i){
       const se=eid('tslots');
       if(se){se.classList.add('shake');setTimeout(()=>se.classList.remove('shake'),400);}
       // Return all placed tiles to the bank for retry
-      while(st.placed.length){st.avail.unshift(st.placed.pop());}
+      _returnTiles(st,0);
       refreshST();
       return;
     }
     finishQuestion(true,q.wordId);
+    if(q.ark)TTS.say(q.z.tts,getLc().ttsLang,0.85);
     SFX.pop();
     qsa('.tile.placed').forEach(t=>t.classList.add('tile-done'));
     showNextBtn();
+  }
+}
+function _keepTileBankInView(){
+  const area=eid('q-area'),bank=eid('tbank');
+  if(!area||!bank||!area.getBoundingClientRect)return;
+  const delta=bank.getBoundingClientRect().bottom-area.getBoundingClientRect().bottom;
+  if(delta>0)area.scrollTop+=delta+12;
+}
+
+function _returnTiles(st,index){
+  while(st.placed.length>index){
+    const slot=st.undoSlots?.pop()??0;
+    st.avail.splice(slot,0,st.placed.pop());
   }
 }
 function G_stRem(i){
@@ -894,35 +920,35 @@ function G_stRem(i){
   // but G_stRem() (tapping a placed tile to send it back to the bank) played nothing.
   SFX.click();
   const st=S.st;
-  st.avail.unshift(st.placed.splice(i,1)[0]);
+  if(!Number.isInteger(i)||i<0||i>=st.placed.length)return;
+  _returnTiles(st,i);
   refreshST();
+  _keepTileBankInView();
 }
 
 // ── Hebrew letter romanization map ────────────────────────
-// Letters that change sound by position (BeGaDKeFaT rule, simplified for modern Hebrew):
-// ב = b at word start, v elsewhere
-// כ = k at word start, kh elsewhere  
-// פ = p at word start, f elsewhere
+// These hints identify possible letter values. Without vowel points the
+// word-initial position alone cannot tell us the pronunciation.
 const HE_CHAR={
-  'א':"'", 'ג':'g','ד':'d','ה':'h','ו':'v',
-  'ז':'z','ח':'ch','ט':'t','י':'y','ך':'kh',
+  'א':"'",'ב':'b/v','ג':'g','ד':'d','ה':'h','ו':'v/o/u',
+  'ז':'z','ח':'ch','ט':'t','י':'y/i','כ':'k/kh','ך':'kh',
   'ל':'l','מ':'m','ם':'m','נ':'n','ן':'n','ס':'s',
-  'ע':"'", 'ף':'f','צ':'ts','ק':'k','ר':'r',
-  'ש':'sh','ת':'t'
+  'ע':"'",'פ':'p/f','ף':'f','צ':'ts','ץ':'ts','ק':'k','ר':'r',
+  'ש':'sh/s','ת':'t'
 };
-// Position-sensitive letters: [word-start sound, mid/end sound]
-const HE_CHAR_POS={'ב':['b','v'],'כ':['k','kh'],'פ':['p','f']};
-
-function heRom(c, wordPos){
-  // wordPos: 0 = first letter of a word token, >0 = middle/end
-  if(HE_CHAR_POS[c]) return wordPos===0 ? HE_CHAR_POS[c][0] : HE_CHAR_POS[c][1];
-  return HE_CHAR[c]||c;
+function heRom(c){
+  const v=c[0];
+  if(v==='ש'&&c.includes('\u05C2'))return 's';
+  if(v==='ש'&&c.includes('\u05C1'))return 'sh';
+  if(c.includes('\u05BC')&&'בכפו'.includes(v))return ({'ב':'b','כ':'k','פ':'p','ו':'u'})[v];
+  return HE_CHAR[v]||c;
 }
 
 // ── Character tiles ────────────────────────────────────────
 // FIX: phase stays 'waiting' throughout — only wrong tiles are shaken, game never locks
 function renderCT(q){
   const area=eid('q-area');if(!area)return;
+  const hint=_pronunciationLine(q.displayRomaji,q.displayIpa);
   // Init state
   S.ct.slots=q.chars.map(c=>({char:c,filled:false}));
   S.ct.bank=q.bank.map((t,i)=>({...t,id:i,used:false}));
@@ -930,12 +956,13 @@ function renderCT(q){
   area.innerHTML=`
     <div class="wcard">
       <div class="wc-top">
-        <span class="wc-badge">Character Tiles</span>
+        <span class="wc-badge" title="Labels show possible sounds. Use the full word for pronunciation.">Character Tiles</span>
         <button class="wc-tts" onclick="G_speakNow()">🔊</button>
       </div>
+      <div class="ct-target" lang="he" id="ct-target" dir="rtl">${q.displayWord}</div>
+      ${hint?`<div class="wc-pron" dir="ltr">${WordCatalog.html(hint)}</div>`:''}
       <div class="ct-meaning">${q.displayMeaning}</div>
-      <div class="ct-target" id="ct-target" dir="rtl">${q.displayWord}</div>
-      ${q.displayRomaji?`<div class="wc-pron">${q.displayRomaji}</div>`:''}
+      ${q.zh?`<div class="tile-zh" lang="zh-Hant" dir="ltr">${WordCatalog.html(q.zh)}</div>`:''}
     </div>
     <div class="ct-zone">
       <div class="ct-slots" id="ct-slots" dir="rtl"></div>
@@ -966,13 +993,13 @@ function refreshCT(){
   se.innerHTML=ct.slots.map((s,i)=>{
     const rom=heRom(s.char,i);
     if(s.filled){
-      return `<div class="ct-slot filled" id="cts-${i}">
-        <span class="ct-slot-num">${rom}</span>
+      return `<div class="ct-slot filled" style="min-width:max-content" id="cts-${i}">
+        <span class="ct-slot-num" dir="ltr">${rom}</span>
         <span class="ct-char">${s.char}</span>
       </div>`;
     }
-    return `<div class="ct-slot" id="cts-${i}">
-      <span class="ct-slot-num">${rom}</span>
+    return `<div class="ct-slot" style="min-width:max-content" id="cts-${i}">
+      <span class="ct-slot-num" dir="ltr">${rom}</span>
       <span class="ct-slot-line"></span>
     </div>`;
   }).join('');
@@ -983,10 +1010,10 @@ function refreshCT(){
     // event.target is always the <button> itself, never a child <span>.
     // Without this, tapping the edge of the Hebrew character hits the span and
     // any handler using event.target.dataset would return undefined.
-    return `<button class="ct-tile${t.used?' used':''}" id="ctb-${i}"
+    return `<button class="ct-tile${t.used?' used':''}" style="min-width:max-content" id="ctb-${i}"
       onclick="G_ctTap(${i})"${t.used?' disabled':''}>
       <span class="ct-char" style="pointer-events:none">${t.char}</span>
-      <span class="ct-tile-label" style="pointer-events:none">${heRom(t.char,wordPos)}</span>
+      <span class="ct-tile-label" dir="ltr" style="pointer-events:none">${heRom(t.char,wordPos)}</span>
     </button>`;
   }).join('');
 }
@@ -1002,6 +1029,7 @@ function G_ctTap(idx){
 
   const slotIdx=ct.slots.findIndex(s=>!s.filled);
   if(slotIdx===-1)return;
+  _cancelQueuedTTS();
 
   const isCorrect=_nfkc(tile.char)===_nfkc(ct.slots[slotIdx].char);
   const isLastLetter=isCorrect && ct.slots.filter(s=>!s.filled).length===1;
@@ -1023,10 +1051,13 @@ function G_ctTap(idx){
   // timer stays as a pure safety net (should never normally be reached) so a total
   // audio failure still can't leave the round with no completion sound at all.
   if(isLastLetter){
+    const current=S.q,board=S.ct;
     const completedWord=S.q.tts, completedLang=LC[S.lang].ttsLang;
     const playCompletedWord=()=>{TTS.stop();TTS.say(completedWord,completedLang,0.85);};
     _scheduleQueuedTTS(playCompletedWord,3000); // safety net
+    const pending=_qTtsTimer;
     TTS.say(tile.char, LC[S.lang].ttsLang, 1.0, true, ()=>{
+      if(S.q!==current||board!==S.ct||S._introCard||_qTtsTimer!==pending)return;
       _scheduleQueuedTTS(playCompletedWord,100); // real trigger — supersedes the safety net above
     });
   } else {
@@ -1071,10 +1102,12 @@ function G_ctTap(idx){
     }
     
     // 🌟 B. 扣分自動提示法：如果在同一個洞連續錯 2 次，自動觸發提示
-    if (S.q._slotMistakes[slotIdx] >= 2) {
-      setTimeout(() => {
-        G_ctHint(); // 呼叫你原本寫好的提示函數，讓正確按鈕閃黃光
-      }, 600); // 等震動動畫結束後再閃光，視覺上比較舒服
+    if(S.q._slotMistakes[slotIdx]>=2){
+      const current=S.q,board=S.ct;
+      setTimeout(()=>{
+        if(current===S.q&&board===S.ct&&!S._introCard&&S.phase==='waiting'&&
+           S.activeTab==='play'&&!board.slots[slotIdx]?.filled)G_ctHint();
+      },600);
     }
   }
 
@@ -1128,18 +1161,17 @@ function renderKS(q){
   const rawSize=Math.floor((availW-gapTotal)/n);
   const cs=Math.max(28,Math.min(52,rawSize));
   // Show kanji word + meaning as context
-  const wordDisplay=q.displayWord!==q.displayReading
-    ?`<ruby>${q.displayWord}<rt>${q.displayReading}</rt></ruby>`
-    :q.displayWord;
+  const wordDisplay=ArkPron.ruby(q.displayWord,q.displayReading);
   area.innerHTML=`
     <div class="wcard">
       <div class="wc-top">
         <span class="wc-badge">🔤 Kana Spelling</span>
         <button class="wc-tts" onclick="G_speakNow()">🔊</button>
       </div>
+      <div class="ks-word" data-study-size="${_studySize(q.displayWord)}" lang="ja">${wordDisplay}</div>
+      ${q.displayRomaji?`<div class="wc-pron" dir="ltr"${getLc().type!=='japanese'||S.romaji?'':' style="display:none"'}>${q.displayRomaji}</div>`:''}
       <div class="ks-meaning">${q.displayMeaning}</div>
-      <div class="ks-word">${wordDisplay}</div>
-      ${q.displayRomaji?`<div class="wc-pron">${q.displayRomaji}</div>`:''}
+      ${q.zh?`<div class="tile-zh" lang="zh-Hant" dir="ltr">${WordCatalog.html(q.zh)}</div>`:''}
     </div>
     <div class="ct-zone">
       <div class="ct-slots" id="ct-slots" style="direction:ltr"></div>
@@ -1160,7 +1192,7 @@ function refreshKS(){
   const ct=S.ct;
   const showRom=S.romaji; // respect the global romaji toggle
   se.innerHTML=ct.slots.map((s,i)=>{
-    const rom=tileRomaji(s.char);
+    const rom=tileRomaji(s.char,S.q);
     const isDigraph=[...s.char].length>1;
     if(s.filled){
       // BUG-FIX (digraph slot vertical stacking): filled slots like きっ were stacking
@@ -1182,7 +1214,7 @@ function refreshKS(){
   // Bank tiles: kana big, romaji label below (hidden when toggle is off).
   // Digraph tiles (2+ chars) get extra width via ks-tile-wide.
   be.innerHTML=ct.bank.map((t,i)=>{
-    const rom=tileRomaji(t.char);
+    const rom=tileRomaji(t.char,S.q);
     const isDigraph=[...t.char].length>1;
     // BUG-FIX (digraph vertical stacking): きっ was stacking vertically because
     // the button is display:flex flex-direction:column, which constrains ct-char's
@@ -1215,11 +1247,12 @@ function G_ksTap(idx){
   const ct=S.ct;
   const tile=ct.bank[idx];
   if(!tile||tile.used)return;
-  SFX.click();
+  SFX.click(true);
   const slotIdx=ct.slots.findIndex(s=>!s.filled);
   if(slotIdx===-1)return;
+  _cancelQueuedTTS();
 
-  const isCorrect=_kanaMatch(tile.char, ct.slots[slotIdx].char);
+  const isCorrect=S.q.ark?tile.char===ct.slots[slotIdx].char:_kanaMatch(tile.char, ct.slots[slotIdx].char);
   const isLastChar=isCorrect && ct.slots.filter(s=>!s.filled).length===1;
 
   // BUG-FIX (last kana silent, take 2): same root cause and same fix as G_ctTap —
@@ -1228,15 +1261,22 @@ function G_ksTap(idx){
   // (1500ms patient) already exceeds the old fixed 1000ms wait, so the last kana's
   // sound was reliably cut off before the word-complete audio was scheduled. Now
   // event-driven via TTS.say()'s onEnded callback, with a 3000ms safety-net timer.
-  if(isLastChar){
+  const spoken=kanaTileSpeech(tile.char,S.q);
+  if(!spoken){
+    // Sokuon has timing but no stand-alone syllable. Keep the tap cue.
+    if(isLastChar)TTS.say(S.q.tts,LC[S.lang].ttsLang,1.0);
+  }else if(isLastChar){
+    const current=S.q,board=S.ct;
     const completedWord=S.q.tts, completedLang=LC[S.lang].ttsLang;
     const playCompletedWord=()=>{TTS.stop();TTS.say(completedWord,completedLang,0.85);};
     _scheduleQueuedTTS(playCompletedWord,3000); // safety net
-    TTS.say(tile.char, LC[S.lang].ttsLang, 1.0, true, ()=>{
+    const pending=_qTtsTimer;
+    TTS.say(spoken, LC[S.lang].ttsLang, 1.0, true, ()=>{
+      if(S.q!==current||board!==S.ct||S._introCard||_qTtsTimer!==pending)return;
       _scheduleQueuedTTS(playCompletedWord,100); // real trigger — supersedes the safety net above
     });
   } else {
-    TTS.say(tile.char, LC[S.lang].ttsLang, 1.0);
+    TTS.say(spoken, LC[S.lang].ttsLang, 1.0);
   }
 
   if(isCorrect){
@@ -1270,10 +1310,12 @@ function G_ksTap(idx){
     }
     
     // 🌟 連續錯 2 次，觸發假名的提示函數
-    if (S.q._slotMistakes[slotIdx] >= 2) {
-      setTimeout(() => {
-        G_ksHint(); 
-      }, 600);
+    if(S.q._slotMistakes[slotIdx]>=2){
+      const current=S.q,board=S.ct;
+      setTimeout(()=>{
+        if(current===S.q&&board===S.ct&&!S._introCard&&S.phase==='waiting'&&
+           S.activeTab==='play'&&!board.slots[slotIdx]?.filled)G_ksHint();
+      },600);
     }
   }
 
@@ -1289,7 +1331,7 @@ function G_ksHint(){
   if(S.q.wordId) S.q._hadWrong=true;
   // BUG-FIX: use _kanaMatch (handles おう/おお phonetic equivalence) instead of
   // strict === so the hint tile is always found even for long-vowel variants.
-  const tileIdx=ct.bank.findIndex(t=>!t.used&&_kanaMatch(t.char,expected));
+  const tileIdx=ct.bank.findIndex(t=>!t.used&&(S.q.ark?t.char===expected:_kanaMatch(t.char,expected)));
   if(tileIdx===-1)return;
   const el=eid('ctb-'+tileIdx);
   if(el){
@@ -1299,6 +1341,24 @@ function G_ksHint(){
 }
 
 // ── Matching ───────────────────────────────────────────────
+// Soft wrap points for the longest compounds. No spaces are inserted in
+// the spelling or reading and neither the answer nor the voice is changed.
+const matchBreaks=new Map([
+ 'じゅうにがつ|にじゅうごにち','かみさまの|しゅくふくが|ありますように','神様の|祝福が|ありますように。',
+ 'こうきょう|りょうきんの|せいきゅうしょ','公共料金の|請求書','しはらい|きげんを|すぎている','支払い|期限を|過ぎている',
+ 'どんどん|じょうたつする','どんどん|上達する','たいりょくを|おんぞんする','体力を|温存する',
+ 'おたんじょうび|おめでとう','お誕生日|おめでとう！','しっかり|こてい|されている','しっかり|固定|されている',
+ 'かたみちの|こうくうけん','おうふくの|こうくうけん','うんてん|めんきょしょう','おなまえは|なんですか',
+ 'じゅういちじ|はんです','しんしゅく|せいがある','じゅんびが|できている','お名前は|何ですか','準備が|できている',
+ 'どのくらい|かかりますか？','おはよう|ございます','トイレット|ペーパー','ショッピング|カート','ショッピング|モール',
+ 'クラクションを|鳴らす','クラクションを|ならす','ドリルで|穴を開ける','ドリルで|あなをあける',
+ 'アイス|クリーム|ディッシャー','カスタマー|サービス','そういう|こともある','どうぞ、|召し上がれ',
+ 'くしゃくしゃ|にする','たんさん|いんりょう','かいちゅう|でんとう','にゅうしつ|けんげん','だっすい|しょうじょう'
+].map(s=>[s.replace(/\|/g,''),s.split('|')]));
+function matchJapaneseText(s){
+  const parts=matchBreaks.get(s);
+  return parts?parts.map(part=>'<span class="match-unit">'+WordCatalog.html(part)+'</span>').join(''):WordCatalog.html(s);
+}
 function renderMatching(q){
   const area=eid('q-area');if(!area)return;
   const lc=getLc();
@@ -1308,16 +1368,21 @@ function renderMatching(q){
     const e=encodeURIComponent(it.val);
     const rtl=it.side==='word'&&lc.rtl?' dir="rtl"':'';
     // Use data-s, data-id, data-v only — onclick reads from dataset, no inline string values
-    // For Japanese word-side tiles, wrap with ruby furigana
-    const lc2=getLc();
-
-
-    const dispVal=(it.side==='word'&&lc2.type==='japanese')
-      ?jpRuby(it.val, q.pairs.find(p=>p.word===it.val)?.reading||null)
-      :(lc2.type==='ielts'&&it.side==='meaning'?it.val.trim():_displayLearningWord(it.val));
-
-
-    const langAttr=(it.side==='word'&&lc2.type==='japanese')?' lang="ja"':'';
+    const ja=it.side==='word'&&lc.type==='japanese';
+    let dispVal=q.ark?WordCatalog.html(it.val):(lc.type==='ielts'&&it.side==='meaning'?it.val.trim():_displayLearningWord(it.val));
+    if(ja){
+      // Keep one intact reading from the card. Splitting into flex children
+      // displaced ruby over mixed kana, kanji and dates on small screens.
+      const reading=q.pairs.find(p=>p.id===it.id)?.reading;
+      const different=reading && reading!==it.val && /[一-龯々0-9０-９]/.test(it.val);
+      const kana=different?`<span class="match-kana">${matchJapaneseText(reading)}</span>`:'';
+      dispVal=`${kana}<span class="match-head">${matchJapaneseText(it.val)}</span>`;
+    }
+    if(it.side==='word'&&q.ark){
+      const form=ArkPron.sample(Store.getById(S.lang,it.id));
+      if(form)dispVal='<span>'+dispVal+form+'</span>';
+    }
+    const langAttr=' lang="'+(it.side==='word'?lc.ttsLang:'en')+'"';
 
     return `<button class="mbtn ${it.side}" data-id="${it.id}" data-s="${it.side}" data-v="${e}"${rtl}${langAttr}
       onclick="G_onMatchBtn(this)">${dispVal}</button>`;
@@ -1326,13 +1391,15 @@ function renderMatching(q){
     <div class="match-hdr">
       <span class="wc-badge">Translation Match</span>
     </div>
-    <div class="match-grid">
+    <div class="match-grid${lc.type==='japanese'?' match-ja':''}"${lc.type==='japanese'?' style="--match-rows:'+ws.length+'"':''}>
       <div class="match-col">${col(ws)}</div>
       <div class="match-col">${col(ms)}</div>
     </div>`;
+  refreshMatch();
 }
 // Safe wrapper — reads all values from data attributes, no inline string issues
 function G_onMatchBtn(btn){
+  if(btn.disabled||S.q?.mode!=='matching'||!S.q.wordIds.includes(btn.dataset.id))return;
   const side=btn.dataset.s, id=btn.dataset.id, enc=btn.dataset.v;
   // Play TTS for word-side tiles
   if(side==='word'){
@@ -1340,7 +1407,7 @@ function G_onMatchBtn(btn){
 
 
     const r=Store.getById(S.lang,id);
-    const spoken=S.lang==='english_ielts'?_englishSpeech(r,word):_cleanWord(word);
+    const spoken=S.q.ark?S.q.pairs.find(p=>p.id===id).voice:S.lang==='english_ielts'?_englishSpeech(r,word):_cleanWord(word);
     _sayLearning(r,spoken,LC[S.lang].ttsLang,0.9);
 
 
@@ -1359,13 +1426,9 @@ function refreshMatch(){
 }
 function G_onMatch(side,id,encVal){
   if(S.phase==='done')return;
-  // BUG FIX (double-tap / two-finger race condition): use a global timestamp lock.
-  // Two simultaneous finger taps can fire G_onMatch twice within the same JS tick,
-  // corrupting S.mt.sel and making the board unsolvable without a restart.
-  const now=Date.now();
-  if(G_onMatch._lastTap&&now-G_onMatch._lastTap<250)return;
-  G_onMatch._lastTap=now;
-  SFX.click();
+  // A fast tap on the opposite side is valid.
+  if(S.q?.mode!=='matching'||!S.q.wordIds.includes(id)||S.mt.hit.includes(id)||S._introCard)return;
+  SFX.click(side==='word');
   const m=S.mt;if(m.hit.includes(id))return;
   if(!m.sel){m.sel={side,id};refreshMatch();return;}
   if(m.sel.side===side){m.sel={side,id};refreshMatch();return;}
@@ -1373,10 +1436,17 @@ function G_onMatch(side,id,encVal){
   const xId=side==='meaning'?id:m.sel.id;
   if(wId===xId){
     SFX.pop();m.hit.push(id);
-    if(S.lang==='english_ielts'){
-      S.q._matchHit=[...m.hit];
-      _recordEnglishMatch(S.q,id,true);
-    }else Prog.rec(S.lang,id,true);
+    S.q._matchHit=[...m.hit];
+    if(S.lang==='english_ielts')_recordEnglishMatch(S.q,id,true);
+    else{
+      const outcomes=S.q._matchOutcomes || (S.q._matchOutcomes = {});
+      if(!outcomes[id]){
+        const ok=!S.q._matchHintIds?.includes(id);
+        outcomes[id]=ok?'correct':'wrong';
+        if(S.q.practicePartner!==id)Prog.rec(S.lang,id,ok);
+        if(!ok)S.q._hadWrong=true;
+      }
+    }
     m.sel=null;refreshMatch();
     if(m.hit.length===S.q.pairs.length){
       // BUG-FIX: finishQuestion(true, null) for matching — wordId is null because
@@ -1392,8 +1462,10 @@ function G_onMatch(side,id,encVal){
       _recordEnglishMatch(S.q,m.sel.id,false);
       _recordEnglishMatch(S.q,id,false);
     }else{
-      Prog.rec(S.lang,m.sel.id,false);
-      Prog.rec(S.lang,id,false);
+      if(S.q.ark){
+        const fail=S.q._matchOutcomes || (S.q._matchOutcomes = {});
+        for(const key of [m.sel.id,id])if(!fail[key]){fail[key]='wrong';if(S.q.practicePartner!==key)Prog.rec(S.lang,key,false);}
+      }else{Prog.rec(S.lang,m.sel.id,false);Prog.rec(S.lang,id,false);}
     }
     // BUG FIX (matching score): mark question as having had a wrong attempt so
     // finishQuestion correctly computes realOk=false → score.no++ instead of ok++.
@@ -1574,12 +1646,16 @@ function _splitTipCard(en, zh){
   };
 }
 
-function showInterstitialCard(nextQ){
-  const card = _pickInterstitial();
-  const lc   = LC[S.lang];
-  const strip = eid('game-strip'); if(strip) strip.style.display='none';
-  const bb    = eid('bot-bar');    if(bb)    bb.style.display='none';
-  const area  = eid('q-area');     if(!area) return;
+function tipSpeech(card,term){
+  return card.speak || (getLc().type==='japanese' && card.reading ? card.reading : term);
+}
+// Use the same reading preference for a randomly drawn tip and for
+// both views in the review shelf. Hebrew transliteration is independent.
+function _tipTranslitAttrs(lc){
+  return lc.type==='japanese'?' lang="ja-Latn"'+(S.romaji?'':' hidden'):'';
+}
+function _tipMarkup(card,review){
+  const lc=getLc();
   const eyebrow = card._kind==='tip' ? `💡 ${lc.name||'Language'} Tip` : '✨ Keep Going';
   const {term, translit, enBody, zhBody} = _getTipParts(card);
   const rtl = lc.rtl ? ' dir="rtl"' : ''; // same pattern used for word/tile display elsewhere
@@ -1590,11 +1666,6 @@ function showInterstitialCard(nextQ){
   // BUG FIX: Hebrew term needs dir="rtl" (row) + <bdi> (term text) or it renders
   // left-to-right and garbles against the Latin punctuation in the surrounding markup —
   // matching how wc-word/r-word/etc. already handle lc.rtl everywhere else in the engine.
-  // Font/vibe fix: .ic-term now uses Rubik (with the app's Noto Sans Hebrew stack for
-  // RTL, same as .mc-t-script[dir="rtl"]) instead of Outfit, so idiom headlines match
-  // the font every other word display in the app already uses. CJK also drops the
-  // Latin-tuned negative letter-spacing and the decorative serif quote marks, which
-  // read as foreign next to kanji/kana.
   // Transliteration (romaji/Latin) always stays LTR regardless of the card's script.
   // Furigana for Japanese tip-card idioms: reuses the same jpRuby() used
   // everywhere else in the app (word cards, review cards) — only active when
@@ -1605,31 +1676,45 @@ function showInterstitialCard(nextQ){
   const termForDisplay = (lc.type==='japanese' && card.reading) ? jpRuby(term, card.reading) : term;
   const termHtml = term
     ? `<div class="ic-term-row"${rtl}>
-         <span class="ic-term${cjk}">${lc.rtl?`<bdi dir="rtl">${term}</bdi>`:termForDisplay}</span>
-         <button class="ic-say-btn" data-word="${term.replace(/"/g,'&quot;')}" data-lang="${lc.ttsLang}"
-           onclick="event.stopPropagation();SFX.click();_cancelQueuedTTS();TTS.say(this.dataset.word,this.dataset.lang,0.8)"
+         <span class="ic-term${cjk}" data-study-size="${_studySize(term)}" lang="${lc.ttsLang}">${lc.rtl?`<bdi dir="rtl">${term}</bdi>`:termForDisplay}</span>
+         <button class="ic-say-btn" data-word="${tipSpeech(card,term).replace(/"/g,'&quot;')}" data-lang="${lc.ttsLang}"
+           onclick="event.stopPropagation();this.dataset.spoken='1';SFX.click(true);_cancelQueuedTTS();TTS.say(this.dataset.word,this.dataset.lang,0.8,false)"
            aria-label="Pronounce">🔊</button>
        </div>
-       ${translit?`<div class="ic-translit" dir="ltr">${translit}</div>`:''}`
+       ${translit?`<div class="ic-translit" dir="ltr"${_tipTranslitAttrs(lc)}>${translit}</div>`:''}`
     : '';
-  area.innerHTML=`<div class="interstitial-card ic-${card._kind}">
+  return `<div class="interstitial-card ic-${card._kind}">
     <div class="ic-eyebrow">${eyebrow}</div>
     <div class="ic-emoji-badge"><div class="ic-emoji">${card.emoji}</div></div>
     ${termHtml}
     <div class="ic-en${term?' ic-en-sub':''}">${enBody}</div>
     <div class="ic-zh">${zhBody}</div>
-    <button class="ic-btn" onclick="G_continueFromInterstitial()">Continue →</button>
+    ${review?TipShelf.nav():'<button class="ic-btn" onclick="G_continueFromInterstitial()">Continue →</button>'}
   </div>`;
-  // Little reveal chime as the card animates in.
-  SFX.chime();
-  // Auto-pronounce the idiom itself once the pop-in animation settles — same
-  // delayed-autoplay pattern used for intro cards and listening questions.
-  if(term){
-    _scheduleQueuedTTS(()=>TTS.say(term,lc.ttsLang,0.8),550);
-  }
 }
 
-function showEmpty(){
+function showInterstitialCard(nextQ){
+  const card = _pickInterstitial();
+  const strip = eid('game-strip'); if(strip) strip.style.display='none';
+  const bb    = eid('bot-bar');    if(bb)    bb.style.display='none';
+  const area  = eid('q-area');     if(!area) return;
+  area.scrollTop=0;
+  area.innerHTML=_tipMarkup(card,false);
+  // Little reveal chime as the card animates in.
+  SFX.chime();
+  _queueTipVoice(nextQ,area.querySelector('.ic-say-btn'));
+}
+function _queueTipVoice(nextQ,btn){
+  if(!btn?.dataset.word)return;
+  _scheduleQueuedTTS(()=>{
+    if(S.activeTab!=='play'||S.q!==nextQ||S._interstitialQ!==nextQ||
+       eid('q-area').querySelector('.ic-say-btn')!==btn)return;
+    btn.dataset.spoken='1';
+    TTS.say(btn.dataset.word,btn.dataset.lang,0.8,false);
+  },550);
+}
+
+function showEmpty(tilesOnly=false){
   const strip=eid('game-strip');if(strip)strip.style.display='none';
   const _bh3=eid('btn-hint');if(_bh3)_bh3.style.display='none';
   eid('btn-next').style.display='none';
@@ -1638,11 +1723,12 @@ function showEmpty(){
   const lessonCard=typeof _buildLessonCardHtml==='function'?_buildLessonCardHtml():'';
   eid('q-area').innerHTML=`<div class="ready-dual">
     <div class="ready-card-wrap random-wrap">
-      <div class="ready-card-inner">
+      <div class="ready-card-inner${tilesOnly?' empty-rebuild':''}">
         <div class="cc-emo" style="font-size:2rem;margin-top:auto">📭</div>
-        <div class="ready-title" style="font-size:.95rem">No words<br>here</div>
-        <div class="ready-topic-label" style="text-transform:none;font-size:.75rem;color:var(--ink3)">Try switching to All Words</div>
+        <div class="ready-title" style="font-size:.95rem">${tilesOnly?'No short<br>sentences':'No words<br>here'}</div>
+        <div class="ready-topic-label" style="text-transform:none;font-size:.75rem;color:var(--learn-reading)">${tilesOnly?'Try another mode or Show All.':'Try switching to All Words'}</div>
         <button class="btn-cc p" style="width:100%;margin-top:auto;font-size:.8rem" onclick="G_resetGameBrowse(true)">Show All</button>
+        ${tilesOnly?'<button class="btn-cc s" onclick="G_openOv(\'ov-modes\')">Modes</button>':''}
       </div>
     </div>
     ${lessonCard}
@@ -1671,6 +1757,7 @@ function renderReview(f) {
   const count=eid('rev-result-count');
 
   if (!Store.isLoadedFor(S.lang)) {
+    if(Store.failed(S.lang)){G_loadError(S.lang);return;}
     list.innerHTML = `<div class="rev-empty">Loading…</div>`;
     if(count)count.textContent='Loading…';
     const seq = ++_revBuildSeq;
@@ -1685,9 +1772,12 @@ function renderReview(f) {
   const lc = getLc();
 
   const items=_reviewWords();
-  if(count)count.textContent=`${items.length.toLocaleString()} cards`;
+  if(count)count.textContent=`${items.length.toLocaleString()} ${items.length===1?'card':'cards'}`;
   list.scrollTop=0;
 
+  if(!items.length&&S.lang!=='english_ielts'&&/^\d{4}$/.test(S.revBrowse.query.trim())){
+    const ref=Ark39.ref(S.lang,S.revBrowse.query.trim());if(ref){list.innerHTML=ref;if(count)count.textContent='Reference';return;}
+  }
   if (!items.length) {
     list.innerHTML = `<div class="rev-empty">No words match these filters.<br><button class="word-filter-reset" onclick="G_resetReviewBrowse(true)">Show all words</button></div>`;
     return;
@@ -1742,7 +1832,7 @@ function _revCardHtml(r,lc){
   // 1. 高亮工具：比對原形 + forms 陣列裡所有變形（went、gone、going 等）
   function _hl(sent, w){
     if(!sent||!w) return sent||'';
-    if(lc.type==='ielts')return _highlightEnglishForms(sent,w,r.forms);
+    if(lc.type==='ielts')return _highlightEnglishForms(sent,w,r.forms,r);
     const allForms=[_getCoreWord(w),...(r.forms||[]).map(f=>_getCoreWord(f))]
       .filter(Boolean).filter((f,i,a)=>f.length>0&&a.indexOf(f)===i);
     // BUG-FIX: guard against empty alts — if no valid forms, return sentence as-is
@@ -1753,7 +1843,7 @@ function _revCardHtml(r,lc){
   }
 
   // 2. 處理例句資料結構
-  const sents=[
+  const sents=r.ark?r.slides.map(z=>({s:z.hl,se:z.en,ttsText:z.tts})):[
     {s:r.sentence1_hl||(lc.type==='japanese'&&r.sentence1_reading?_hl(jpRuby(r.sentence1,r.sentence1_reading),r.word):_hl(r.sentence1,r.word)), se:r.sentence1_en, ttsText: (lc.type==='japanese'?(r.sentence1_reading||r.sentence1):r.sentence1)},
     {s:lc.type==='japanese'&&r.sentence2_reading?_hl(jpRuby(r.sentence2,r.sentence2_reading),r.word):_hl(r.sentence2,r.word), se:r.sentence2_en, ttsText: (lc.type==='japanese'?(r.sentence2_reading||r.sentence2):r.sentence2)},
     {s:lc.type==='japanese'&&r.sentence3_reading?_hl(jpRuby(r.sentence3,r.sentence3_reading),r.word):_hl(r.sentence3,r.word), se:r.sentence3_en, ttsText: (lc.type==='japanese'?(r.sentence3_reading||r.sentence3):r.sentence3)},
@@ -1762,16 +1852,20 @@ function _revCardHtml(r,lc){
   // 3. English phrases retain their leading articles and any authored TTS text.
   const isFav=Prog.isFav(r.lang,r.id);
   const reviewWord=lc.type==='ielts'?_getCoreWord(r.word):_cleanWord(r.word);
-  const reviewTts=lc.type==='ielts'?_englishSpeech(r):r.word;
-  return `<div class="r-card" data-card-id="${WordCatalog.html(r.id)}" onclick="G_toggleRevCard(this)">
+  const hint=lc.rtl?_pronunciationLine(r.romaji,r.ipa):r.ipa;
+  const reviewTts=r.ark?r.voice:lc.type==='ielts'?_englishSpeech(r):r.word;
+  return `<div class="r-card${lc.type==='japanese'?' jp-card':''}" data-card-id="${WordCatalog.html(r.id)}" onclick="G_toggleRevCard(this)">
     <div class="r-card-toggle">
       <div style="flex:1;min-width:0;">
-        <div class="r-word" dir="${lc.rtl?'rtl':'ltr'}">${lc.type==='japanese'?jpRuby(r.word,r.reading):reviewWord}</div>
+        <div class="r-word" lang="${lc.ttsLang}" dir="${lc.rtl?'rtl':'ltr'}">${r.ark?Ark39.label(r):lc.type==='japanese'?jpRuby(r.word,r.reading):reviewWord}</div>
         ${lc.type==='ielts'&&r.pos?`<div class="r-pos">${WordCatalog.html(r.pos)}</div>`:''}
-        ${r.ipa?`<div class="r-hint">${r.ipa}</div>`:''}
-        ${r.reading?`<div class="r-hint">${r.reading}${r.romaji?' · '+r.romaji:''}</div>`:''}
+        ${hint?`<div class="r-hint" dir="ltr">${WordCatalog.html(hint)}</div>`:''}
+        ${ArkPron.sample(r)}
+        ${lc.type==='japanese'?
+          (r.romaji?`<div class="r-hint jp-roman" dir="ltr"${getLc().type!=='japanese'||S.romaji?'':' style="display:none"'}>${r.romaji}</div>`:''):
+          (!lc.rtl&&r.reading?`<div class="r-hint">${r.reading}${r.romaji?' · '+r.romaji:''}</div>`:'')}
         <div class="r-meaning">${r.meaning||''}</div>
-        ${r.zh?`<div class="r-zh">${r.zh}${r.zh_def?`<span class="r-zh-def"> — ${r.zh_def}</span>`:''}</div>`:''}
+        ${r.zh?`<div class="r-zh" lang="zh-Hant">${r.zh}${r.zh_def?`<span class="r-zh-def"> — ${r.zh_def}</span>`:''}</div>`:''}
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
         <button class="r-fav${isFav?' on':''}" data-lang="${r.lang}" data-id="${r.id.replace(/"/g,'&quot;')}" onclick="event.stopPropagation();G_toggleFav(this)">${isFav?'❤️':'🤍'}</button>
@@ -1784,14 +1878,16 @@ function _revCardHtml(r,lc){
         ${sents.map(x=>`
           <div class="r-sent-group" style="display:flex; align-items:center; padding-right:8px;">
             <div style="flex:1;">
-              <div class="r-sent">${x.s}</div>
-              ${x.se?`<div class="r-sent-trans" style="padding-bottom:6px;">${x.se}</div>`:''}
+              <div class="r-sent" lang="${lc.ttsLang}" dir="${lc.rtl?'rtl':'ltr'}">${x.s}</div>
+              ${x.se?`<div class="r-sent-trans" dir="ltr" lang="${lc.type==='ielts'?'zh-Hant':'en'}" style="padding-bottom:6px;">${x.se}</div>`:''}
             </div>
             <button class="wc-sent-tts" style="flex-shrink:0; transform:scale(0.85); margin-bottom:4px;" 
               data-tts="${(x.ttsText||'').replace(/"/g,'&quot;')}" data-lang="${lc.ttsLang}" 
               onclick="event.stopPropagation(); TTS.say(this.dataset.tts, this.dataset.lang, 0.85)">🔊</button>
           </div>`).join('')}
-        ${r.tip?`<div class="r-tip-wrap">💬 <bdi dir="ltr">${parseTipRuby(r.tip)}</bdi></div>`:''}
+        ${r.ark?Ark39.links(r):""}
+        ${r.tip?`<div class="r-tip-wrap">💬 <bdi dir="ltr">${parseTipRuby(r.tip)}</bdi></div>`:
+         r.studyNote&&r.studyNote.kind!=='sense'?`<div class="r-tip-wrap" data-source="${r.studyNote.kind}">💬 <bdi dir="ltr">${WordCatalog.html(r.studyNote.text)}</bdi></div>`:''}
       </div>
     </div>`:''}
   </div>`;
@@ -1856,6 +1952,7 @@ function _updateFilterBtn(){
     // list while a switch is loading in the background. Hide the badge rather than show
     // a count for the wrong language; retry once the new language is actually ready.
     if(!Store.isLoadedFor(S.lang)){
+    if(Store.failed(S.lang)){G_loadError(S.lang);return;}
       wc.style.display='none';
       const seq=++_filterBtnBuildSeq;
       setTimeout(()=>{ if(seq===_filterBtnBuildSeq) _updateFilterBtn(); },50);
@@ -1876,6 +1973,7 @@ function updatePoolBtn(){
 let _lessonMapHeaderBuildSeq = 0;
 function updateLessonMapHeader(){
   if(!Store.isLoadedFor(S.lang)){
+    if(Store.failed(S.lang)){G_loadError(S.lang);return;}
     const lbl=eid('lm-prog-label'),fill=eid('lm-pfill');
     if(lbl)lbl.textContent='… / … lessons complete';
     if(fill)fill.style.width='0%';
@@ -1906,12 +2004,15 @@ function updateLandingStats(){
   // once, centrally, here — rather than needing every current and future caller to
   // remember to check first.
   if(!Store.isLoadedFor(S.lang)){
+    if(Store.failed(S.lang)){G_loadError(S.lang);return;}
     _showLanguageLoadingState();
     const seq=++_landingStatsBuildSeq;
     setTimeout(()=>{ if(seq===_landingStatsBuildSeq) updateLandingStats(); },50);
     return;
   }
   _landingStatsBuildSeq++;
+  eid('btn-go').disabled=false;eid('btn-go').textContent='Start 🚀';eid('btn-go').style.display='';
+  eid('language-error').hidden=true;
   const st=Prog.stats(S.lang);
   // This runs after Store.load() for the active language, so the loaded catalogue is the
   // source of truth. Progress records for old/deleted IDs must never inflate this number.
@@ -1929,6 +2030,13 @@ function updateLandingStats(){
 // is still loading. Cached languages replace this state synchronously; first loads show
 // a neutral ellipsis instead of misleading transitions such as Italian 10 -> English 1,017.
 function _showLanguageLoadingState(){
+  eid('btn-go').disabled=true;eid('btn-go').textContent='Loading…';eid('btn-go').style.display='';
+  eid('language-error').hidden=true;
+  S._introCard=null;S._cardFlow=null;S.q=null;S.queue=[];S.qi=0;
+  const next=eid('btn-next');next.onclick=G_next;next.textContent='Next →';
+  next.classList.remove('btn-next-blue','btn-next-yellow');
+  _resetSessionDisplay();
+  for(const id of ['btn-next','btn-skip','btn-hint']){const b=eid(id);if(b)b.style.display='none';}
   const btn=eid('filter-btn'),lbl=eid('filter-btn-label'),wc=eid('filter-word-count');
   if(btn)btn.className='btn-filter';
   if(lbl)lbl.textContent='📂 All words';
@@ -1985,7 +2093,7 @@ function buildLandingLangs(){
       // first, even on the already-selected no-op tap below, so every tap on this row
       // gives feedback, matching G_switchLang()'s own behavior for the same case.
       SFX.click();
-      if(lc.id===S.lang) return; // already selected, no-op
+      if(lc.id===S.lang){if(Store.failed(lc.id))G_retryLang();return;}
       const switchSeq=++_langSwitchSeq;
       cancelSessionBuild();
       _cancelQueuedTTS();
@@ -2035,6 +2143,7 @@ function buildCatSheet(){
   // tab). Show a neutral loading state and retry once the new language is actually ready,
   // rather than list categories that belong to a different language.
   if(!Store.isLoadedFor(S.lang)){
+    if(Store.failed(S.lang)){G_loadError(S.lang);return;}
     targets.forEach(t=>{t.innerHTML='<div class="cat-empty">Loading…</div>';});
     const seq=++_catSheetBuildSeq;
     setTimeout(()=>{ if(seq===_catSheetBuildSeq) buildCatSheet(); },50);
@@ -2123,3 +2232,118 @@ function G_setCatPool(p){
   updatePoolBtn();
   startSession();
 }
+
+// Review reads the existing tip array. No quiz, progress, search or random
+// state is consumed. Keep the word list mounted so Back restores its position.
+const TipShelf=(()=>{
+  let lang='',items=[],hits=[],position=-1,top=0,wordTop=0,source='review';
+  const sourceText=()=>source==='play'?'Game':'Review';
+  const by=id=>eid('rtip-'+id);
+  const fold=t=>String(t||'').normalize('NFKD').toLowerCase().replace(/[ァ-ヶ]/gu,c=>String.fromCharCode(c.charCodeAt(0)-96))
+    .replace(/[\u0300-\u036f\u0591-\u05c7]/g,'')
+    .replace(/[^\p{L}\p{N}\u3099\u309a]/gu,'');
+  const esc=t=>WordCatalog.html(String(t||''));
+  const active=()=>!!lang&&lang===S.lang&&S.activeTab==='review';
+  function stop(){_cancelQueuedTTS();TTS.stop();}
+  function open(from='review'){
+    if(S.activeTab!=='review'||!Store.isLoadedFor(S.lang))return;
+    if(active())return;
+    stop();
+    lang=S.lang;source=from;_studyNav('tips');
+    const lc=getLc();
+    items=_getLangTips(lang).map((card,index)=>{
+      const d=_getTipParts(card);
+      return {card,...d,index,match:[d.term,d.enBody,d.zhBody,d.translit,card.reading].map(fold)};
+    });
+    wordTop=eid('rev-list').scrollTop;
+    eid('scr-game').classList.add('review-tips');
+    by('panel').hidden=false;
+    by('search').value='';
+    by('title').textContent=lc.name+' Tips';
+    position=-1;
+    filter();
+    by('back').focus?.({preventScroll:true});
+  }
+  function close(focus=true){
+    if(!lang)return;
+    stop();
+    lang='';position=-1;items=[];hits=[];_studyNav(S.activeTab);
+    eid('scr-game').classList.remove('review-tips');
+    by('panel').hidden=true;by('list').innerHTML='';by('detail').innerHTML='';
+    eid('rev-list').scrollTop=wordTop;
+    if(focus)by('open').focus?.({preventScroll:true});
+  }
+  function back(){
+    if(!active())return;
+    if(position===-1){
+      const from=source;
+      G_tab(from);
+      const collapsed=eid('scr-game').classList.contains('hdr-collapsed');
+      (from==='play'&&collapsed?eid('gm-tips'):by('open'))?.focus?.({preventScroll:true});
+      return;
+    }
+    stop();
+    const was=position;
+    position=-1;
+    by('detail').hidden=true;by('detail').innerHTML='';
+    by('list').hidden=false;by('tools').hidden=false;
+    by('back').textContent=sourceText();
+    by('count').textContent=hits.length+' / '+items.length;
+    by('list').scrollTop=top;
+    by('list').querySelectorAll('.rtip-preview')[was]?.focus?.({preventScroll:true});
+  }
+  function filter(){
+    if(!active()||position!==-1)return;
+    const query=fold(by('search').value);
+    const lc=getLc();
+    hits=items.filter(item=>!query||item.match.some(m=>m.includes(query)));
+    by('count').textContent=hits.length+' / '+items.length;
+    by('back').textContent=sourceText();
+    by('list').hidden=false;by('detail').hidden=true;by('tools').hidden=false;
+    by('list').innerHTML=hits.map(({card,term,translit,enBody,zhBody,index},i)=>{
+      const jp=lc.type==='japanese'&&term&&card.reading;
+      const label=jp?jpRuby(term,card.reading):esc(term||enBody);
+      return `<article class="rtip-item">
+       <button class="rtip-preview" onclick="TipShelf.detail(${i})">
+        <span class="rtip-icon" aria-hidden="true">${esc(card.emoji)}</span>
+        <span class="rtip-text">
+          <bdi class="rtip-term" dir="${term&&lc.rtl?'rtl':'ltr'}" lang="${term?lc.ttsLang:'en'}">${label}</bdi>
+          ${translit?`<span class="rtip-pron" dir="ltr"${_tipTranslitAttrs(lc)}>${esc(translit)}</span>`:''}
+          <span class="rtip-zh" dir="ltr" lang="zh-Hant">${esc(zhBody)}</span>
+        </span>
+       </button>
+       ${term?`<button class="rtip-say" onclick="TipShelf.say(${i})" aria-label="Pronounce tip ${index+1}">🔊</button>`:''}
+       </article>`;
+    }).join('')||'<div class="rev-empty">No matching tips.<br><button class="word-filter-reset" onclick="TipShelf.clear()">Show all tips</button></div>';
+    by('list').scrollTop=0;
+  }
+  function detail(n){
+    if(!active()||!hits[n])return;
+    stop();
+    if(position<0)top=by('list').scrollTop;
+    position=n;
+    by('tools').hidden=true;by('list').hidden=true;by('detail').hidden=false;
+    by('count').textContent=(n+1)+' / '+hits.length;
+    by('back').textContent='List';
+    by('detail').innerHTML=_tipMarkup({...hits[n].card,_kind:'tip'},true);
+    by('detail').scrollTop=0;
+    by('detail').querySelector('.rtip-nav')?.focus?.({preventScroll:true});
+  }
+  function nav(){
+    return `<div class="rtip-nav" tabindex="-1">
+      <button ${position===0?'disabled':''} onclick="TipShelf.step(-1)">Prev</button>
+      <button ${position===hits.length-1?'disabled':''} onclick="TipShelf.step(1)">Next</button>
+    </div>`;
+  }
+  function say(i){
+    const row=hits[i];
+    if(!active()||!row?.term)return;
+    stop();
+    const context=lang;
+    TTS.say(tipSpeech(row.card,row.term),getLc().ttsLang,.8,false,ok=>{
+      if(!ok&&lang===context)toast('Audio unavailable. Tap 🔊 to retry.');
+    });
+  }
+  return {open,close,back,filter,say,detail,nav,active,origin:()=>source,step:d=>detail(position+d),
+    clear(){by('search').value='';filter();}};
+})();

@@ -55,7 +55,7 @@ function _reviewWords(){
   if(!Store.isLoadedFor(S.lang))return [];
   const items=Store.getAll().filter(r=>_matchesWordStatus(r,S.revFilter) &&
     (S.revTopic==='all'||r.category===S.revTopic) &&
-    (S.lang!=='english_ielts'||WordCatalog.matches(r,S.revBrowse)));
+    (S.lang==='english_ielts'?WordCatalog.matches(r,S.revBrowse):Ark39.search(r,S.revBrowse.query)));
   return S.lang==='english_ielts'?WordCatalog.sort(items,S.revBrowse.sort):items;
 }
 
@@ -248,7 +248,8 @@ function _resetWordBrowse(){
 function updateReviewBrowse(){
   const english=S.lang==='english_ielts';
   const searchWrap=eid('rev-search-wrap'),search=eid('rev-search'),sort=eid('rev-sort');
-  if(searchWrap)searchWrap.hidden=!english;
+  if(searchWrap)searchWrap.hidden=false;
+  if(search){search.placeholder=english?'Search English / 中文':'ID / word / 中文';search.setAttribute('aria-label',search.placeholder);}
   if(sort)sort.hidden=!english;
   if(search&&search.value!==S.revBrowse.query)search.value=S.revBrowse.query;
   const label=eid('rev-topic-label'),btn=eid('rev-topic-btn'),badge=eid('rev-filter-badge');

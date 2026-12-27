@@ -53,133 +53,79 @@ const Store = (() => {
   // to build tileTrans translation labels (3000 words × 30 questions = 90k iters each).
   // Built once here; per-question code does a shallow copy + small word_map overlay.
   let tileTransBase = {};
-  // ── 多檔案詞庫載入系統 ──────────────────────────────────────────
-  // 每個單字一個獨立檔案：fi_0001.js, fi_0002.js, ... fi_2175.js
-  // 止血機制：某個檔案有語法錯誤 → 只有那個字消失，其他檔案不受影響。
-  //
-  // ── Index 檔案系統 ─────────────────────────────────────────────
-  // 每個語言有一個 [prefix]_index.js，例如 fi_index.js。
-  // 舊格式（每檔 1 字）仍然支援：
-  //   window.VOCAB_INDEX = window.VOCAB_INDEX || {};
-  //   window.VOCAB_INDEX['finnish'] = 2175;
-  // 新格式（建議每檔 100 字）：
-  //   window.VOCAB_INDEX['finnish'] = { totalWords:2175, batchSize:100, fileCount:22 };
-  //
-  // 引擎先載 fi_index.js，讀出數字，再精確載入 fi_0001.js ~ fi_2175.js。
-  // 新增詞條時只需更新 fi_index.js 的數字，引擎本身完全不用動。
-  // 7 個語言各自維護自己的 index 檔，互不影響。
-
+  // Multi-file catalogue. One transaction per language, one active catalogue.
   const LANG_PREFIX = {
     finnish:'fi', french:'fr', spanish:'es', italian:'it',
     hebrew:'he', japanese:'ja', english_ielts:'en',
     german:'de'
   };
 
-  // 載入單一小檔案，回傳 Promise
-  // ⚠️ SERIAL ONLY: _loadOneBatch() patches window.onerror to catch SyntaxErrors.
-  // This is safe ONLY when called with await in sequence (one at a time).
-  // If you ever switch to Promise.all() parallelism, each call overwrites _prev
-  // from the previous call, breaking the restore chain and leaking onerror handlers.
-  // Keep the await loop in loadScript() — do not parallelize.
-  function _loadOneBatch(src) {
-    return new Promise((resolve) => {
-      const script = document.createElement('script');
-      script.src = src + '?v=' + (window.APP_VERSION || Date.now());
-
-      // 語法錯誤攔截：SyntaxError 不觸發 onerror，只觸發 window.onerror
-      const _prev = window.onerror;
-      let settled = false;
-      let timeoutId = null;
-      function _settle() {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timeoutId);
-        window.onerror = _prev;
-        resolve();
+  const _loaded = new Set(), _loadingPromises=Object.create(null), errors=new Map();
+  let attempt=0;
+  function readScript(src,tag,retry){
+    return new Promise((resolve,reject)=>{
+      const node=document.createElement('script');
+      node.dataset.arkAttempt=tag;
+      node.src=src+'?v='+encodeURIComponent(window.APP_VERSION)+(retry?'&retry='+tag:'');
+      node.async=true;
+      const end=err=>{
+        clearTimeout(timer);
+        node.onload=node.onerror=null;
+        node.remove();
+        if(err)reject(new Error(src+' '+err));else resolve();
+      };
+      const timer=setTimeout(()=>end('timed out'),15000);
+      node.onload=()=>end();
+      node.onerror=()=>end('unavailable');
+      document.head.appendChild(node);
+    });
+  }
+  async function fetchLanguage(lang,tag,retry){
+    const prefix=LANG_PREFIX[lang];
+    if(!prefix)throw Error('Unknown language');
+    const read=path=>readScript(path,tag,retry);
+    window.VOCAB_INDEX = window.VOCAB_INDEX || {};
+    window.VOCAB_DATA = window.VOCAB_DATA || {};
+    delete VOCAB_INDEX[lang];
+    if(window.ArkReadOnly)delete ArkReadOnly[lang];
+    const batch=[];
+    // A script that timed out may still execute after a retry. Never accept its rows.
+    Object.defineProperty(batch,'push',{value(...rows){
+      const owner=document.currentScript?.dataset?.arkAttempt;
+      if(owner && owner!==tag)return this.length;
+      return Array.prototype.push.apply(this,rows);
+    }});
+    VOCAB_DATA[lang]=batch;
+    await read('index/'+prefix+'_index.js');
+    const meta=VOCAB_INDEX[lang];
+    if(!Number.isInteger(meta?.fileCount)||meta.fileCount<1 || !Number.isInteger(meta.totalWords) ||
+       meta.totalWords<1 || meta.fileStem!==prefix+'_batch')throw Error('Invalid index: '+prefix);
+    await read('lang_rules/lang_rules_'+prefix+'.js');
+    await read('word_forms/word_forms_'+prefix+'.js');
+    await read('tips/tips_'+lang+'.js');
+    let cursor=0,failed=false;
+    async function worker(){
+      while(!failed && cursor<meta.fileCount){
+        const path='words/'+prefix+'/'+meta.fileStem+'_'+String(++cursor).padStart(4,'0')+'.js';
+        try{await read(path)}catch(e){failed=true;throw e}
       }
-
-      window.onerror = function(msg, srcUrl, line, col, err) {
-        if (srcUrl && srcUrl.includes(script.src.split('?')[0])) {
-          console.error('[WordArk] 語法錯誤：' + src + ' 第' + line + '行 — ' + msg);
-          if (typeof toast === 'function')
-            toast('🚨 ' + src + ' 第' + line + '行語法錯誤（少了逗號或括號？）已略過，其他字正常。', 8000);
-          _settle();
-          return true;
-        }
-        return _prev ? _prev.apply(this, arguments) : false;
-      };
-
-      script.onload  = () => _settle();          // 正常載入
-      script.onerror = () => _settle();          // 404 找不到 → 靜默跳過
-
-      // 保險：3秒超時強制繼續
-      timeoutId=setTimeout(_settle, 3000);
-      document.head.appendChild(script);
-    });
+    }
+    await Promise.all(Array.from({length:Math.min(5,meta.fileCount)},worker));
+    const seen=new Set(),ref=window.ArkReadOnly?.[lang]||{};
+    if(batch.length!==meta.totalWords || (lang!=='english_ielts'&&batch.length+Object.keys(ref).length!==meta.lastSlot))
+      throw Error(prefix+' incomplete ('+batch.length+'/'+meta.totalWords+')');
+    const pattern=new RegExp('^'+prefix+'_[0-9]{4}$');
+    for(const r of batch){
+      const key=r?.id?.slice(3);
+      if(!pattern.test(r?.id)||seen.has(r.id)||!r.word||!r.meaning ||
+         (lang!=='english_ielts'&&(r.lang!==lang||r.ark?.id!==key||+key<1||+key>meta.lastSlot||ref[key]||
+          r.ark.lesson!==Math.ceil(+key/10)||!Array.isArray(r.ark.modes)||!r.ark.modes.length)))
+        throw Error('Invalid or duplicate record: '+r?.id);
+      seen.add(r.id);
+    }
+    // The source uses zero-padded IDs. Network completion order must not set lesson order.
+    batch.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
   }
-
-  // 載入 [prefix]_index.js。舊數字格式視為「檔案數」；新物件格式可讓
-  // 一個檔案容納 100 筆，並分開記錄實際單字數與批次檔案數。
-  function _loadIndex(langId, prefix) {
-    return new Promise((resolve) => {
-      const src = prefix + '_index.js';
-      const script = document.createElement('script');
-      let settled=false;
-      let timeoutId=null;
-      const finish=(value)=>{
-        if(settled)return;
-        settled=true;
-        clearTimeout(timeoutId);
-        resolve(value);
-      };
-      script.src = src + '?v=' + (window.APP_VERSION || Date.now());
-      script.onload = () => {
-        const raw = (window.VOCAB_INDEX && window.VOCAB_INDEX[langId]) || 0;
-        const meta = typeof raw === 'number'
-          ? { fileCount:raw, totalWords:raw, batchSize:1, fileStem:'' }
-          : {
-              fileCount:Number(raw.fileCount || raw.files || 0),
-              totalWords:Number(raw.totalWords || raw.total || 0),
-              batchSize:Number(raw.batchSize || 100),
-              fileStem:(typeof raw.fileStem === 'string' && /^[A-Za-z0-9_-]+$/.test(raw.fileStem))
-                ? raw.fileStem
-                : ''
-            };
-        if (!meta.fileCount && meta.totalWords > 0)
-          meta.fileCount = Math.ceil(meta.totalWords / Math.max(1, meta.batchSize));
-        if (!meta.fileCount) {
-          console.error('[WordArk] ' + src + ' 載入成功但 VOCAB_INDEX["' + langId + '"] 為空或未定義。');
-          if (typeof toast === 'function')
-            toast('⚠️ ' + src + ' 找不到詞條數量，請確認 index 檔格式正確。', 6000);
-        }
-        finish(meta);
-      };
-      script.onerror = () => {
-        console.error('[WordArk] 找不到 index 檔：' + src + '。請確認每個語言都有對應的 [prefix]_index.js。');
-        if (typeof toast === 'function')
-          toast('⚠️ 找不到 ' + src + '，請建立此 index 檔。', 6000);
-        finish({fileCount:0,totalWords:0,batchSize:1,fileStem:''});
-      };
-      // 保險：5秒超時（index 檔應該很快，給多一點餘裕）
-      timeoutId=setTimeout(() => finish({fileCount:0,totalWords:0,batchSize:1,fileStem:''}), 5000);
-      document.head.appendChild(script);
-    });
-  }
-
-  // 載入某語言的所有詞條檔案（fi_0001.js ~ fi_[count].js）
-  // 已載入過則直接跳過（語言切換快取）
-  const _loaded = new Set();
-  // BUG-FIX (double word count): _loaded only got marked AFTER a full load finished, so
-  // if loadScript() was called a second time for the same language while the first call
-  // was still mid-flight (slow network + a second trigger before it settled), both calls
-  // would independently loop through and inject every fi_0001.js...fi_000N.js script tag,
-  // each push()-ing its word into VOCAB_DATA a second time — exactly doubling the count
-  // (3 real words → 6). Track in-flight loads so a concurrent call attaches to the same
-  // promise instead of starting a second full injection cycle.
-  const _loadingPromises = {};
-  // Keep the current and immediately previous catalogue in memory. This makes the
-  // common EN -> another language -> EN path instant without allowing every language
-  // visited during a long session to remain in RAM forever on mobile devices.
   const MAX_CACHED_LANGUAGES = 2;
   let _recentLanguages = [];
 
@@ -198,84 +144,38 @@ const Store = (() => {
     _trimLanguageCache();
   }
 
-  function loadScript(langId, callback) {
-    if (_loaded.has(langId)) { callback(); return; }
-    if (_loadingPromises[langId]) { _loadingPromises[langId].then(callback); return; }
-
-    window.VOCAB_DATA = window.VOCAB_DATA || {};
-    window.VOCAB_DATA[langId] = window.VOCAB_DATA[langId] || [];
-
-    const prefix = LANG_PREFIX[langId] || langId.slice(0, 2);
-    // FOLDER REORG v2: organized by FILE TYPE across all languages, not by language.
-    // index/ — all *_index.js together, so bumping word counts as batches are added is
-    //          one glance across every language instead of hunting through 8 folders.
-    // lang_rules/ — all lang_rules_*.js together (core + all languages).
-    // word_forms/ — all word_forms_*.js together.
-    // words/ — every <prefix>_0001.js...NNNN.js entry, all languages, flat — filenames
-    //          are already self-labeled by prefix, so sorting naturally clusters by
-    //          language while keeping every actual word entry visible in one place.
-    const idxFolder = 'index/';
-    const rulesFolder = 'lang_rules/';
-    const formsFolder = 'word_forms/';
-    // words/ still needs a per-language subfolder — 2,800+ files per language, up to 8
-    // languages, would be ~19,600 files flattened into one folder otherwise. Every other
-    // type (index/lang_rules/word_forms/tips) stays flat since those are just 1 file per
-    // language (8 total), a completely different scale.
-    const wordsFolder = 'words/' + prefix + '/';
-
-    _loadingPromises[langId] = (async () => {
-      // lang_rules_<prefix>.js and word_forms_<prefix>.js load alongside this language's
-      // vocab data — not on every page load. 404 (a language with no rules/words yet) is
-      // silently skipped by _loadOneBatch, same as any other optional file.
-      // KanjiReadings (used by jpRuby() furigana, Japanese-only) lives inside
-      // lang_rules_ja.js itself rather than a separate file — one less file to load,
-      // one less place to look. This line loads it.
-      await _loadOneBatch(rulesFolder + 'lang_rules_' + prefix + '.js');
-      await _loadOneBatch(formsFolder + 'word_forms_' + prefix + '.js');
-      // Tips used to all load upfront in index.html (8 files, every visit, regardless of
-      // which language you're practicing — ~1.2MB total). Now only the language you're
-      // actually loading fetches its tips, same lazy pattern as the two lines above.
-      // If this is still in flight when an interstitial card wants to show, _pickInterstitial()
-      // already falls back to a cheer card — same safety net as before, nothing new to break.
-      await _loadOneBatch('tips/tips_' + langId + '.js');
-      const indexMeta = await _loadIndex(langId, idxFolder + prefix);
-      if (indexMeta.fileCount > 0) {
-        // Batch files use a distinct stem (for example en_batch_0001.js), so an
-        // installed PWA can never mistake an old one-word en_0001.js for a new batch.
-        const fileStem = indexMeta.fileStem || prefix;
-        for (let i = 1; i <= indexMeta.fileCount; i++) {
-          const num = String(i).padStart(4, '0');
-          const src = wordsFolder + fileStem + '_' + num + '.js';
-          await _loadOneBatch(src);
-        }
-      }
-      _loaded.add(langId);
-      delete _loadingPromises[langId];
-    })();
-    _loadingPromises[langId].then(callback);
+  function load(langId,onReady){
+    if(_loaded.has(langId)&&window.VOCAB_DATA?.[langId]){
+      if(S.lang!==langId){onReady?.(false);return [];}
+      const records=_recsLang===langId?recs:activate(langId);
+      onReady?.(true);
+      return records;
+    }
+    if(!_loadingPromises[langId]){
+      const retry=errors.delete(langId);
+      const task=fetchLanguage(langId,String(++attempt),retry).then(()=>{
+        _loaded.add(langId);
+        if(S.lang===langId)activate(langId);
+        return true;
+      }).catch(err=>{
+        errors.set(langId,err);
+        unload(langId);
+        console.warn('Vocabulary load failed',langId,err.message);
+        return false;
+      }).finally(()=>{
+        delete _loadingPromises[langId];
+        _trimLanguageCache();
+        if(S.lang===langId&&errors.has(langId))G_loadError(langId);
+      });
+      _loadingPromises[langId]=task;
+    }
+    _loadingPromises[langId].then(ok=>onReady?.(ok&&S.lang===langId&&_recsLang===langId));
+    return [];
   }
 
-  function load(langId, onReady) {
-    // Wait for the COMPLETE indexed load. VOCAB_DATA[langId] is created before the first
-    // file arrives, so checking only for array existence could process a partial list and
-    // make totals jump while the remaining scripts were still pushing records.
-    // BUG-FIX (race condition): load() is async — pass onReady so callers (G_switchLang,
-    // DOMContentLoaded) can defer startSession() until the vocab file is actually loaded.
-    if (!_loaded.has(langId) || !window.VOCAB_DATA || !window.VOCAB_DATA[langId]) {
-      loadScript(langId, () => load(langId, onReady));
-      return [];
-    }
-
-    // A slower, older request may finish after the player has already selected a new
-    // language. Never let that stale request replace the one active Store catalogue.
-    // The raw data remains cached, so selecting this language again is still immediate.
-    if (typeof S !== 'undefined' && S.lang !== langId) {
-      _trimLanguageCache();
-      if (typeof onReady === 'function') onReady(false);
-      return [];
-    }
-
+  function activate(langId){
     recs = (VOCAB_DATA[langId] || []).map(r => {
+      if(r.ark)return Ark39.hydrate(r);
       // BUG-FIX #111 (Hebrew Cantillation Marks): database entries sourced from biblical/
       // dictionary APIs often contain invisible Ta'amim (U+0591–U+05AF) embedded in the
       // word string. They never render visually but cause all character tile comparisons
@@ -351,6 +251,7 @@ const Store = (() => {
       uniqueRecs.push(r);
     });
     recs=uniqueRecs;
+    if(recs[0]?.ark)Ark39.annotate(recs);
     // Mark `recs` as belonging to langId now that it's fully built — the ONLY place this
     // is set. Any code that read Store.getAll() before this line for this load was reading
     // the previous language's data; isLoadedFor(langId) lets callers detect that.
@@ -394,6 +295,7 @@ const Store = (() => {
     const isJP = lc && lc.type === 'japanese';
     const isHE = lc && lc.type === 'hebrew';
     recs.forEach(r => {
+      if(r.ark)return;
       if (isHE) { r._blankReachable = false; r._blankSlots = []; return; }
       const allForms = LangRules.expandForms(r.word_raw||r.word, [...(r.forms||[]), ...(WordForms[r.id]||[])], langId);
       const slots = [
@@ -433,13 +335,12 @@ const Store = (() => {
     // AUTO-GROUP: assign group numbers by load order (file sequence = importance order).
     // No group field needed in vocab data — position in recs[] IS the curriculum order.
     const GROUP_SIZE = 10;
-    recs.forEach((r, i) => { r._group = Math.floor(i / GROUP_SIZE) + 1; });
+    recs.forEach((r, i) => { r._group = r.ark?.lesson || Math.floor(i / GROUP_SIZE) + 1; });
 
     // BUG-FIX (lang switch stale count): snapshot this language's word count now so
     // Prog.stats(langId) can compute new-word counts correctly after a language switch.
     if(typeof Prog !== 'undefined') Prog.setLangCatalog(langId, recs.map(r=>r.id));
     _rememberLanguage(langId);
-    if (typeof onReady === 'function') onReady(true);
     return recs;
   }
   function getAll()  { return recs; }
@@ -468,6 +369,7 @@ const Store = (() => {
   // array mid-load can corrupt later batch pushes. Keep unload() for bounded LRU cleanup.
   function unload(langId) {
     _loaded.delete(langId);
+    if(window.ArkReadOnly)delete ArkReadOnly[langId];
     _recentLanguages = _recentLanguages.filter(id => id !== langId);
     if (window.VOCAB_DATA) delete window.VOCAB_DATA[langId];
     // Defensive: comment above load() says the active language is never evicted here,
@@ -476,7 +378,7 @@ const Store = (() => {
     if (_recsLang === langId) _recsLang = null;
   }
 
-  return { load, unload, getAll, isLoadedFor, getById, getCats, count, getGroups, get phraseSet(){ return phraseSet; }, get tileTransBase(){ return tileTransBase; } };
+  return { load, unload, failed:lang=>errors.has(lang), getAll, isLoadedFor, getById, getCats, count, getGroups, get phraseSet(){ return phraseSet; }, get tileTransBase(){ return tileTransBase; } };
 })();
 
 /* ─── PROGRESS ────────────────────────────────────────────── */
@@ -521,29 +423,33 @@ const Prog = (() => {
     '2': old => old, // Existing per-word records remain valid; never discard a backup for missing schema metadata.
     // '3': (old) => { /* transform v2 → v3 */ return old; },
   };
-  function load() {
-    const storedVer = localStorage.getItem(SK);
-    if (storedVer !== VER) {
-      let raw = {};
-      try { raw = JSON.parse(localStorage.getItem(KEY)||'{}'); } catch { raw = {}; }
-      // Walk migration chain: storedVer → storedVer+1 → … → VER
-      let cur = storedVer ? parseInt(storedVer,10) : 1;
-      const target = parseInt(VER,10);
-      while (cur < target) {
-        const migFn = MIGRATIONS[String(cur+1)];
-        if (migFn) { try { raw = migFn(raw); } catch(e) { raw = {}; break; } }
-        else { raw = {}; break; } // no migration path → safe reset
-        cur++;
-      }
-      db = raw;
-      _save();
-      localStorage.setItem(SK, VER);
-      _rebuildCounts();
-      return;
+  let storageLocked=false,writeFailed=false;
+  function memoryWarning(){
+    if(_storageWarnShown)return;
+    _storageWarnShown=true;
+    if(typeof toast==='function')toast('Progress is in memory only. Use Settings → Copy Code before leaving.',8500);
+  }
+  function load(){
+    try{
+      const storedVer=localStorage.getItem(SK);
+      let raw=JSON.parse(localStorage.getItem(KEY)??'{}');
+      if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid saved data');
+      let v=Number(storedVer||1);
+      if(!Number.isInteger(v)||v<1||v>+VER)throw Error('Unsupported progress format');
+      while(v<+VER)raw=MIGRATIONS[String(++v)](raw);
+      db=decodeRecords(raw);
+      if(Object.keys(db).length!==Object.keys(raw).length)throw Error('Invalid progress records');
+      if(storedVer!==VER)localStorage.setItem(SK,VER);
+    }catch(e){
+      storageLocked=true;
+      memoryWarning();
     }
-    try { db=JSON.parse(localStorage.getItem(KEY)||'{}'); } catch { db={}; }
+    _statsCache={};
     _rebuildCounts();
   }
+  function flushProgress(){if(timer!==null)_save();}
+  window.addEventListener('pagehide',flushProgress);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProgress();});
   // BUG-FIX #170 (surrogate pair safety): JSON.stringify throws TypeError on orphaned
   // surrogate pairs (e.g. from badly pasted Emoji or Japanese text). Replace any
   // lone surrogates with U+FFFD before serialising so the save never silently fails.
@@ -576,8 +482,11 @@ const Prog = (() => {
   // Throttle the near-full warning: only show once per session, not on every keystroke.
   let _storageWarnShown = false;
   function _save()  {
+    clearTimeout(timer);timer=null;
+    if(storageLocked)return;
     try {
       localStorage.setItem(KEY,_safeStringify(db));
+      writeFailed=false;
       // Proactive near-full warning (only fires once per session to avoid toast spam)
       if (!_storageWarnShown) {
         const usedKB = _getStorageUsedKB();
@@ -590,10 +499,11 @@ const Prog = (() => {
       }
     }
     catch(e){
+      writeFailed=true;
       if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){
         console.error('VocabGame: localStorage quota exceeded — progress not saved.');
         if(typeof toast==='function') toast('🚨 Storage full! Go to Settings → Copy Code to back up your progress before data is lost.',8000);
-      }
+      }else memoryWarning();
     }
   }
   function _defer() { clearTimeout(timer); timer=setTimeout(_save,500); }
@@ -699,7 +609,7 @@ const Prog = (() => {
     const s={new:newCount, unfamiliar:tracked.unfamiliar, mastered:tracked.mastered};
     _statsCache[l]=s; return s;
   }
-  function reset() { db={}; _statsCache={}; _counts={}; _rebuildCatalogCounts(); _save(); }
+  function reset() { storageLocked=false;saveLastSession(new Set()); db={}; _statsCache={}; _counts={}; _rebuildCatalogCounts(); _save(); }
   function setLangCatalog(l, ids) {
     _validIds[l]=new Set((ids||[]).map(String));
     _langTotals[l]=_validIds[l].size;
@@ -721,11 +631,7 @@ const Prog = (() => {
       return btoa(binary);
     }catch{return '';}
   }
-  function importCode(code) {
-    try{
-      const bytes=Uint8Array.from(atob(code.trim()),c=>c.charCodeAt(0));
-      const p=JSON.parse(new TextDecoder().decode(bytes));
-      if(typeof p!=='object'||Array.isArray(p))throw 0;
+  function decodeRecords(p){
       // BUG FIX: validate imported keys before merging (format: "lang:id", or the
       // special "_v" version key) so a crafted base64 string can't inject arbitrary
       // data into localStorage.
@@ -760,6 +666,7 @@ const Prog = (() => {
         const v=p[k];
         if(!v||typeof v!=='object'||Array.isArray(v)) return;
         // Validate and clamp each field to its expected type/range
+        if(!VALID_STATUSES.has(v.status)&&!Number.isFinite(v.correct)&&!Number.isFinite(v.wrong)&&!Number.isFinite(v.seen)&&v.fav!==true)return;
         const status=VALID_STATUSES.has(v.status)?v.status:'new';
         const correct=Number.isFinite(v.correct)&&v.correct>=0?Math.floor(v.correct):0;
         const wrong=Number.isFinite(v.wrong)&&v.wrong>=0?Math.floor(v.wrong):0;
@@ -777,6 +684,15 @@ const Prog = (() => {
           sanitized[k].learn=learn;
         }
       });
+      return sanitized;
+  }
+  function importCode(code) {
+    try{
+      const bytes=Uint8Array.from(atob(code.trim()),c=>c.charCodeAt(0));
+      const p=JSON.parse(new TextDecoder().decode(bytes));
+      if(typeof p!=='object'||Array.isArray(p))throw 0;
+      const sanitized=decodeRecords(p);
+      if(!Object.keys(sanitized).some(k=>k!=='_v'))return false;
       Object.assign(db,sanitized); _statsCache={}; _rebuildCounts(); _save(); return true;
     }catch{return false;}
   }
@@ -788,7 +704,7 @@ const Prog = (() => {
   function loadLastSession(){
     try{ return new Set(JSON.parse(localStorage.getItem(LSW_KEY)||'[]')); }catch{ return new Set(); }
   }
-  return { load, get, rec, touch, status, isFav, toggleFav, stats, reset, exportCode, importCode, saveLastSession, loadLastSession, setLangTotal, setLangCatalog };
+  return { load, temporary:()=>storageLocked||writeFailed, get, rec, touch, status, isFav, toggleFav, stats, reset, exportCode, importCode, saveLastSession, loadLastSession, setLangTotal, setLangCatalog };
 })();
 
 /* ─── TTS ─────────────────────────────────────────────────── */
@@ -809,10 +725,15 @@ const TTS = (() => {
   // Native speechSynthesis has its OWN iOS gesture gate, unrelated to <audio> elements,
   // so it is still primed separately during the same Start tap. Unlocking HTMLAudio does
   // not unlock speechSynthesis, and vice versa.
-  const player = new Audio();
-  player.preload = 'auto';
-  player.setAttribute('playsinline','');
-  player.setAttribute('webkit-playsinline','');
+  const player=(()=>{
+    try{
+      const el=new Audio();
+      el.preload='auto';
+      el.setAttribute?.('playsinline','');
+      el.setAttribute?.('webkit-playsinline','');
+      return el;
+    }catch{return null;}
+  })();
   const SILENT_AUDIO='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   let isPlaying = false;
   let mediaUnlocked = false;
@@ -974,7 +895,7 @@ const TTS = (() => {
       return Promise.resolve(false);
     }
     if(nativePrimeState==='ready'&&nativePrimedLang===requestedLang)return Promise.resolve(true);
-    if(nativePrimeState==='failed'&&nativePrimedLang===requestedLang)return Promise.resolve(false);
+    // Permit a later real gesture to retry after the device has loaded voices.
     if(nativePrimeState==='priming'&&nativePrimePromise)return nativePrimePromise;
     // If the browser exposes userActivation, never incorrectly mark an async attempt as
     // primed. Older Safari versions do not expose it, so they are allowed to try.
@@ -1025,6 +946,8 @@ const TTS = (() => {
       try{speaking=!!synth.speaking;pending=!!synth.pending;}catch(e){}
       // Some WebKit versions expose `speaking` a task earlier than onstart. `pending`
       // alone only proves it is queued, not that the native voice path really started.
+      // Do not let a stuck prime swallow every request behind the gate.
+      if(Date.now()-beganAt>900){if(!cancelRequested)requestCancel();finish(false);return;}
       if(!started&&speaking)started=true;
       if(started&&!cancelRequested)requestCancel();
       // Do not wait for the silent utterance's natural duration. If WebKit has not
@@ -1064,6 +987,7 @@ const TTS = (() => {
 
   function _probeHtmlMediaFromGesture(token){
     if(mediaUnlocked)return Promise.resolve(true);
+    if(!player)return Promise.resolve(false);
     return new Promise(resolve=>{
       let settled=false;
       let sawPlaying=false;
@@ -1091,11 +1015,11 @@ const TTS = (() => {
       // The probe is an in-memory one-sample WAV. If it cannot actually reach
       // `playing` quickly, release the queue and let the real source attempt recovery.
       const timeout=setTimeout(()=>finish(false),300);
-      player.src=SILENT_AUDIO;
-      player.playbackRate=1;
-      player.volume=1;
-      player.load();
       try{
+        player.src=SILENT_AUDIO;
+        player.playbackRate=1;
+        player.volume=1;
+        player.load?.();
         const playResult=player.play();
         if(playResult&&typeof playResult.catch==='function')playResult.catch(()=>finish(false));
       }catch(e){finish(false);}
@@ -1121,21 +1045,14 @@ const TTS = (() => {
     return gate;
   }
 
-  function _cleanForPendingPreload(text,lang){
-    text=String(text||'').replace(/\|/g,' ');
-    if(lang==='ja')return text.replace(/[！？｡。、・「」『』【】〔〕…―〜]/g,c=>({
-      '！':'!','？':'?','。':'.','、':',','…':'...','―':'-','〜':'~'
-    }[c]||' ')).trim();
-    if(lang==='he')return text.replace(/[!?.]/g,' ').replace(/\s+/g,' ').trim();
-    return text.replace(/[!?.]/g,' ').trim();
+  // Preserve phrase boundaries, question marks and Japanese punctuation.
+  // The preloaded clip, both remote URLs and the native voice use one script.
+  function _speechText(text){
+    return String(text||'').split('|').join(' ').trim();
   }
-
-  // Start downloading the likely first source while the iOS readiness barrier settles.
-  // This does not call play(), cannot produce sound, and is reused only if its URL is
-  // still first when the real waterfall starts. Safari may ignore preload; that is safe.
   function _preloadPendingSource(text,lang,rate,recordingKey=null){
     try{
-      const clean=_cleanForPendingPreload(text,lang);
+      const clean=_speechText(text);
       if(!clean)return null;
       const dictWorthy=_dictionaryEligible(clean,lang);
       let url;
@@ -1179,7 +1096,8 @@ const TTS = (() => {
     // engine_render.js) so callers can wait for the real finish instead of guessing
     // a fixed delay. Every existing call site omits it (defaults to null, a no-op)
     // and is completely unaffected.
-    if (!text) { onEnded?.(); return; }
+    text=_speechText(text);
+    if (!text) { onEnded?.(false); return; }
     // Automatic New Word / Listening audio may arrive while iOS readiness is settling.
     // Keep only the newest request. Its likely first URL begins preloading immediately,
     // so the native-prime barrier and network fetch overlap instead of adding together.
@@ -1212,38 +1130,26 @@ const TTS = (() => {
     // Measuring from the later gate-release time could wrongly swallow a legitimate
     // replay made shortly after the sound finally became audible.
     const _now = _requestedAt;
-    if (patient && wordKey === _lastRequestKey && (_now - _lastRequestAt) < DUPLICATE_GUARD_MS){
+    if (patient && isPlaying && wordKey === _lastRequestKey && (_now - _lastRequestAt) < DUPLICATE_GUARD_MS){
       console.debug('[TTS-DEBUG] Guard 2 swallowed duplicate request:',text);
-      onEnded?.();
+      onEnded?.(false);
       return;
     }
     if(!patient) console.debug('[TTS-DEBUG] guaranteed auto-play starting:',text);
-    _lastRequestKey = wordKey;
-    _lastRequestAt = _now;
+
 
     text = text.replace(/\|/g, ' '); // strip pipe-phrase separators before speaking
     // A manual replay or a new question must interrupt a stalled/older request rather
     // than being swallowed forever by an isPlaying guard.
     stop();
+    _lastRequestKey=wordKey;
+    _lastRequestAt=_now;
     const token=playToken;
     isPlaying = true;
     TTS._lastPlay = Date.now(); // BUG-FIX #122: track for stuck-state detection
 
     // 1. Clean the text exactly like your original code did
-    let clean = text;
-    if (lang === 'ja') {
-      clean = text.replace(/[！？｡。、・「」『』【】〔〕…―〜]/g, c => {
-        const map = { '！': '!', '？': '?', '。': '.', '、': ',', '…': '...', '―': '-', '〜': '~' };
-        return map[c] || ' ';
-      }).trim();
-    } else if (lang === 'he') {
-      clean = text.replace(/[!?.]/g, ' ').replace(/\s+/g, ' ').trim();
-    } else {
-      clean = text.replace(/[!?.]/g, ' ').trim();
-    }
-
-    // 2. Build the "Waterfall" of free audio sources. This array is rebuilt for EVERY
-    // utterance, so a Google failure applies only to the current word/sentence.
+    const clean=text;
     const sources = [];
     if(_recordingKey&&ENGLISH_RECORDINGS[_recordingKey]){
       sources.push({id:'verified-recording',timeoutMs:500,url:ENGLISH_RECORDINGS[_recordingKey]});
@@ -1372,7 +1278,10 @@ const TTS = (() => {
           _discardPendingPreload(_preloaded);
           _preloaded.used=true;
         }
-        el=new Audio(source.url); // fresh element per attempt — no shared .src mutation
+        try{el=new Audio(source.url);}catch(err){
+          TTS._lastFailure={source:source.id,reason:'media-unavailable',name:err?.name||'',at:Date.now()};
+          fallbackToNative();return;
+        }
       }
       activeEl = el;
       el.playbackRate = rate;
@@ -1421,9 +1330,14 @@ const TTS = (() => {
       };
 
       el.onplaying=()=>{
-        if(token!==playToken)return;
+        if(settled||token!==playToken)return;
         clearTimeout(sourceTimer);
-        sourceTimer=null;
+        // A playing event can precede a stalled download. Retry if the playhead
+        // never moves. Never restart speech that is already audible.
+        sourceTimer=setTimeout(()=>{
+          if(token===playToken&&!settled&&typeof el.currentTime==='number'&&el.currentTime===0&&!el.ended)
+            failOnce('stalled');
+        },1800);
         mediaUnlocked=true;
         needsGestureRecovery=false;
         TTS._lastSource=source.id;
@@ -1433,13 +1347,12 @@ const TTS = (() => {
 
       // When audio finishes successfully, allow clicking again
       el.onended = () => {
-        if(token!==playToken)return;
+        if(settled||token!==playToken)return;
+        if(el.duration===0||el.currentTime===0&&Number.isFinite(el.duration)&&el.duration>0){failOnce('empty-media');return;}
         settled=true;
         clearTimeout(sourceTimer);
         isPlaying = false;
-        // Unlock MC buttons if we are in listeningWord mode
-        if(typeof G_unlockListenMC==='function'&&S?.q?.mode==='listeningWord') G_unlockListenMC();
-        onEnded?.();
+        onEnded?.(true);
       };
 
       // If this specific URL fails (404 error, or Google block), try the next one instantly
@@ -1470,6 +1383,7 @@ const TTS = (() => {
     // Detach any old readiness gate immediately. Its own callbacks may still settle,
     // but a new trusted tap must be able to start a fresh media probe instead of being
     // coalesced onto a probe that this stop is about to cancel.
+    _lastRequestKey=null;_lastRequestAt=0;
     unlockPromise=null;
     playToken++;
     clearTimeout(sourceTimer);
@@ -1498,18 +1412,13 @@ const TTS = (() => {
   }
 
   // 4. Hidden Native Fallback (The robotic voice if offline)
-  function _releaseListeningAfterAudioFailure(){
-    if(typeof G_unlockListenMC==='function'&&S?.q?.mode==='listeningWord')G_unlockListenMC();
-  }
-
   function _speakWeb(text, lang, rate, token, onEnded) {
-    if (!window.speechSynthesis) {
+    if (!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined') {
       isPlaying=false;
-      _releaseListeningAfterAudioFailure();
-      onEnded?.();
+      onEnded?.(false);
       return;
     }
-    window.speechSynthesis.cancel();
+    try{window.speechSynthesis.cancel();}catch(e){}
     isPlaying = true; // Re-set so stop() can guard against the stuck-state
     TTS._lastPlay = Date.now();
 
@@ -1522,7 +1431,14 @@ const TTS = (() => {
       if(token!==playToken)return;
       u.voice=match;
       TTS._lastNativeVoice={lang:match.lang||'',name:match.name||''};
-      let started=false;
+      let started=false,finished=false;
+      const finish=ok=>{
+        if(finished||token!==playToken)return;
+        finished=true;
+        clearTimeout(speechStartTimer);speechStartTimer=null;
+        webUtterance=null;isPlaying=false;
+        onEnded?.(ok);
+      };
       u.onstart = () => {
         if(token!==playToken)return;
         started=true;
@@ -1530,52 +1446,33 @@ const TTS = (() => {
         speechStartTimer=null;
         TTS._lastSource='ios-native';
       };
-      u.onend = () => {
-        if(token!==playToken)return;
-        clearTimeout(speechStartTimer);
-        speechStartTimer=null;
-        webUtterance = null;
-        isPlaying = false;
-        if(typeof G_unlockListenMC==='function'&&S?.q?.mode==='listeningWord') G_unlockListenMC();
-        onEnded?.();
+      u.onend = event => {
+        // Some engines end a rejected utterance at t=0 without a start.
+        if(!started&&event?.elapsedTime===0){finish(false);return;}
+        finish(true);
       };
       u.onerror = event => {
-        if(token!==playToken)return;
-        clearTimeout(speechStartTimer);
-        speechStartTimer=null;
-        webUtterance=null;
-        isPlaying=false;
+        if(finished||token!==playToken)return;
         TTS._lastFailure={source:'ios-native',reason:'speech-error',name:event&&event.error||'',at:Date.now()};
-        _releaseListeningAfterAudioFailure();
-        onEnded?.();
+        finish(false);
       };
       try{
-        window.speechSynthesis.speak(u);
-        // iOS can silently ignore an unprimed utterance without firing onerror. Avoid
-        // leaving the engine stuck forever when that happens.
         speechStartTimer=setTimeout(()=>{
-          if(token!==playToken||started)return;
+          if(token!==playToken||started||finished)return;
+          u.onend=u.onerror=u.onstart=null;
           try{window.speechSynthesis.cancel();}catch{}
-          webUtterance=null;
-          isPlaying=false;
-          speechStartTimer=null;
           TTS._lastFailure={source:'ios-native',reason:'speech-not-started',name:u.lang,at:Date.now()};
-          _releaseListeningAfterAudioFailure();
-          onEnded?.();
+          finish(false);
         },3000);
+        window.speechSynthesis.speak(u);
       }catch(e){
-        webUtterance=null;
-        isPlaying=false;
         TTS._lastFailure={source:'ios-native',reason:'speak-error',name:e&&e.name||'',at:Date.now()};
-        _releaseListeningAfterAudioFailure();
-        onEnded?.();
+        finish(false);
       }
     };
 
-    // Safari may briefly return an empty voice list. Wait for it for a bounded 600ms,
-    // but NEVER call speak() without a matching-language voice: an unset u.voice can
-    // make iOS reuse its default/last-primed English voice for words such as "merci".
-    const voiceDeadline=Date.now()+600;
+    // A newly selected voice pack may appear after the first voiceschanged.
+    const voiceDeadline=Date.now()+1500;
     const chooseVoice=()=>{
       if(token!==playToken)return;
       const match=_findNativeVoice(lang);
@@ -1593,8 +1490,7 @@ const TTS = (() => {
       webUtterance=null;
       isPlaying=false;
       TTS._lastFailure={source:'ios-native',reason:'voice-unavailable',name:_nativeLocale(lang),at:Date.now()};
-      _releaseListeningAfterAudioFailure();
-      onEnded?.();
+      onEnded?.(false);
     };
     chooseVoice();
   }
@@ -1760,6 +1656,10 @@ const SFX = (() => {
 // Parses custom tip syntax like {漢字|かんじ} into HTML ruby tags automatically
 function parseTipRuby(text) {
   if (!text) return '';
+  // Isolate Hebrew runs inside the existing Mandarin note, keeping nearby punctuation in reading order.
+  if (/[\u0590-\u05ff]/.test(text) && /[\u3400-\u9fff]/.test(text) && !text.includes('{')) {
+    text=text.replace(/[\u0590-\u05ff]+(?:[ \t]+[\u0590-\u05ff]+)*/g,'<bdi dir="rtl" lang="he">$&</bdi>');
+  }
   return text.replace(/\{([^|{}]+)\|([^|{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
 }
 
@@ -1902,6 +1802,7 @@ function dMean(r,bank,n=3,forbidden=null){
   const result=[];
   for(const x of shuffle(bank)){
     if(x.id===r.id)continue;
+    if(r.lang==='english_ielts'&&_getCoreWord(x.word).normalize('NFKC').toLowerCase()===_getCoreWord(r.word).normalize('NFKC').toLowerCase())continue;
     if(forbidden&&forbidden.has(x.word))continue;
     const k=_dMeanKey(x.meaning);
     if(seen.has(k))continue;

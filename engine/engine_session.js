@@ -3,6 +3,7 @@
 // any pending audio from a skipped question before scheduling new audio.
 let _qTtsTimer = null;
 function _cancelQueuedTTS(){
+  _cancelListening();
   if(_qTtsTimer!==null)clearTimeout(_qTtsTimer);
   _qTtsTimer=null;
   // A first-session request can also be waiting behind TTS's iOS readiness gate.
@@ -26,6 +27,7 @@ const S = {
   lessonGroup:null, // null=free play; Number=locked to this group
   activeTab:'play',
   gameBrowse:{pos:'all',letter:'all'},
+  _interstitialQ:null,
   _interstitialCount:0, // tracks questions since last interstitial card
   queue:[],qi:0,q:null,
   goal: 0,
@@ -64,15 +66,22 @@ let _langSwitchSeq=0;
 let _sessionBuildSeq=0;
 let _roundSequence=0;
 
-function _rememberEnglishQuestion(q){
-  if(S.lang!=='english_ielts')return;
+function _rememberQuestion(q){
   const ids=q.wordId?[q.wordId]:(q.wordIds||[]);
+  if(!ids.length)return;
   if(!S._roundWords)S._roundWords=new Set();
-  ids.forEach(id=>{
-    Prog.touch(S.lang,id,q.mode.startsWith('listening')?'listening':q.mode,q.sentence1);
-    S._roundWords.add(id);
-  });
-  S.lastSessionWords=new Set(S._roundWords);
+  // The same storage key remains compatible with older progress codes.
+  // Keep other languages' spacing history when a different course is opened.
+  const prefix=ids[0].split('_')[0]+'_';
+  if(!S._roundWords.size||S._roundHistoryLanguage!==S.lang){
+    S._roundWords=new Set();
+    S._roundHistoryLanguage=S.lang;
+    S.lastSessionWords=new Set([...S.lastSessionWords].filter(id=>typeof id==='string'&&!id.startsWith(prefix)));
+  }
+  for(const id of ids){
+    if(S.lang==='english_ielts')Prog.touch(S.lang,id,q.mode.startsWith('listening')?'listening':q.mode,q.sentence1);
+    S._roundWords.add(id);S.lastSessionWords.add(id);
+  }
   Prog.saveLastSession(S.lastSessionWords);
 }
 function _englishEvidence(q,independent){
@@ -81,7 +90,7 @@ function _englishEvidence(q,independent){
 function _recordEnglishSingle(q,ok){
   if(q._graded)return;
   q._graded=true;
-  const independent=ok&&!q._assisted&&!q._introduced&&!q._skipped&&
+  const independent=ok&&!q._assisted&&!q._introduced&&!q._skipped&&!q._audioFallback&&
     ['blank','listeningWord'].includes(q.mode)&&q.options?.filter(o=>o&&o!=='—').length>=3;
   Prog.rec(S.lang,q.wordId,ok,_englishEvidence(q,independent));
 }
@@ -89,6 +98,7 @@ function _recordEnglishMatch(q,id,ok){
   if(!q._matchOutcomes)q._matchOutcomes=Object.create(null);
   if(q._matchOutcomes[id])return;
   q._matchOutcomes[id]=ok?'correct':'wrong';
+  if(q.practicePartner===id)return;
   Prog.rec(S.lang,id,ok,{round:S._roundKey,independent:false,assisted:!!q._matchHintIds?.includes(id)});
 }
 
@@ -137,6 +147,7 @@ function _doStartSession(buildSeq){
   // G_switchLang's own onReady callback already calls startSession(true) once that happens,
   // so it's safe to just quietly retry here instead of building a session from stale data.
   if(!Store.isLoadedFor(S.lang)){
+    if(Store.failed(S.lang)){G_loadError(S.lang);return;}
     _sessionTimer=setTimeout(()=>_doStartSession(buildSeq),50);
     return;
   }
@@ -145,11 +156,13 @@ function _doStartSession(buildSeq){
   const strip = eid('game-strip'); 
   if(strip) strip.style.display = 'none';
 
+  window.WordSpotlight?.clear();
   // 2. 把題目區清空，讓使用者看到畫面有在變
   const area = eid('q-area');
   if(area) area.innerHTML = '<div style="text-align:center; padding-top:50px; color:#A0A6BF;">Loading...</div>';
 
 
+  _cancelQueuedTTS();S._interstitialQ=null;S.q=null;S.queue=[];S.qi=0;
   S.introSeen=new Set();
   S._roundKey=Date.now().toString(36)+'-'+(++_roundSequence)+'-'+Math.random().toString(36).slice(2,9);
   S._roundWords=new Set();
@@ -179,7 +192,13 @@ function _doStartSession(buildSeq){
     S.qi=0;S.score={ok:0,no:0};
     S.goal=S.queue.length;
     S.statsSnapshot=Prog.stats(buildLang); // snapshot before round for end-of-round delta
-    if(!S.queue.length){S._lessonAutoStart=false;showEmpty();toast('Choose more words or enable another question mode.');return;}
+    if(!S.queue.length){
+      S._lessonAutoStart=false;
+      const tilesOnly=valid.length===1&&valid[0]==='sentenceTiles';
+      showEmpty(tilesOnly);
+      if(!tilesOnly)toast('Choose more words or enable another question mode.');
+      return;
+    }
     // LESSON AUTO-START: skip ready screen and go straight into the round
     if(S._lessonAutoStart){
       S._lessonAutoStart=false;
@@ -296,9 +315,11 @@ function showReadyScreen(pool, fromRound=false){
   </div>
   ${_buildLessonCardHtml()}
 </div>`;
+  window.WordSpotlight?.show(pool);
 }
 
 function G_startRound(){
+  window.WordSpotlight?.clear();
   // Enter both iOS readiness operations directly from the Start gesture. Do not await:
   // question/card rendering stays immediate, while TTS retains and preloads only the
   // newest voice request until its short readiness barrier has settled.
@@ -344,12 +365,13 @@ function G_endRound(){
   SFX.done();
   const strip=eid('game-strip');if(strip)strip.style.display='none';
   const st=Prog.stats(S.lang);
-  const pct=S.goal?Math.round(S.score.ok/S.goal*100):0;
+  const answered=S.score.ok+S.score.no;
+  const pct=answered?Math.round(S.score.ok/answered*100):0;
   const area=eid('q-area');if(!area)return;
   area.innerHTML=`<div class="cc">
     <div id="mascot-host" class="cc-mascot"></div>
     <div class="cc-title">Round ended</div>
-    <div class="cc-score">${S.score.ok}/${S.goal} correct · ${pct}%</div>
+    <div class="cc-score">${answered?S.score.ok+'/'+answered+' correct · '+pct+'%':'No questions answered'}</div>
     ${_statsDeltaHtml()}
     <div class="cc-stats">
       <div class="ccs"><span class="ccs-v">${st.mastered}</span><span class="ccs-l">Mastered</span></div>
@@ -385,20 +407,29 @@ function loadQ(preserveTTSUnlock=false){
   }
   if(q.mode==='sentenceTiles'||q.mode==='listeningSentence') q._seenBefore=true;
   S.st={placed:[],avail:q.tiles?[...q.tiles]:[]};
-  S.mt={sel:null,hit:S.lang==='english_ielts'?[...(q._matchHit||[])]:[],wrong:[]};
+  S.mt={sel:null,hit:[...(q._matchHit||[])],wrong:[]};
 
-  // INTERSTITIAL CARD: every 5 questions, show an encouragement or language tip card.
-  // BUG FIX: this must increment BEFORE the new-word intro check below. Intro cards
-  // return early, and if the count only advanced after that check, a pool of mostly
-  // new words (e.g. right after a big vocab push) would starve this counter forever —
-  // it would never reach 5, so the tip card would never appear.
-  S._interstitialCount = (S._interstitialCount||0) + 1;
+  // Keep the original five-question cadence. When every item is new the
+  // intro (or matching flow) must not swallow the scheduled break.
+  S._interstitialQ=null;
+  S._interstitialCount=(S._interstitialCount||0)+1;
+  if(S._interstitialCount>=5){
+    S._interstitialCount=0;
+    S._interstitialQ=q;
+    showInterstitialCard(q);
+    return;
+  }
+  _enterQuestion(q);
+}
 
+// Resume the exact queued question without incrementing the counter again.
+function _enterQuestion(q){
+  if(!q||q!==S.q||q!==S.queue[S.qi])return;
   // Show intro card for new words (first ever encounter)
   const wordId=q.wordId||null;
   const isNew=wordId&&Prog.status(S.lang,wordId)==='new';
   const alreadyIntro=wordId&&S.introSeen.has(S.lang+':'+wordId);
-  if(wordId)_rememberEnglishQuestion(q);
+  if(wordId)_rememberQuestion(q);
   if(isNew&&!alreadyIntro&&q.mode!=='matching'){
     if(wordId) S.introSeen.add(S.lang+':'+wordId);
     if(S.lang==='english_ielts')q._introduced=true;
@@ -406,52 +437,44 @@ function loadQ(preserveTTSUnlock=false){
     return; // question renders after "Got it" tap
   }
 
-  if(S.lang==='english_ielts'&&q.mode==='matching'){
+  if((q.ark||S.lang==='english_ielts')&&q.mode==='matching'){
     const newIds=q.wordIds.filter(id=>Prog.status(S.lang,id)==='new'&&!S.introSeen.has(S.lang+':'+id));
     if(newIds.length){
-      _showEnglishCardFlow(newIds,'new',()=>{_rememberEnglishQuestion(q);renderQ(q);refreshMatch();});
+      _showEnglishCardFlow(newIds,'new',()=>{_rememberQuestion(q);renderQ(q);refreshMatch();});
       return;
     }
-    _rememberEnglishQuestion(q);
-  }
-
-  if(S._interstitialCount >= 5 && q.mode !== 'matching'){
-    S._interstitialCount = 0;
-    showInterstitialCard(q);
-    return; // question renders after "Continue" tap
+    _rememberQuestion(q);
   }
 
   renderQ(q);
-  if(S.lang==='english_ielts'&&q.mode==='matching')refreshMatch();
-  if(q.tts){
-    // BUG-FIX (sentenceTiles double TTS): sentenceTiles shows the sentence as text,
-    // so auto-play is not needed — the wc-top 🔊 button is there for voluntary replay.
-    // Auto-playing AND having a tap button caused two TTS requests to collide (one from
-    // the timer, one from the user tapping the button within 300ms), producing a cut-off
-    // or doubled audio. Only auto-play for listening modes where audio IS the question.
-    const isListeningMode = q.mode==='listeningWord' || q.mode==='listeningSentence';
-    const isSentenceTiles = q.mode==='sentenceTiles';
-    // BUG-FIX (blank mode spoiler): for 'blank', q.tts is the FULL original sentence
-    // with the answer word still in it (sentenceDisplay is only the visual "___" —
-    // audio can't blank anything). Auto-playing it on load reads the answer straight
-    // out loud before the player has even tried, in every language. Most noticeable in
-    // English IELTS since the player already understands the words at full speed, but
-    // the leak exists everywhere blank mode exists. Excluded here exactly like
-    // sentenceTiles is above; the wc-top 🔊 button still lets the player replay it
-    // voluntarily (e.g. after answering).
-    const isBlank = q.mode==='blank';
-    if(isListeningMode){
-      // BUG-FIX (silent auto-play): fire synchronously, inside the same tap that
-      // triggered loadQ() (Next/Start/Got it). iOS Safari's native speechSynthesis
-      // fallback requires a LIVE user gesture — a setTimeout callback runs outside
-      // that window, so once Google fails and it drops to native voice, the
-      // scheduled auto-play went silent and only a manual 🔊 tap (a real gesture)
-      // could produce sound. Calling say() here keeps it inside the live gesture.
-      _sayLearning(Store.getById(S.lang,q.wordId),q.tts,LC[S.lang].ttsLang,0.85,false);
-    } else if(!isSentenceTiles && !isBlank){
-      _scheduleQueuedTTS(()=>_sayLearning(Store.getById(S.lang,q.wordId),q.tts,LC[S.lang].ttsLang,0.85),300);
-    }
-  }
+}
+
+// Use the authored audio sentence on entry, after an intro/tip and on
+// returning from Review. The blank only belongs to the written prompt.
+// IELTS is assessed separately. Its speaker stays available on demand.
+function _questionPrompt(q){
+  if(!q||q.mode.startsWith('listening')||['matching','reading'].includes(q.mode))return '';
+  if(!q.ark&&(q.mode==='blank'||q.mode==='sentenceTiles'))return '';
+  return q.tts||'';
+}
+function _autoQuestion(q){
+  const phrase=_questionPrompt(q);
+  if(!phrase||q._audioFallback)return;
+  const lang=S.lang;
+  _scheduleQueuedTTS(()=>{
+    if(S.lang!==lang||S.q!==q||S.phase!=='waiting'||S._introCard||S._interstitialQ||
+       S.activeTab!=='play'||S._viewingLessonMap)return;
+    _speakQuestion(q,phrase,.85);
+  },230);
+}
+function _speakQuestion(q,text,rate){
+  const lang=S.lang;
+  if(!text)return;
+  const ended=ok=>{
+    if(ok||S.lang!==lang||q!==S.q||S.activeTab!=='play'||S._introCard||S._interstitialQ||S._viewingLessonMap)return;
+    toast('Audio unavailable. Tap 🔊 to retry.',2500);
+  };
+  _sayLearning(Store.getById(lang,q.wordId),text,LC[lang].ttsLang,rate,false,ended);
 }
 
 function finishQuestion(ok,wordId){
@@ -464,7 +487,7 @@ function finishQuestion(ok,wordId){
   const realOk = ok && !hadWrong && !(S.lang==='english_ielts'&&S.q?._assisted);
   if(wordId){
     if(S.lang==='english_ielts')_recordEnglishSingle(S.q,ok&&!hadWrong);
-    else Prog.rec(S.lang,wordId,realOk);
+    else if(!S.q._graded){S.q._graded=true;Prog.rec(S.lang,wordId,realOk);}
   }
   // BUG FIX (score illusion): mirror realOk so the end-of-round % reflects actual
   // first-try accuracy, not "eventually got it right after many wrong taps".
@@ -481,9 +504,10 @@ function finishQuestion(ok,wordId){
 // click already tried (and failed) to play. Stopping TTS first clears the audio
 // session so the click tone has a clear moment to actually sound.
 function G_next(){
+  if(!S.q||S.phase!=='done'||S._introCard||S._cardFlow||S.q!==S.queue[S.qi])return;
   TTS.stop(); SFX.click(true); // skipBonus: next question's TTS.say() fires right after
   const q=S.q;
-  if(S.lang==='english_ielts'&&q?.mode==='matching'&&_showEnglishMatchReview(q,()=>{S.qi++;loadQ();}))return;
+  if((S.lang==='english_ielts'||q?.ark)&&q?.mode==='matching'&&_showEnglishMatchReview(q,()=>{S.qi++;loadQ();}))return;
   // A question the player answered wrong (or used a hint on) already recorded
   // that in Prog via finishQuestion() the moment they got it right — but nothing
   // ever showed the word's card again. Surface it here, once, right as they're
@@ -501,8 +525,9 @@ function G_next(){
   S.qi++; loadQ();
 }
 function G_hint(){
+  const q=S.q;if(!q||S._interstitialQ||S.phase==='done'||S._introCard||S._cardFlow)return;
+  if(q.mode.startsWith('listening')&&!q._heard)return;
   SFX.hint();
-  const q=S.q;if(!q||S.phase==='done')return;
   if(S.lang==='english_ielts')q._assisted=true;
   else if(q.wordId)q._hadWrong=true;
 
@@ -512,9 +537,9 @@ function G_hint(){
     const nextToken = answerTokens[S.st.placed.length];
     if(!nextToken)return;
     const bankBtns=qsa('.tile.bank');
-    const target=bankBtns.find(b=>{
+    const target=bankBtns.find((b,i)=>{
       const w=b.querySelector('.tile-word');
-      return w&&_stCleanTile(w.textContent.trim())===nextToken;
+      return w&&(q.ark?S.st.avail[i]:_stCleanTile(w.textContent.trim()))===nextToken;
     });
     if(target){
       target.classList.add('hint-glow-tile');
@@ -528,7 +553,7 @@ function G_hint(){
     const unmatched=q.pairs.filter(p=>!S.mt.hit.includes(p.id));
     if(!unmatched.length)return;
     const pair=unmatched[0|Math.random()*unmatched.length];
-    if(S.lang==='english_ielts'){
+    if(q.ark||S.lang==='english_ielts'){
       if(!q._matchHintIds)q._matchHintIds=[];
       if(!q._matchHintIds.includes(pair.id))q._matchHintIds.push(pair.id);
     }
@@ -581,6 +606,8 @@ function G_hint(){
 
 
 function G_skip(){
+  if(!S.q||S._interstitialQ||S._introCard||S._cardFlow||S.q!==S.queue[S.qi])return;
+  if(S.phase==='done'){G_next();return;}
   // Same fix as G_next() — see comment there.
   TTS.stop();
   SFX.click(true); // skipBonus: next question's TTS.say() fires right after
@@ -589,7 +616,6 @@ function G_skip(){
   if(S.lang==='english_ielts'){
     // Score an outcome once, retain solved pairs on retry, and never penalize an
     // unattempted skip. A retry is practice and cannot add mastery credit.
-    if(S.phase==='done'){G_next();return;}
     q._skipped=true;
     if(q.wordId){
       if(q._hadWrong)_recordEnglishSingle(q,false);
@@ -611,27 +637,21 @@ function G_skip(){
     return;
   }
 
-  // BUG-13 FIX: guard against infinite skip loop. If this question has been skipped
-  // as many times as there are remaining questions, everyone remaining is unanswerable —
-  // force advance past it rather than cycling forever.
-  q._skipCount=(q._skipCount||0)+1;
-  const remaining=S.queue.length-S.qi;
-  if(q._skipCount>=remaining){
-    toast('⚠️ Moving on — try enabling more question modes if this keeps happening.');
-    S.qi++;loadQ();return;
-  }
-
-  // BUG-FIX (tricky-card vanishes on Skip): capture this BEFORE the forced-wrong
-  // line just below can set it. `madeAMistake` is true only if the player actually
-  // got this question wrong at some point (a real MC tap, tile miss, etc.) — NOT
-  // just because they're skipping without ever having tried it. Only a genuine
-  // mistake earns the "Tricky Word" card; a cold skip (never attempted) doesn't.
-  const madeAMistake = q._hadWrong===true;
-
-  // Still mark as wrong for mastery tracking (affects SRS, not score)
-  if(q.wordId&&S.phase==='waiting'){
+  const madeAMistake=q._hadWrong===true;
+  if(q.wordId&&!q._graded){
     Prog.rec(S.lang,q.wordId,false);
+    q._graded=true;
     q._hadWrong=true;
+  }
+  q._skipCount=(q._skipCount||0)+1;
+  if(q._skipCount>=S.queue.length-S.qi){
+    S.score.no++;
+    S.qi++;
+    if(q.mode==='matching'&&_showEnglishMatchReview(q,()=>loadQ()))return;
+    if(madeAMistake&&q.wordId&&!q._reviewShown){
+      q._reviewShown=true;showIntroCard(q,'reviewSkip');return;
+    }
+    loadQ();return;
   }
 
   // Move current question to end of remaining queue
