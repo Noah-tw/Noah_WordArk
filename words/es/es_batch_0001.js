@@ -1,358 +1,103 @@
-// es_batch_0001.js — Spanish batch 1/1
-// 10 entries: es_0001 to es_0010
 window.VOCAB_DATA = window.VOCAB_DATA || {};
-window.VOCAB_DATA['spanish'] = window.VOCAB_DATA['spanish'] || [];
-
-window.VOCAB_DATA['spanish'].push(
-  {
-  "id": "es_0001",
-  "category": "Core Greetings",
-  "pos": "interjection",
-  "word": "hola",
-  "meaning": "hello",
-  "ipa": "ˈola",
-  "sentence1": "Hola.",
-  "sentence1_en": "Hello.",
-  "sentence1_hl": "<b>Hola</b>.",
-  "tip": "hola 是最常用的「你好」，適合一般與非正式場合；字首 h 不發音。",
-  "word_map": {
-    "Hola": "hello"
-  },
-  "forms": [
-    "hola",
-    "Hola",
-    "¡Hola!"
-  ],
-  "form_notes": {
-    "Hola": "sentence-initial capitalised form 句首大寫形式",
-    "¡Hola!": "greeting with Spanish exclamation marks 使用西班牙文驚嘆號的問候形式"
-  },
-  "lang": "spanish"
-},
-  {
-  "id": "es_0002",
-  "category": "Core Politeness",
-  "pos": "interjection / noun",
-  "word": "gracias",
-  "meaning": "thank you",
-  "ipa": "ˈɡɾasjas",
-  "sentence1": "Gracias.",
-  "sentence1_en": "Thank you.",
-  "sentence1_hl": "<b>Gracias</b>.",
-  "sentence2": "Gracias por tu ayuda.",
-  "sentence2_en": "Thank you for your help.",
-  "sentence3": "Gracias por esperar.",
-  "sentence3_en": "Thank you for waiting.",
-  "tip": "gracias 是「謝謝」；Gracias por 後接名詞或不定詞，表示「謝謝你……」。",
-  "word_map": {
-    "Gracias": "thank you"
-  },
-  "forms": [
-    "gracias",
-    "Gracias",
-    "muchas gracias",
-    "mil gracias"
-  ],
-  "form_notes": {
-    "Gracias": "sentence-initial capitalised form 句首大寫形式",
-    "muchas gracias": "thank you very much 非常感謝",
-    "mil gracias": "a thousand thanks 萬分感謝"
-  },
-  "lang": "spanish"
-},
-  {
-  "id": "es_0003",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "de nada",
-  "display_word": "de nada",
-  "meaning": "you are welcome",
-  "ipa": "de ˈnaða",
-  "is_phrase_construction": true,
-  "sentence1": "De nada.",
-  "sentence1_en": "You are welcome.",
-  "sentence1_hl": "<b>De nada</b>.",
-  "tip": "de nada 是回應道謝時最常見的固定說法，意思是「不客氣」。",
-  "word_map": {
-    "De nada": "you are welcome"
-  },
-  "forms": [
-    "de nada",
-    "De nada",
-    "no hay de qué",
-    "con gusto"
-  ],
-  "form_notes": {
-    "De nada": "sentence-initial form 句首形式",
-    "no hay de qué": "do not mention it 不用客氣",
-    "con gusto": "with pleasure 很樂意"
-  },
-  "alternate_tiles": [
-    [
-      "De nada."
-    ]
-  ],
-  "lang": "spanish"
-},
-  {
-  "id": "es_0004",
-  "category": "Core Politeness",
-  "pos": "phrase",
-  "word": "lo siento",
-  "display_word": "lo siento",
-  "meaning": "sorry",
-  "ipa": "lo ˈsjento",
-  "is_phrase_construction": true,
-  "sentence1": "Lo siento.",
-  "sentence1_en": "Sorry.",
-  "sentence1_hl": "<b>Lo siento</b>.",
-  "sentence2": "Lo siento, llego tarde.",
-  "sentence2_en": "I’m sorry I’m late.",
-  "sentence3": "Lo siento, cometí un error.",
-  "sentence3_en": "Sorry, I made a mistake.",
-  "tip": "lo siento 是常用的道歉語，表示「對不起／我很抱歉」；要加強語氣可說 lo siento mucho。",
-  "word_map": {
-    "Lo siento": "sorry"
-  },
-  "forms": [
-    "lo siento",
-    "Lo siento",
-    "lo siento mucho"
-  ],
-  "form_notes": {
-    "Lo siento": "sentence-initial form 句首形式",
-    "lo siento mucho": "I am very sorry 我非常抱歉"
-  },
-  "alternate_tiles": [
-    [
-      "Lo siento."
-    ],
-    [
-      "Lo siento,",
-      "llego",
-      "tarde."
-    ],
-    [
-      "Lo siento,",
-      "cometí",
-      "un",
-      "error."
-    ]
-  ],
-  "lang": "spanish"
-},
-  {
-  "id": "es_0005",
-  "category": "Core Politeness",
-  "pos": "verb / interjection",
-  "word": "disculpe",
-  "meaning": "excuse me",
-  "ipa": "disˈkulpe",
-  "sentence1": "Disculpe.",
-  "sentence1_en": "Excuse me.",
-  "sentence1_hl": "<b>Disculpe</b>.",
-  "sentence2": "Disculpe, ¿puedo hacer una pregunta?",
-  "sentence2_en": "Excuse me, can I ask a question?",
-  "sentence3": "Disculpe, ¿puedo pasar?",
-  "sentence3_en": "Excuse me, can I get through?",
-  "tip": "disculpe 是對 usted 使用的正式說法，可在提問、請人讓路或引起注意時表示「不好意思／請問」。",
-  "word_map": {
-    "Disculpe": "excuse me"
-  },
-  "forms": [
-    "disculpe",
-    "Disculpe",
-    "disculpa",
-    "disculpen"
-  ],
-  "form_notes": {
-    "disculpe": "formal singular usted command 正式單數命令式",
-    "disculpa": "informal singular tú command 非正式單數命令式",
-    "disculpen": "plural ustedes command 複數命令式"
-  },
-  "lang": "spanish"
-},
-  {
-  "id": "es_0006",
-  "category": "Core Greetings",
-  "pos": "interjection",
-  "word": "adiós",
-  "meaning": "goodbye",
-  "ipa": "aˈðjos",
-  "sentence1": "Adiós.",
-  "sentence1_en": "Goodbye.",
-  "sentence1_hl": "<b>Adiós</b>.",
-  "tip": "adiós 是「再見」；重音落在最後一音節，因此 í 上要保留重音符號。",
-  "word_map": {
-    "Adiós": "goodbye"
-  },
-  "forms": [
-    "adiós",
-    "Adiós",
-    "¡Adiós!",
-    "hasta luego"
-  ],
-  "form_notes": {
-    "Adiós": "sentence-initial capitalised form 句首大寫形式",
-    "¡Adiós!": "farewell with Spanish exclamation marks 使用西班牙文驚嘆號的道別形式",
-    "hasta luego": "see you later 待會見"
-  },
-  "lang": "spanish"
-},
-  {
-  "id": "es_0007",
-  "category": "Core Politeness",
-  "pos": "phrase",
-  "word": "por favor",
-  "display_word": "por favor",
-  "meaning": "please",
-  "ipa": "poɾ faˈβoɾ",
-  "is_phrase_construction": true,
-  "sentence1": "Espera un minuto, por favor.",
-  "sentence1_en": "Wait a minute, please.",
-  "sentence1_hl": "Espera un minuto, <b>por favor</b>.",
-  "sentence2": "¿Puedes sostener esto por mí, por favor?",
-  "sentence2_en": "Can you hold this for me, please?",
-  "sentence3": "Menos dulce, por favor.",
-  "sentence3_en": "Less sweet, please.",
-  "tip": "por favor 表示「請」，可放在請求的句首、句中或句尾；前後是否加逗號取決於句子位置。",
-  "word_map": {
-    "Espera": "wait",
-    "un minuto": "a minute",
-    "por favor": "please"
-  },
-  "forms": [
-    "por favor",
-    "Por favor",
-    "porfa"
-  ],
-  "form_notes": {
-    "Por favor": "sentence-initial capitalised form 句首大寫形式",
-    "porfa": "colloquial shortened form 口語縮短形式"
-  },
-  "alternate_tiles": [
-    [
-      "Espera",
-      "un minuto,",
-      "por favor."
-    ],
-    [
-      "¿Puedes",
-      "sostener",
-      "esto",
-      "por mí,",
-      "por favor?"
-    ],
-    [
-      "Menos",
-      "dulce,",
-      "por favor."
-    ]
-  ],
-  "lang": "spanish"
-},
-  {
-  "id": "es_0008",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "mucho gusto",
-  "display_word": "mucho gusto",
-  "meaning": "nice to meet you",
-  "ipa": "ˈmutʃo ˈɡusto",
-  "is_phrase_construction": true,
-  "sentence1": "Mucho gusto.",
-  "sentence1_en": "Nice to meet you.",
-  "sentence1_hl": "<b>Mucho gusto</b>.",
-  "tip": "mucho gusto 是初次見面時說的固定禮貌用語，意思是「很高興認識你」。",
-  "word_map": {
-    "Mucho gusto": "nice to meet you"
-  },
-  "forms": [
-    "mucho gusto",
-    "Mucho gusto",
-    "encantado",
-    "encantada"
-  ],
-  "form_notes": {
-    "Mucho gusto": "sentence-initial form 句首形式",
-    "encantado": "pleased to meet you, masculine speaker 男性說話者使用",
-    "encantada": "pleased to meet you, feminine speaker 女性說話者使用"
-  },
-  "alternate_tiles": [
-    [
-      "Mucho gusto."
-    ]
-  ],
-  "lang": "spanish"
-},
-  {
-  "id": "es_0009",
-  "category": "Core Phrases",
-  "pos": "phrase",
-  "word": "cómo estás",
-  "display_word": "cómo estás",
-  "meaning": "how are you?",
-  "ipa": "ˈkomo esˈtas",
-  "is_phrase_construction": true,
-  "sentence1": "¿Cómo estás?",
-  "sentence1_en": "How are you?",
-  "sentence1_hl": "¿<b>Cómo estás</b>?",
-  "tip": "¿Cómo estás? 是對熟悉的單一對象問「你好嗎？」；cómo 要加重音符號，正式單數改用 está。",
-  "word_map": {
-    "Cómo": "how",
-    "estás": "are you"
-  },
-  "forms": [
-    "¿Cómo estás?",
-    "¿Cómo está?",
-    "¿Cómo están?",
-    "¿Qué tal?"
-  ],
-  "form_notes": {
-    "¿Cómo estás?": "informal singular 非正式單數",
-    "¿Cómo está?": "formal singular 正式單數",
-    "¿Cómo están?": "plural 複數",
-    "¿Qué tal?": "how is it going? 最近如何？"
-  },
-  "alternate_tiles": [
-    [
-      "¿Cómo estás?"
-    ]
-  ],
-  "lang": "spanish"
-},
-  {
-  "id": "es_0010",
-  "category": "Core Function Words",
-  "pos": "adverb / interjection",
-  "word": "sí",
-  "meaning": "yes",
-  "ipa": "si",
-  "sentence1": "Sí.",
-  "sentence1_en": "Yes.",
-  "sentence1_hl": "<b>Sí</b>.",
-  "sentence2": "Sí, por favor.",
-  "sentence2_en": "Yes, please.",
-  "sentence3": "Sí, así es.",
-  "sentence3_en": "Yes, that’s right.",
-  "tip": "sí 表示肯定回答「是／對」，必須保留 í 上的重音符號；沒有重音的 si 表示「如果」。",
-  "word_map": {
-    "Sí": "yes"
-  },
-  "forms": [
-    "sí",
-    "Sí",
-    "sí, por favor",
-    "sí, así es"
-  ],
-  "form_notes": {
-    "sí": "yes 是／對",
-    "sí, por favor": "yes, please 是的，請",
-    "sí, así es": "yes, that is right 是的，沒錯"
-  },
-  "forbidden_distractors": [
-    "si"
-  ],
-  "lang": "spanish"
-}
+(window.VOCAB_DATA["spanish"] = window.VOCAB_DATA["spanish"] || []).push(
+{"id":"es_0001","category":"Core Greetings","word":"hola","lang":"spanish","meaning":"hello","zh":"見面打招呼","ark":{"kind":"fixed_formula","noSolo":false,"id":"0001","lesson":1,"index":1,"okDist":true,"avoid":["2429","2731"],"segments":[[[0,4]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"hola","modes":["definition","matching","spelling","listening"],"multi":false},"pos":"interjection","ipa":"ˈola","tip":"hola 是最常用的「你好」，適合一般與非正式場合；字首 h 不發音。","form_notes":{"Hola":"sentence-initial capitalised form 句首大寫形式","¡Hola!":"greeting with Spanish exclamation marks 使用西班牙文驚嘆號的問候形式"},"word_map":{"Hola":"hello"},"sentence1":"Hola.","sentence1_en":"Hello.","forms":["hola","Hola","¡Hola!"]},
+{"id":"es_0002","category":"Core Politeness","word":"gracias","lang":"spanish","meaning":"thank you","zh":"表達感謝","ark":{"kind":"word","noSolo":false,"id":"0002","lesson":1,"index":2,"okDist":true,"avoid":["0003","0007","2664","2666"],"segments":[[[0,7]],[[0,7]],[[0,7]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"gracias","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"interjection / noun","ipa":"ˈɡɾasjas","tip":"gracias 是「謝謝」；Gracias por 後接名詞或不定詞，表示「謝謝你……」。","form_notes":{"Gracias":"sentence-initial capitalised form 句首大寫形式","muchas gracias":"thank you very much 非常感謝","mil gracias":"a thousand thanks 萬分感謝"},"word_map":{"Gracias":"thank you"},"sentence1":"Gracias.","sentence1_en":"Thank you.","sentence2":"Gracias por tu ayuda.","sentence2_en":"Thank you for your help.","sentence3":"Gracias por esperar.","sentence3_en":"Thank you for waiting.","forms":["gracias","Gracias","muchas gracias","mil gracias"]},
+{"id":"es_0003","category":"Core Phrases","word":"de nada","lang":"spanish","meaning":"you are welcome","zh":"回應別人的感謝","ark":{"kind":"fixed_formula","noSolo":false,"id":"0003","lesson":1,"index":3,"okDist":true,"avoid":["0002","0007","0894","0895","0898","0899"],"segments":[[[0,7]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"de nada","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"de ˈnaða","tip":"de nada 是回應道謝時最常見的固定說法，意思是「不客氣」。","form_notes":{"De nada":"sentence-initial form 句首形式","no hay de qué":"do not mention it 不用客氣","con gusto":"with pleasure 很樂意"},"word_map":{"De nada":"you are welcome"},"sentence1":"De nada.","sentence1_en":"You are welcome.","forms":["de nada","De nada","no hay de qué","con gusto"]},
+{"id":"es_0004","category":"Core Politeness","word":"lo siento","lang":"spanish","meaning":"sorry","zh":"道歉","ark":{"kind":"phrase","noSolo":false,"id":"0004","lesson":1,"index":4,"okDist":true,"avoid":["0005","2667"],"segments":[[[0,9]],[[0,9]],[[0,9]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"lo siento","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"lo ˈsjento","tip":"lo siento 是常用的道歉語，表示「對不起／我很抱歉」；要加強語氣可說 lo siento mucho。","form_notes":{"Lo siento":"sentence-initial form 句首形式","lo siento mucho":"I am very sorry 我非常抱歉"},"word_map":{"Lo siento":"sorry"},"sentence1":"Lo siento.","sentence1_en":"Sorry.","sentence2":"Lo siento, llego tarde.","sentence2_en":"I’m sorry I’m late.","sentence3":"Lo siento, cometí un error.","sentence3_en":"Sorry, I made a mistake.","forms":["lo siento","Lo siento","lo siento mucho"]},
+{"id":"es_0005","category":"Core Politeness","word":"disculpe","lang":"spanish","meaning":"excuse me","zh":"禮貌引起注意、打斷或請人讓路","ark":{"kind":"word","noSolo":false,"id":"0005","lesson":1,"index":5,"okDist":true,"avoid":["0004"],"segments":[[[0,8]],[[0,8]],[[0,8]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"disculpe","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"verb / interjection","ipa":"disˈkulpe","tip":"disculpe 是對 usted 使用的正式說法，可在提問、請人讓路或引起注意時表示「不好意思／請問」。","form_notes":{"disculpe":"formal singular usted command 正式單數命令式","disculpa":"informal singular tú command 非正式單數命令式","disculpen":"plural ustedes command 複數命令式"},"word_map":{"Disculpe":"excuse me"},"sentence1":"Disculpe.","sentence1_en":"Excuse me.","sentence2":"Disculpe, ¿puedo hacer una pregunta?","sentence2_en":"Excuse me, can I ask a question?","sentence3":"Disculpe, ¿puedo pasar?","sentence3_en":"Excuse me, can I get through?","forms":["disculpe","Disculpe","disculpa","disculpen"]},
+{"id":"es_0006","category":"Core Greetings","word":"adiós","lang":"spanish","meaning":"goodbye","zh":"道別","ark":{"kind":"fixed_formula","noSolo":false,"id":"0006","lesson":1,"index":6,"okDist":true,"avoid":["2242"],"segments":[[[0,5]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"adiós","modes":["definition","matching","spelling","listening"],"multi":false},"pos":"interjection","ipa":"aˈðjos","tip":"adiós 是「再見」；重音落在最後一音節，因此 í 上要保留重音符號。","form_notes":{"Adiós":"sentence-initial capitalised form 句首大寫形式","¡Adiós!":"farewell with Spanish exclamation marks 使用西班牙文驚嘆號的道別形式","hasta luego":"see you later 待會見"},"word_map":{"Adiós":"goodbye"},"sentence1":"Adiós.","sentence1_en":"Goodbye.","forms":["adiós","Adiós","¡Adiós!","hasta luego"]},
+{"id":"es_0007","category":"Core Politeness","word":"por favor","lang":"spanish","meaning":"please","zh":"禮貌請求","ark":{"kind":"phrase","noSolo":false,"id":"0007","lesson":1,"index":7,"okDist":true,"avoid":["0002","0003"],"segments":[[[18,27]],[[30,39]],[[13,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"por favor","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"poɾ faˈβoɾ","tip":"por favor 表示「請」，可放在請求的句首、句中或句尾；前後是否加逗號取決於句子位置。","form_notes":{"Por favor":"sentence-initial capitalised form 句首大寫形式","porfa":"colloquial shortened form 口語縮短形式"},"word_map":{"Espera":"wait","un minuto":"a minute","por favor":"please"},"sentence1":"Espera un minuto, por favor.","sentence1_en":"Wait a minute, please.","sentence2":"¿Puedes sostener esto por mí, por favor?","sentence2_en":"Can you hold this for me, please?","sentence3":"Menos dulce, por favor.","sentence3_en":"Less sweet, please.","forms":["por favor","Por favor","porfa"]},
+{"id":"es_0008","category":"Core Phrases","word":"mucho gusto","lang":"spanish","meaning":"nice to meet you","zh":"初次見面的招呼","ark":{"kind":"fixed_formula","noSolo":false,"id":"0008","lesson":1,"index":8,"okDist":true,"avoid":[],"segments":[[[0,11]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"mucho gusto","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"ˈmutʃo ˈɡusto","tip":"mucho gusto 是初次見面時說的固定禮貌用語，意思是「很高興認識你」。","form_notes":{"Mucho gusto":"sentence-initial form 句首形式","encantado":"pleased to meet you, masculine speaker 男性說話者使用","encantada":"pleased to meet you, feminine speaker 女性說話者使用"},"word_map":{"Mucho gusto":"nice to meet you"},"sentence1":"Mucho gusto.","sentence1_en":"Nice to meet you.","forms":["mucho gusto","Mucho gusto","encantado","encantada"]},
+{"id":"es_0009","category":"Core Phrases","word":"cómo estás","lang":"spanish","meaning":"how are you?","zh":"問候對方近況","ark":{"kind":"fixed_formula","noSolo":false,"id":"0009","lesson":1,"index":9,"okDist":true,"avoid":[],"segments":[[[1,11]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"cómo estás","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"pos":"phrase","ipa":"ˈkomo esˈtas","tip":"¿Cómo estás? 是對熟悉的單一對象問「你好嗎？」；cómo 要加重音符號，正式單數改用 está。","form_notes":{"¿Cómo estás?":"informal singular 非正式單數","¿Cómo está?":"formal singular 正式單數","¿Cómo están?":"plural 複數","¿Qué tal?":"how is it going? 最近如何？"},"word_map":{"Cómo":"how","estás":"are you"},"sentence1":"¿Cómo estás?","sentence1_en":"How are you?","forms":["¿Cómo estás?","¿Cómo está?","¿Cómo están?","¿Qué tal?","Cómo estás"]},
+{"id":"es_0010","category":"Core Function Words","word":"sí","lang":"spanish","meaning":"yes","zh":"肯定回答","ark":{"kind":"word","noSolo":false,"id":"0010","lesson":1,"index":10,"okDist":true,"avoid":["0375"],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[2,3],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"sí","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"pos":"adverb / interjection","ipa":"si","tip":"sí 表示肯定回答「是／對」，必須保留 í 上的重音符號；沒有重音的 si 表示「如果」。","form_notes":{"sí":"yes 是／對","sí, por favor":"yes, please 是的，請","sí, así es":"yes, that is right 是的，沒錯"},"word_map":{"Sí":"yes"},"sentence1":"Sí.","sentence1_en":"Yes.","sentence2":"Sí, por favor.","sentence2_en":"Yes, please.","sentence3":"Sí, así es.","sentence3_en":"Yes, that’s right.","forms":["sí","Sí","sí, por favor","sí, así es"]},
+{"id":"es_0011","category":"核心","word":"no","lang":"spanish","meaning":"no","zh":"否定回答","ark":{"kind":"word","noSolo":false,"id":"0011","lesson":2,"index":1,"okDist":true,"avoid":["0031"],"segments":[[[0,2]],[[0,2]],[[0,2]]],"cloze":[2],"unique":[1,2,3],"related":[],"tiles":[2,3],"speak":"no","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"No.","sentence1_en":"No.","sentence2":"No, gracias.","sentence2_en":"No, thank you.","sentence3":"No, eso no es mío.","sentence3_en":"No, that’s not mine.","forms":["No"],"tip":"No, gracias. 可以婉拒。No, eso no es mío. 裡第一個 no 是回答，第二個 no 才否定 es。"},
+{"id":"es_0012","category":"核心","word":"bueno","lang":"spanish","meaning":"good","zh":"正面評價品質／適合程度","ark":{"kind":"word","noSolo":false,"id":"0012","lesson":2,"index":2,"okDist":true,"avoid":[],"segments":[[[11,16]],[[11,15]],[[16,21]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"bueno","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Esa es una buena idea.","sentence1_en":"That’s a good idea.","sentence2":"Este es un buen lugar para esperar.","sentence2_en":"This is a good place to wait.","sentence3":"¿La conexión es buena aquí?","sentence3_en":"Is the connection good here?","forms":["buena","buen"],"tip":"放在陽性單數名詞前，bueno 縮成 buen，例如 un buen lugar。陰性名詞前用 buena，如 una buena idea。"},
+{"id":"es_0013","category":"核心","word":"malo","lang":"spanish","meaning":"bad","zh":"負面評價","ark":{"kind":"word","noSolo":false,"id":"0013","lesson":2,"index":3,"okDist":true,"avoid":["2803"],"segments":[[[9,13]],[[11,14]],[[6,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"malo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Hice una mala elección.","sentence1_en":"I made a bad choice.","sentence2":"Este es un mal hábito.","sentence2_en":"This is a bad habit.","sentence3":"Tengo malas noticias.","sentence3_en":"I have bad news.","forms":["mala","mal","malas"],"tip":"陽性單數名詞前的 malo 縮成 mal，如 un mal hábito。說「壞消息」用複數 malas noticias。"},
+{"id":"es_0014","category":"核心","word":"yo","lang":"spanish","meaning":"I","zh":"第一人稱單數說話者","ark":{"kind":"word","noSolo":false,"id":"0014","lesson":2,"index":4,"okDist":true,"avoid":[],"segments":[[[14,16]],[[0,2]],[[0,2]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"yo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Puedo ayudar yo también?","sentence1_en":"Can I help too?","sentence2":"Yo llamé antes.","sentence2_en":"I called earlier.","sentence3":"Yo voy primero.","sentence3_en":"I’ll go first.","forms":["yo","Yo"],"tip":"動詞已能看出人稱。Voy primero. 就是「我先」。加上 yo 可以刻意說明先去的人是我。"},
+{"id":"es_0015","category":"核心","word":"tú","lang":"spanish","meaning":"you","zh":"第二人稱單數受話者","ark":{"kind":"word","noSolo":false,"id":"0015","lesson":2,"index":5,"okDist":true,"avoid":["0018"],"segments":[[[12,14]],[[0,2]],[[0,2]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"tú","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"¿Qué harías tú?","sentence1_en":"What would you do?","sentence2":"Tú puedes hacerlo.","sentence2_en":"You can do it.","sentence3":"Tú tenías razón.","sentence3_en":"You were right.","forms":["tú","Tú"],"tip":"表示「你」的 tú 有重音符號，tu 是「你的」。¿Qué harías tú? 把 tú 放在後面，特別問對方的想法。"},
+{"id":"es_0016","category":"基礎問候1","word":"cómo te llamas","lang":"spanish","meaning":"what is your name","zh":"詢問姓名","ark":{"kind":"fixed_formula","noSolo":false,"id":"0016","lesson":2,"index":6,"okDist":true,"avoid":[],"segments":[[[1,15]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"cómo te llamas","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"¿Cómo te llamas?","sentence1_en":"What is your name?","forms":["Cómo te llamas"],"tip":"¿Cómo te llamas? 的 te 指「你自己」。回答用 Me llamo …，te 和 llamas 要一起換。"},
+{"id":"es_0017","category":"基礎問候1","word":"mi","lang":"spanish","meaning":"my","zh":"說話者的所有關係","ark":{"kind":"word","noSolo":false,"id":"0017","lesson":2,"index":7,"okDist":true,"avoid":[],"segments":[[[11,13]],[[0,2]],[[13,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mi","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Has visto mi mochila?","sentence1_en":"Have you seen my backpack?","sentence2":"Mi teléfono no funciona.","sentence2_en":"My phone is not working.","sentence3":"No encuentro mi billetera.","sentence3_en":"My wallet is missing.","forms":["mi","Mi"],"tip":"mi mochila 是「我的背包」，複數說 mis mochilas。mi 沒有重音，mí 常跟在介系詞後。"},
+{"id":"es_0018","category":"基礎問候1","word":"tu","lang":"spanish","meaning":"your","zh":"對方的所有／關聯","ark":{"kind":"word","noSolo":false,"id":"0018","lesson":2,"index":8,"okDist":true,"avoid":["0015"],"segments":[[[9,11]],[[19,21]],[[18,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"tu","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"¿Esta es tu bolsa o la mía?","sentence1_en":"Is this your bag or mine?","sentence2":"Pensé que este era tu asiento.","sentence2_en":"I thought this was your seat.","sentence3":"Me gustaría saber tu opinión sobre esto.","sentence3_en":"I’d like your opinion on this.","forms":["tu"],"tip":"tu opinión 是「你的意見」。tu 不加重音，後面換複數時用 tus，如 tus opiniones。"},
+{"id":"es_0019","category":"基礎問候1","word":"nombre","lang":"spanish","meaning":"name","zh":"人的姓名","ark":{"kind":"word","noSolo":false,"id":"0019","lesson":2,"index":9,"okDist":true,"avoid":["0022"],"segments":[[[17,23]],[[20,26]],[[26,33]]],"cloze":[1,2,3],"unique":[1,3],"related":[],"tiles":[1,2,3],"speak":"nombre","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Puedes decir tu nombre otra vez?","sentence1_en":"Can you say your name again?","sentence2":"¿Cómo se escribe tu nombre?","sentence2_en":"How do you spell your name?","sentence3":"No se me da bien recordar nombres.","sentence3_en":"I’m not good at remembering names.","forms":["nombre","nombres"],"tip":"tu nombre 是「你的名字」。問名字怎麼寫說 ¿Cómo se escribe tu nombre?填表時 apellido 指姓氏。"},
+{"id":"es_0020","category":"基礎問候1","word":"cuántos años tienes","lang":"spanish","meaning":"how old are you","zh":"詢問年齡","ark":{"kind":"fixed_formula","noSolo":false,"id":"0020","lesson":2,"index":10,"okDist":true,"avoid":[],"segments":[[[1,20]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"cuántos años tienes","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"¿Cuántos años tienes?","sentence1_en":"How old are you?","forms":["Cuántos años tienes"],"tip":"問年齡用 tener。¿Cuántos años tienes? 裡 cuántos 跟陽性複數 años 一致，回答以 Tengo 開頭。"},
+{"id":"es_0021","category":"基礎問候1","word":"tengo 10 años","lang":"spanish","meaning":"I'm 10 years old","zh":"表達自己的年齡","ark":{"kind":"fixed_formula","noSolo":false,"id":"0021","lesson":3,"index":1,"okDist":true,"avoid":[],"segments":[[[0,13]]],"cloze":[],"unique":[1],"related":[],"tiles":[1],"speak":"tengo 10 años","modes":["definition","matching","spelling","sentenceTiles","listening"],"multi":false},"sentence1":"Tengo 10 años.","sentence1_en":"I’m 10 years old.","forms":["Tengo 10 años"],"tip":"Tengo diez años. 的 tengo 是 tener 的第一人稱。año 裡的 ñ 要保留，讀音和 n 不同。"},
+{"id":"es_0022","category":"基礎問候1","word":"cómo","lang":"spanish","meaning":"how","zh":"詢問表達／發音／拼寫的方式","ark":{"kind":"word","noSolo":false,"id":"0022","lesson":3,"index":2,"okDist":true,"avoid":["0019"],"segments":[[[1,5]],[[1,5]],[[1,5]]],"cloze":[1,2,3],"unique":[1,2],"related":[],"tiles":[1,2,3],"speak":"cómo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Cómo se dice esto?","sentence1_en":"How do I say this?","sentence2":"¿Cómo se pronuncia esta palabra?","sentence2_en":"How do I pronounce this word?","sentence3":"¿Cómo se escribe tu nombre?","sentence3_en":"How do I spell your name?","forms":["Cómo"],"tip":"¿Cómo se dice esto? 問說法。疑問詞 cómo 要標重音，como 可以用來表示「像」。"},
+{"id":"es_0023","category":"基礎問候1","word":"y","lang":"spanish","meaning":"and","zh":"連接並列名詞的和","ark":{"kind":"word","noSolo":false,"id":"0023","lesson":3,"index":3,"okDist":true,"avoid":[],"segments":[[[14,15]],[[12,13]],[[10,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"y","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Necesito agua y comida.","sentence1_en":"I need water and food.","sentence2":"Mi teléfono y mi billetera han desaparecido.","sentence2_en":"My phone and wallet are missing.","sentence3":"La puerta y la ventana están abiertas.","sentence3_en":"The door and window are open.","forms":["y"],"tip":"agua y comida 用 y 並列兩項。下一個詞開頭是單純的 i 音時常改成 e，如 madre e hija。"},
+{"id":"es_0024","category":"基礎問候1","word":"o","lang":"spanish","meaning":"or","zh":"選擇問句的或","ark":{"kind":"word","noSolo":false,"id":"0024","lesson":3,"index":4,"okDist":true,"avoid":[],"segments":[[[10,11]],[[14,15]],[[24,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"o","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Efectivo o tarjeta?","sentence1_en":"Cash or card?","sentence2":"¿Quieres agua o té?","sentence2_en":"Do you want water or tea?","sentence3":"¿Debo ir a la izquierda o a la derecha?","sentence3_en":"Should I go left or right?","forms":["o"],"tip":"問付款方式可說 ¿Efectivo o tarjeta?下一個詞以 o 音開頭時，o 改用 u，如 siete u ocho。"},
+{"id":"es_0025","category":"基礎問候1","word":"señor","lang":"spanish","meaning":"sir","zh":"禮貌稱呼成年男性","ark":{"kind":"address","noSolo":false,"id":"0025","lesson":3,"index":5,"okDist":true,"avoid":[],"segments":[[[1,6]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"señor","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"¡Señor!","sentence1_en":"Sir!","forms":["Señor"],"tip":"要叫住一位男士可以說 ¡Señor!跟姓氏連用時說 señor García，ñ 讀成一個音。"},
+{"id":"es_0026","category":"基礎問候1","word":"señora","lang":"spanish","meaning":"ma’am","zh":"禮貌稱呼成年女性","ark":{"kind":"address","noSolo":false,"id":"0026","lesson":3,"index":6,"okDist":true,"avoid":[],"segments":[[[1,7]]],"cloze":[],"unique":[1],"related":[],"tiles":[],"speak":"señora","modes":["definition","matching","spelling","listening"],"multi":false},"sentence1":"¡Señora!","sentence1_en":"Ma’am!","forms":["Señora"],"tip":"señora 可以單獨稱呼對方，也可以放在姓氏前，如 señora García。"},
+{"id":"es_0027","category":"核心動詞","word":"querer","lang":"spanish","meaning":"want","zh":"想要物品","ark":{"kind":"word","noSolo":false,"id":"0027","lesson":3,"index":7,"okDist":true,"avoid":["0311"],"segments":[[[6,13]],[[0,6]],[[1,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"querer","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"¿Cuál quieres?","sentence1_en":"Which one do you want?","sentence2":"Quiero el más pequeño.","sentence2_en":"I want the smaller one.","sentence3":"¿Quieres este también?","sentence3_en":"Do you want this one too?","forms":["quieres","Quiero","Quieres"],"tip":"quiero 是「我想要」，quieres 是「你想要」。兩者都把 querer 裡的 e 變成 ie。"},
+{"id":"es_0028","category":"核心動詞","word":"necesitar","lang":"spanish","meaning":"need","zh":"需要某物／協助","ark":{"kind":"word","noSolo":false,"id":"0028","lesson":3,"index":8,"okDist":true,"avoid":["1759"],"segments":[[[0,8]],[[0,8]],[[0,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"necesitar","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Necesito más tiempo.","sentence1_en":"I need more time.","sentence2":"Necesito un poco de café para mantenerme despierto.","sentence2_en":"I need some coffee to stay awake.","sentence3":"Necesitamos una llave para abrir esto.","sentence3_en":"We need a key to open this.","forms":["Necesito","Necesitamos"],"tip":"necesitar 直接接受詞。Necesito más tiempo. 的 -o 已經表示「我」，不必再加 yo。"},
+{"id":"es_0029","category":"核心動詞","word":"pensar","lang":"spanish","meaning":"think","zh":"思考／考慮","ark":{"kind":"word","noSolo":false,"id":"0029","lesson":3,"index":9,"okDist":true,"avoid":["2354","2654"],"segments":[[[21,27]],[[7,13]],[[14,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pensar","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Necesito tiempo para pensar.","sentence1_en":"I need time to think.","sentence2":"Déjame pensar un minuto.","sentence2_en":"Let me think for a minute.","sentence3":"Todavía estoy pensando.","sentence3_en":"I’m still thinking.","forms":["pensar","pensando"],"tip":"「想一想」可以單說 pensar。要指出思考的對象時，常用 pensar en 加人或事。"},
+{"id":"es_0030","category":"核心問句詞","word":"poder","lang":"spanish","meaning":"can","zh":"詢問許可的可以","ark":{"kind":"word","noSolo":false,"id":"0030","lesson":3,"index":10,"okDist":true,"avoid":["0531","0532","0559","1830"],"segments":[[[1,6]],[[1,6]],[[1,6]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"poder","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Puedo dejar esto aquí?","sentence1_en":"Can I leave this here?","sentence2":"¿Puedo usar esta mesa?","sentence2_en":"Can I use this table?","sentence3":"¿Puedo esperar adentro?","sentence3_en":"Can I wait inside?","forms":["Puedo"],"tip":"¿Puedo …? 問自己可不可以做某事。後面接原形，如 ¿Puedo entrar?「我能進來嗎？」。","sense":"permission"},
+{"id":"es_0031","category":"核心問句詞","word":"no","lang":"spanish","meaning":"not","zh":"用否定糾正物主、方向或地點的判斷","ark":{"kind":"word","noSolo":false,"id":"0031","lesson":4,"index":1,"okDist":true,"avoid":["0011"],"segments":[[[5,7]],[[4,6]],[[20,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"no","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Esto no es mío.","sentence1_en":"This is not mine.","sentence2":"Esa no es la dirección correcta.","sentence2_en":"That’s not the right direction.","sentence3":"La estación de tren no está allí.","sentence3_en":"The train station is not there.","forms":["no"],"tip":"把 no 放在變位動詞前。no es mío 是「不是我的」，這裡的 no 不能移到 es 後面。"},
+{"id":"es_0032","category":"基礎動作1","word":"comer","lang":"spanish","meaning":"eat","zh":"吃東西","ark":{"kind":"word","noSolo":false,"id":"0032","lesson":4,"index":2,"okDist":true,"avoid":[],"segments":[[[9,14]],[[7,12]],[[5,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"comer","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Necesito comer algo.","sentence1_en":"I need to eat something.","sentence2":"¿Puedo comer esto?","sentence2_en":"Can I eat this?","sentence3":"¿Qué comiste para el almuerzo?","sentence3_en":"What did you eat for lunch?","forms":["comer","comiste"],"tip":"comiste 是「你吃了」，指已完成的過去動作。平常問對方吃什麼用 comes。"},
+{"id":"es_0033","category":"基礎動作1","word":"beber","lang":"spanish","meaning":"drink","zh":"喝飲料","ark":{"kind":"word","noSolo":false,"id":"0033","lesson":4,"index":3,"okDist":true,"avoid":["1809"],"segments":[[[9,14]],[[12,17]],[[3,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"beber","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"No puedo beber esto. Está demasiado caliente.","sentence1_en":"I can’t drink this. It’s too hot.","sentence2":"¿Qué sueles beber?","sentence2_en":"What do you usually drink?","sentence3":"No bebo café por la noche.","sentence3_en":"I don’t drink coffee at night.","forms":["beber","bebo"],"tip":"No puedo beber 是「我沒辦法喝」，puedo 後面用原形。直接說「我喝」則用 bebo。"},
+{"id":"es_0034","category":"基礎動作1","word":"hacer pipí","lang":"spanish","meaning":"pee","zh":"小便","ark":{"kind":"phrase","noSolo":false,"id":"0034","lesson":4,"index":4,"okDist":true,"avoid":["0035","0867","0868"],"segments":[[[10,20]],[[1,13]],[[9,18]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"hacer pipí","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tengo que hacer pipí.","sentence1_en":"I need to pee.","sentence2":"¿Hiciste pipí antes de acostarte?","sentence2_en":"Did you pee before bed?","sentence3":"El perro hizo pipí en el suelo.","sentence3_en":"The dog peed on the floor.","forms":["hacer pipí","Hiciste pipí","hizo pipí"],"tip":"hacer pipí 常用於家人或孩子間。pipí 的重音在最後一節，場合正式時可以改說 ir al baño。","sense":"verb"},
+{"id":"es_0035","category":"基礎動作1","word":"hacer popó","lang":"spanish","meaning":"poop","zh":"大便","ark":{"kind":"phrase","noSolo":false,"id":"0035","lesson":4,"index":5,"okDist":true,"avoid":["0034","0867","0868"],"segments":[[[10,20]],[[12,21]],[[1,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"hacer popó","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tengo que hacer popó.","sentence1_en":"I need to poop.","sentence2":"¿El bebé ya hizo popó?","sentence2_en":"Has the baby pooped yet?","sentence3":"¿Hiciste popó en la escuela hoy?","sentence3_en":"Did you poop at school today?","forms":["hacer popó","hizo popó","Hiciste popó"],"tip":"hacer popó 多見於拉美家庭口語。popó 要標重音，變位時只改 hacer。","sense":"verb"},
+{"id":"es_0036","category":"基礎動作1","word":"dormir","lang":"spanish","meaning":"sleep","zh":"睡眠","ark":{"kind":"word","noSolo":false,"id":"0036","lesson":4,"index":6,"okDist":true,"avoid":["2075","2099"],"segments":[[[1,9]],[[8,14]],[[0,5]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dormir","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Dormiste bien?","sentence1_en":"Did you sleep well?","sentence2":"No pude dormir anoche.","sentence2_en":"I couldn’t sleep last night.","sentence3":"Dormí en el sofá.","sentence3_en":"I slept on the sofa.","forms":["Dormiste","dormir","Dormí"],"tip":"dormir 在 duermo、duermes 裡的 o 變成 ue，nosotros dormimos 則保留 o。"},
+{"id":"es_0037","category":"基礎名詞1","word":"agua","lang":"spanish","meaning":"water","zh":"水（液體）","ark":{"kind":"word","noSolo":false,"id":"0037","lesson":4,"index":7,"okDist":true,"avoid":["1914","2735","2781"],"segments":[[[25,29]],[[6,10]],[[4,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"agua","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Me puede dar un poco de agua?","sentence1_en":"Can I have some water?","sentence2":"¿Esta agua es potable?","sentence2_en":"Is this water safe to drink?","sentence3":"Hay agua en el suelo.","sentence3_en":"There is water on the floor.","forms":["agua"],"tip":"agua 是陰性，但單數用 el agua，因為開頭的 a 重讀。形容詞仍用陰性，如 agua fría。"},
+{"id":"es_0038","category":"基礎名詞1","word":"caliente","lang":"spanish","meaning":"hot","zh":"物體／液體燙熱","ark":{"kind":"word","noSolo":false,"id":"0038","lesson":4,"index":8,"okDist":true,"avoid":["0039","0815","0817"],"segments":[[[23,31]],[[35,43]],[[26,34]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"caliente","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"La sartén todavía está caliente.","sentence1_en":"The pan is still hot.","sentence2":"El agua de la ducha está demasiado caliente.","sentence2_en":"The shower water is too hot.","sentence3":"Ten cuidado. La taza está caliente.","sentence3_en":"Be careful. The cup is hot.","forms":["caliente"],"tip":"飲料很熱可以說 está caliente。自己覺得熱用 Tengo calor.，要換成名詞 calor。"},
+{"id":"es_0039","category":"基礎名詞1","word":"frío","lang":"spanish","meaning":"cold","zh":"飲食或接觸時，東西的溫度低、摸起來或吃起來冷","ark":{"kind":"word","noSolo":false,"id":"0039","lesson":4,"index":9,"okDist":true,"avoid":["0038","0301","0815","0817","1103"],"segments":[[[24,28]],[[40,44]],[[26,30]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"frío","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Me das un poco de agua fría?","sentence1_en":"Could I have some cold water?","sentence2":"Ponte los calcetines, que el suelo está frío.","sentence2_en":"Put some socks on. The floor’s cold.","sentence3":"Espera, esto todavía está frío por dentro.","sentence3_en":"Wait, this is still cold in the middle.","forms":["fría","frío"],"tip":"frío 隨名詞搭配，如 café frío、agua fría。說自己冷用 Tengo frío.","sense":"temperature"},
+{"id":"es_0040","category":"基礎名詞1","word":"café","lang":"spanish","meaning":"coffee","zh":"咖啡","ark":{"kind":"word","noSolo":false,"id":"0040","lesson":4,"index":10,"okDist":true,"avoid":[],"segments":[[[3,7]],[[9,13]],[[8,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"café","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"El café está demasiado amargo.","sentence1_en":"The coffee is too bitter.","sentence2":"¿Quieres café?","sentence2_en":"Would you like some coffee?","sentence3":"Derramé café sobre mi camisa.","sentence3_en":"I spilled coffee on my shirt.","forms":["café"],"tip":"café 的重音在最後一節。un café 是一杯，dos cafés 是兩杯，變成複數仍保留重音符號。"},
+{"id":"es_0041","category":"基礎名詞1","word":"té","lang":"spanish","meaning":"tea","zh":"茶","ark":{"kind":"word","noSolo":false,"id":"0041","lesson":5,"index":1,"okDist":true,"avoid":["0709"],"segments":[[[3,5]],[[8,10]],[[14,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"té","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"El té está caliente.","sentence1_en":"The tea is hot.","sentence2":"Preparé té para todos.","sentence2_en":"I made some tea for everyone.","sentence3":"Todavía queda té en la tetera.","sentence3_en":"There’s still some tea in the pot.","forms":["té"],"tip":"飲料「茶」寫 té，要加重音。沒有重音的 te 常表示「你」，例如 ¿Te gusta el té?"},
+{"id":"es_0042","category":"基礎名詞1","word":"esto","lang":"spanish","meaning":"this","zh":"指稱眼前／近處事物的這個","ark":{"kind":"word","noSolo":false,"id":"0042","lesson":5,"index":2,"okDist":true,"avoid":[],"segments":[[[14,18]],[[9,13]],[[15,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"esto","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Puedo probar esto?","sentence1_en":"Can I try this one?","sentence2":"Me llevo esto.","sentence2_en":"I’ll take this one.","sentence3":"¿Qué significa esto?","sentence3_en":"What does this mean?","forms":["esto"],"tip":"手指著還叫不出名字的東西可以說 esto。說出物品名稱就要換成 este 或 esta，例如 este libro。"},
+{"id":"es_0043","category":"基礎名詞1","word":"ese","lang":"spanish","meaning":"that","zh":"修飾名詞的那個","ark":{"kind":"word","noSolo":false,"id":"0043","lesson":5,"index":3,"okDist":true,"avoid":[],"segments":[[[1,4]],[[0,3]],[[1,4]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ese","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Ese boleto es tuyo?","sentence1_en":"Is that ticket yours?","sentence2":"Ese teléfono es mío.","sentence2_en":"That phone is mine.","sentence3":"¿Ese edificio es seguro?","sentence3_en":"Is that building safe?","forms":["Ese"],"tip":"ese 放在陽性單數名詞前。陰性換成 esa，例如 ese libro、esa mesa。"},
+{"id":"es_0044","category":"基礎名詞1","word":"estos","lang":"spanish","meaning":"these","zh":"指說話者這邊的多個東西","ark":{"kind":"word","noSolo":false,"id":"0044","lesson":5,"index":4,"okDist":true,"avoid":[],"segments":[[[0,5]],[[21,26]],[[9,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"estos","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Estos dos pares de zapatos son míos.","sentence1_en":"These two pairs of shoes are both mine.","sentence2":"¿Están limpias todas estas tazas?","sentence2_en":"Are all these cups clean?","sentence3":"Necesito estas dos bolsas.","sentence3_en":"I need both of these bags.","forms":["Estos","estas"],"tip":"estos 和 estas 都是複數。比較 estos zapatos 和 estas llaves，結尾跟著名詞的性別換。"},
+{"id":"es_0045","category":"基礎名詞1","word":"esos","lang":"spanish","meaning":"those","zh":"指不在說話者身邊的多個東西","ark":{"kind":"word","noSolo":false,"id":"0045","lesson":5,"index":5,"okDist":true,"avoid":[],"segments":[[[14,18]],[[10,14]],[[22,26]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"esos","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Están libres esos dos asientos?","sentence1_en":"Are both of those seats free?","sentence2":"¿Me pasas esas toallas?","sentence2_en":"Could you pass me those towels?","sentence3":"No alcanzo ninguna de esas cajas.","sentence3_en":"I can’t reach any of those boxes.","forms":["esos","esas"],"tip":"esos 配陽性複數，esas 配陰性複數。對照近處的 estos 和 estas。"},
+{"id":"es_0046","category":"基礎名詞1","word":"un","lang":"spanish","meaning":"one","zh":"數量一","ark":{"kind":"word","noSolo":false,"id":"0046","lesson":5,"index":6,"okDist":true,"avoid":[],"segments":[[[14,16]],[[9,12]],[[9,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"un","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Solo necesito un boleto.","sentence1_en":"I only need one ticket.","sentence2":"Solo hay una cama en esta habitación.","sentence2_en":"There’s only one bed in this room.","sentence3":"Probemos una vez más.","sentence3_en":"Let’s try one more time.","forms":["un","una"],"tip":"單獨數數說 uno。放到名詞前要看性別，例如 un café、una taza。"},
+{"id":"es_0047","category":"基礎名詞1","word":"dos","lang":"spanish","meaning":"two","zh":"數量二","ark":{"kind":"word","noSolo":false,"id":"0047","lesson":5,"index":7,"okDist":true,"avoid":[],"segments":[[[13,16]],[[6,9]],[[12,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dos","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Puedo pedir dos cafés?","sentence1_en":"Can I get two coffees?","sentence2":"Llevo dos horas esperando.","sentence2_en":"I’ve been waiting for two hours.","sentence3":"Necesitamos dos sillas más.","sentence3_en":"We need two more chairs.","forms":["dos"],"tip":"二十幾要連寫，22 是 veintidós。三十幾則用 y 分開，32 是 treinta y dos。"},
+{"id":"es_0048","category":"基礎名詞1","word":"tres","lang":"spanish","meaning":"three","zh":"數量三","ark":{"kind":"word","noSolo":false,"id":"0048","lesson":5,"index":8,"okDist":true,"avoid":[],"segments":[[[16,20]],[[6,10]],[[18,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"tres","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"El tren sale en tres minutos.","sentence1_en":"The train leaves in three minutes.","sentence2":"Tengo tres llamadas perdidas.","sentence2_en":"I have three missed calls.","sentence3":"Nos quedamos allí tres noches.","sentence3_en":"We stayed there for three nights.","forms":["tres"],"tip":"二十幾要連寫，23 是 veintitrés。三十幾則用 y 分開，33 是 treinta y tres。"},
+{"id":"es_0049","category":"基礎名詞1","word":"eso","lang":"spanish","meaning":"it","zh":"回指／指認談論中的物品","ark":{"kind":"word","noSolo":false,"id":"0049","lesson":5,"index":9,"okDist":true,"avoid":["2788"],"segments":[[[8,11]],[[1,4]],[[1,4]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"eso","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Qué es eso?","sentence1_en":"What is it?","sentence2":"¿Eso es tuyo?","sentence2_en":"Is it yours?","sentence3":"¿Eso está roto?","sentence3_en":"Is it broken?","forms":["eso","Eso"],"tip":"你們已經在談同一樣東西，接下來用 eso 指回它，就不用再說一次物品名稱。"},
+{"id":"es_0050","category":"基礎名詞1","word":"huevo","lang":"spanish","meaning":"egg","zh":"食用雞蛋","ark":{"kind":"word","noSolo":false,"id":"0050","lesson":5,"index":10,"okDist":true,"avoid":[],"segments":[[[34,40]],[[3,8]],[[14,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"huevo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Cuánto tiempo hay que hervir los huevos?","sentence1_en":"How long should I boil the eggs?","sentence2":"El huevo todavía está crudo.","sentence2_en":"The egg is still raw.","sentence3":"Se me cayó un huevo al suelo.","sentence3_en":"I dropped an egg on the floor.","forms":["huevos","huevo"],"tip":"一顆蛋是 un huevo，幾顆是 unos huevos。h 不發音，hue- 開頭要連起來讀。"},
+{"id":"es_0051","category":"基礎名詞1","word":"pan","lang":"spanish","meaning":"bread","zh":"麵包","ark":{"kind":"word","noSolo":false,"id":"0051","lesson":6,"index":1,"okDist":true,"avoid":["1821","2604"],"segments":[[[3,6]],[[18,21]],[[7,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pan","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"El pan está duro.","sentence1_en":"The bread is hard.","sentence2":"¿Puedes cortar el pan?","sentence2_en":"Can you cut the bread?","sentence3":"Compré pan esta mañana.","sentence3_en":"I bought some bread this morning.","forms":["pan"],"tip":"el pan 是麵包。El pan está duro. 說這塊麵包現在變硬了，這裡用 estar。"},
+{"id":"es_0052","category":"基礎名詞1","word":"leche","lang":"spanish","meaning":"milk","zh":"牛奶","ark":{"kind":"word","noSolo":false,"id":"0052","lesson":6,"index":2,"okDist":true,"avoid":["2603"],"segments":[[[28,33]],[[9,14]],[[24,29]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"leche","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Puedes servirme un poco de leche?","sentence1_en":"Can you pour me some milk?","sentence2":"¿Quieres leche en tu café?","sentence2_en":"Do you want milk in your coffee?","sentence3":"Tenemos que comprar más leche.","sentence3_en":"We need to buy more milk.","forms":["leche"],"tip":"la leche 是陰性。說一點牛奶用 un poco de leche，數量後用 de，這裡不用加 la。"},
+{"id":"es_0053","category":"基礎名詞1","word":"cuatro","lang":"spanish","meaning":"four","zh":"數量四","ark":{"kind":"word","noSolo":false,"id":"0053","lesson":6,"index":3,"okDist":true,"avoid":[],"segments":[[[10,16]],[[20,26]],[[26,32]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cuatro","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Nos trae cuatro platos pequeños, por favor?","sentence1_en":"Could we have four small plates?","sentence2":"Nuestro perro tiene cuatro años.","sentence2_en":"Our dog is four years old.","sentence3":"De aquí a la estación hay cuatro kilómetros.","sentence3_en":"It’s four kilometers from here to the station.","forms":["cuatro"],"tip":"二十幾要連寫，24 是 veinticuatro。三十幾則用 y 分開，34 是 treinta y cuatro。"},
+{"id":"es_0054","category":"基礎名詞1","word":"cinco","lang":"spanish","meaning":"five","zh":"數量五","ark":{"kind":"word","noSolo":false,"id":"0054","lesson":6,"index":4,"okDist":true,"avoid":[],"segments":[[[14,19]],[[21,26]],[[6,11]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cinco","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Puedes darme cinco minutos?","sentence1_en":"Can you give me five minutes?","sentence2":"El autobús pasa cada cinco minutos.","sentence2_en":"The bus comes every five minutes.","sentence3":"Pagué cinco dólares por esto.","sentence3_en":"I paid five dollars for this.","forms":["cinco"],"tip":"二十幾要連寫，25 是 veinticinco。三十幾則用 y 分開，35 是 treinta y cinco。"},
+{"id":"es_0055","category":"基礎名詞1","word":"seis","lang":"spanish","meaning":"six","zh":"數量六","ark":{"kind":"word","noSolo":false,"id":"0055","lesson":6,"index":5,"okDist":true,"avoid":[],"segments":[[[19,23]],[[4,8]],[[9,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"seis","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Me despierto a las seis.","sentence1_en":"I wake up at six.","sentence2":"Hay seis personas en la fila.","sentence2_en":"There are six people in line.","sentence3":"¿Cabemos seis en esta mesa?","sentence3_en":"Can we fit six people at this table?","forms":["seis"],"tip":"二十幾要連寫，26 是 veintiséis。三十幾則用 y 分開，36 是 treinta y seis。"},
+{"id":"es_0056","category":"基礎名詞1","word":"cama","lang":"spanish","meaning":"bed","zh":"睡床","ark":{"kind":"word","noSolo":false,"id":"0056","lesson":6,"index":6,"okDist":true,"avoid":[],"segments":[[[20,24]],[[23,27]],[[20,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cama","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Todavía estoy en la cama.","sentence1_en":"I’m still in bed.","sentence2":"Dejé mi teléfono en la cama.","sentence2_en":"I left my phone on the bed.","sentence3":"¿Podemos acercar la cama a la pared?","sentence3_en":"Can we move the bed closer to the wall?","forms":["cama"],"tip":"en la cama 裡，la 和 cama 一起放在 en 後面。la 是陰性單數的冠詞。"},
+{"id":"es_0057","category":"基礎名詞1","word":"soñar","lang":"spanish","meaning":"dream","zh":"睡著時作夢（動詞）","ark":{"kind":"word","noSolo":false,"id":"0057","lesson":6,"index":7,"okDist":true,"avoid":["0058","0446"],"segments":[[[7,11]],[[12,18]],[[0,4]]],"cloze":[1],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"soñar","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Anoche soñé que había un oso en nuestra cocina.","sentence1_en":"I dreamed there was a bear in our kitchen last night.","sentence2":"¿Tú también sueñas a veces con el trabajo?","sentence2_en":"Do you ever dream about work too?","sentence3":"Soñé que me había dejado el móvil en el tren.","sentence3_en":"I dreamed I’d left my phone on the train.","forms":["soñé","sueñas","Soñé"],"tip":"說夢到某人用 soñar con。要敘述夢的內容可說 Soñé que …，意思是「我夢見……」。","sense":"in sleep"},
+{"id":"es_0058","category":"基礎名詞1","word":"sueño","lang":"spanish","meaning":"dream","zh":"夢想／人生願望","ark":{"kind":"word","noSolo":false,"id":"0058","lesson":6,"index":8,"okDist":true,"avoid":["0057"],"segments":[[[23,28]],[[34,39]],[[3,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sueño","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Ese siempre ha sido mi sueño.","sentence1_en":"That has always been my dream.","sentence2":"Sigo trabajando para alcanzar ese sueño.","sentence2_en":"I’m still working toward that dream.","sentence3":"El sueño finalmente se hizo realidad.","sentence3_en":"The dream finally came true.","forms":["sueño"],"tip":"mi sueño 可以是「我的夢想」。cumplir un sueño 表示實現夢想。tener sueño 則是想睡。","sense":"ambition"},
+{"id":"es_0059","category":"基礎名詞1","word":"papel higiénico","lang":"spanish","meaning":"toilet paper","zh":"衛生紙","ark":{"kind":"phrase","noSolo":false,"id":"0059","lesson":6,"index":9,"okDist":true,"avoid":[],"segments":[[[15,30]],[[12,27]],[[16,31]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"papel higiénico","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Dónde está el papel higiénico?","sentence1_en":"Where is the toilet paper?","sentence2":"Se acabó el papel higiénico.","sentence2_en":"We’re out of toilet paper.","sentence3":"Hay un rollo de papel higiénico de repuesto debajo del lavabo.","sentence3_en":"There’s an extra roll of toilet paper under the sink.","forms":["papel higiénico"],"tip":"el papel higiénico 中的 el 是陽性單數冠詞。"},
+{"id":"es_0060","category":"基礎名詞1","word":"dinero","lang":"spanish","meaning":"money","zh":"金錢","ark":{"kind":"word","noSolo":false,"id":"0060","lesson":6,"index":10,"okDist":true,"avoid":["1957"],"segments":[[[20,26]],[[19,25]],[[16,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dinero","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"No tengo suficiente dinero.","sentence1_en":"I don’t have enough money.","sentence2":"Hoy no traje tanto dinero.","sentence2_en":"I didn’t bring that much money today.","sentence3":"Estoy ahorrando dinero para un viaje.","sentence3_en":"I’m saving money for a trip.","forms":["dinero"],"tip":"dinero 泛指錢，常用單數。說很多錢是 mucho dinero，數鈔票可以說 muchos billetes。"},
+{"id":"es_0061","category":"基礎名詞1","word":"ahorrar","lang":"spanish","meaning":"save","zh":"儲蓄金錢","ark":{"kind":"word","noSolo":false,"id":"0061","lesson":7,"index":1,"okDist":true,"avoid":["0567","0738"],"segments":[[[12,21]],[[11,18]],[[8,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ahorrar","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Llevo meses ahorrando para esto.","sentence1_en":"I’ve been saving for this for months.","sentence2":"Deberíamos ahorrar algo de dinero para más adelante.","sentence2_en":"We should save some money for later.","sentence3":"Por fin ahorré lo suficiente para comprarlo.","sentence3_en":"I finally saved enough to buy it.","forms":["ahorrando","ahorrar","ahorré"],"tip":"ahorrar dinero 是存錢。Llevo meses ahorrando. 表示已經存了好幾個月，現在還在存。","sense":"money"},
+{"id":"es_0062","category":"基礎名詞1","word":"siete","lang":"spanish","meaning":"seven","zh":"數量七","ark":{"kind":"word","noSolo":false,"id":"0062","lesson":7,"index":2,"okDist":true,"avoid":[],"segments":[[[22,27]],[[5,10]],[[14,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"siete","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Solo el envío cuesta siete dólares?","sentence1_en":"Is shipping alone seven dollars?","sentence2":"Lavé siete camisas.","sentence2_en":"I washed seven shirts.","sentence3":"Todavía tengo siete mensajes que responder.","sentence3_en":"I still have seven messages to answer.","forms":["siete"],"tip":"二十幾要連寫，27 是 veintisiete。三十幾則用 y 分開，37 是 treinta y siete。"},
+{"id":"es_0063","category":"基礎名詞1","word":"ocho","lang":"spanish","meaning":"eight","zh":"數量八","ark":{"kind":"word","noSolo":false,"id":"0063","lesson":7,"index":3,"okDist":true,"avoid":[],"segments":[[[21,25]],[[8,12]],[[23,27]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ocho","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"La tienda abre a las ocho.","sentence1_en":"The store opens at eight.","sentence2":"Trabajo ocho horas al día.","sentence2_en":"I work eight hours a day.","sentence3":"En la habitación caben ocho personas.","sentence3_en":"The room can hold eight people.","forms":["ocho"],"tip":"二十幾要連寫，28 是 veintiocho。三十幾則用 y 分開，38 是 treinta y ocho。"},
+{"id":"es_0064","category":"基礎名詞1","word":"nueve","lang":"spanish","meaning":"nine","zh":"數量九","ark":{"kind":"word","noSolo":false,"id":"0064","lesson":7,"index":4,"okDist":true,"avoid":[],"segments":[[[6,11]],[[4,9]],[[8,13]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"nueve","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tengo nueve llamadas perdidas.","sentence1_en":"I’ve got nine missed calls.","sentence2":"Hay nueve nombres en la lista.","sentence2_en":"There are nine names on the list.","sentence3":"Imprimí nueve copias.","sentence3_en":"I printed nine copies.","forms":["nueve"],"tip":"二十幾要連寫，29 是 veintinueve。三十幾則用 y 分開，39 是 treinta y nueve。"},
+{"id":"es_0065","category":"基礎名詞1","word":"cero","lang":"spanish","meaning":"zero","zh":"數量零","ark":{"kind":"word","noSolo":false,"id":"0065","lesson":7,"index":5,"okDist":true,"avoid":[],"segments":[[[24,28]],[[18,22]],[[22,26]]],"cloze":[1,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cero","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"El temporizador llegó a cero.","sentence1_en":"The timer reached zero.","sentence2":"El marcador sigue cero a cero.","sentence2_en":"The score is still zero to zero.","sentence3":"La temperatura bajó a cero.","sentence3_en":"The temperature dropped to zero.","forms":["cero"],"tip":"cero 既是零，也用來報溫度。零下三度可以說 tres grados bajo cero。"},
+{"id":"es_0066","category":"數量限制","word":"al menos","lang":"spanish","meaning":"at least","zh":"至少","ark":{"kind":"phrase","noSolo":false,"id":"0066","lesson":7,"index":6,"okDist":true,"avoid":[],"segments":[[[8,16]],[[14,22]],[[15,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"al menos","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tardará al menos diez minutos.","sentence1_en":"It’ll take at least ten minutes.","sentence2":"Hay que tener al menos dieciocho años para entrar.","sentence2_en":"You have to be at least eighteen to enter.","sentence3":"Lo he revisado al menos tres veces.","sentence3_en":"I’ve checked it at least three times.","forms":["al menos"],"tip":"「al menos ＋ 數字」劃出下限。說至少三個，拿三個就夠了，四個也可以。"},
+{"id":"es_0067","category":"數量限制","word":"mínimo","lang":"spanish","meaning":"minimum","zh":"最低限度／最低數額","ark":{"kind":"word","noSolo":false,"id":"0067","lesson":7,"index":7,"okDist":true,"avoid":[],"segments":[[[10,16]],[[16,22]],[[11,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mínimo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"El número mínimo de jugadores es dos.","sentence1_en":"The minimum number of players is two.","sentence2":"¿Hay un consumo mínimo en este restaurante?","sentence2_en":"Is there a minimum spend at this restaurant?","sentence3":"El consumo mínimo es de 200 dólares por persona.","sentence3_en":"The minimum spend is $200 per person.","forms":["mínimo"],"tip":"說最低消費或最低門檻用 mínimo。給對方一個數字，告訴他「至少要這麼多」可用 al menos。"},
+{"id":"es_0068","category":"數量限制","word":"máximo","lang":"spanish","meaning":"maximum","zh":"最高限度","ark":{"kind":"word","noSolo":false,"id":"0068","lesson":7,"index":8,"okDist":true,"avoid":[],"segments":[[[21,27]],[[33,39]],[[19,25]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"máximo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Podemos quedarnos un máximo de 90 minutos.","sentence1_en":"We can stay for a maximum of 90 minutes.","sentence2":"El ascensor puede transportar un máximo de diez personas.","sentence2_en":"The elevator can carry a maximum of ten people.","sentence3":"Incluso al volumen máximo, apenas puedo oírlo.","sentence3_en":"Even at maximum volume, I can barely hear it.","forms":["máximo"],"tip":"看到 máximo 要找的是上限。標示最多五人，五人剛好可以，第六個人就超過了。"},
+{"id":"es_0069","category":"副詞","word":"demasiado","lang":"spanish","meaning":"too","zh":"超過合適程度的太","ark":{"kind":"word","noSolo":false,"id":"0069","lesson":7,"index":9,"okDist":true,"avoid":[],"segments":[[[21,30]],[[19,28]],[[9,18]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"demasiado","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"El café todavía está demasiado caliente.","sentence1_en":"The coffee is still too hot.","sentence2":"Esto está tardando demasiado.","sentence2_en":"This is taking too long.","sentence3":"Llegamos demasiado tarde.","sentence3_en":"We got there too late.","forms":["demasiado"],"tip":"一杯咖啡很燙還是能喝，燙到喝不了才是 demasiado 的語氣。只想加強程度可用 muy。"},
+{"id":"es_0070","category":"副詞","word":"muy","lang":"spanish","meaning":"very","zh":"很／非常","ark":{"kind":"word","noSolo":false,"id":"0070","lesson":7,"index":10,"okDist":true,"avoid":[],"segments":[[[19,22]],[[6,9]],[[5,8]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"muy","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Esta habitación es muy silenciosa.","sentence1_en":"This room is very quiet.","sentence2":"Estoy muy ocupado esta semana.","sentence2_en":"I’m very busy this week.","sentence3":"Está muy lejos de aquí.","sentence3_en":"It’s very far from here.","forms":["muy"],"tip":"muy 加強程度，本身沒有「超過可以接受的程度」這層意思。說太過頭可用 demasiado。"},
+{"id":"es_0071","category":"基礎狀態1-描述自己","word":"contento","lang":"spanish","meaning":"happy","zh":"自己高興、看得出別人開心","ark":{"kind":"word","noSolo":false,"id":"0071","lesson":8,"index":1,"okDist":true,"avoid":["1234","1235","1236","1238","1240"],"segments":[[[6,14]],[[9,17]],[[12,20]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"contento","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Estoy contento de oír eso.","sentence1_en":"I’m happy to hear that.","sentence2":"Se te ve contento. ¿Conseguiste el día libre?","sentence2_en":"You look happy. Did you get the day off?","sentence3":"Me puse muy contento cuando encontré esa foto.","sentence3_en":"Finding that photo made me so happy.","forms":["contento"],"tip":"說現在開心用 estar contento。男性說 Estoy contento.，女性說 Estoy contenta."},
+{"id":"es_0072","category":"基礎狀態1-描述自己","word":"sonreír","lang":"spanish","meaning":"smile","zh":"因為高興等原因而微笑","ark":{"kind":"word","noSolo":false,"id":"0072","lesson":8,"index":2,"okDist":true,"avoid":[],"segments":[[[9,16]],[[16,23]],[[8,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sonreír","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Por qué sonríes?","sentence1_en":"Why are you smiling?","sentence2":"No puedo evitar sonreír cuando veo esta foto.","sentence2_en":"I can’t help smiling when I see this photo.","sentence3":"¡Todos, sonrían!","sentence3_en":"Everyone, smile!","forms":["sonríes","sonreír","sonrían"],"tip":"sonreír 是微笑，reír 是笑。你在微笑用 sonríes，í 上的重音保留，要和後面的 e 分開唸。"},
+{"id":"es_0073","category":"基礎狀態1-描述自己","word":"triste","lang":"spanish","meaning":"sad","zh":"難過／令人難過","ark":{"kind":"word","noSolo":false,"id":"0073","lesson":8,"index":3,"okDist":true,"avoid":[],"segments":[[[12,18]],[[19,25]],[[18,24]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"triste","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Hoy pareces triste. ¿Estás bien?","sentence1_en":"You look sad today. Are you alright?","sentence2":"La noticia me puso triste.","sentence2_en":"The news made me sad.","sentence3":"Ese final fue muy triste.","sentence3_en":"That ending was really sad.","forms":["triste"],"tip":"muy triste 在 triste 前加 muy「很」。"},
+{"id":"es_0074","category":"基礎狀態1-描述自己","word":"llorar","lang":"spanish","meaning":"cry","zh":"哭泣","ark":{"kind":"word","noSolo":false,"id":"0074","lesson":8,"index":4,"okDist":true,"avoid":[],"segments":[[[17,23]],[[15,21]],[[5,10]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"llorar","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"El bebé empezó a llorar otra vez.","sentence1_en":"The baby started crying again.","sentence2":"Tengo ganas de llorar ahora mismo.","sentence2_en":"I feel like crying right now.","sentence3":"Casi lloré cuando oí eso.","sentence3_en":"I almost cried when I heard that.","forms":["llorar","lloré"],"tip":"empezar a llorar 是開始哭。empezó a llorar 把開始改成過去式，a 後仍留原形 llorar。"},
+{"id":"es_0075","category":"基礎狀態1-描述自己","word":"enfadado","lang":"spanish","meaning":"angry","zh":"生氣","ark":{"kind":"word","noSolo":false,"id":"0075","lesson":8,"index":5,"okDist":true,"avoid":[],"segments":[[[5,13]],[[10,18]],[[8,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"enfadado","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Sigo enfadado por lo que dijo.","sentence1_en":"I’m still angry about what he said.","sentence2":"Estoy muy enfadado por esa actitud.","sentence2_en":"That attitude really makes me angry.","sentence3":"Pareces enfadado. ¿Qué pasó?","sentence3_en":"You look angry. What happened?","forms":["enfadado"],"tip":"Sigo enfadado. 表示我到現在還在生氣。女性說 Sigo enfadada.，por 後面接讓人生氣的原因。"},
+{"id":"es_0076","category":"基礎狀態1-描述自己","word":"hambre","lang":"spanish","meaning":"hungry","zh":"飢餓","ark":{"kind":"noun_in_construction","noSolo":true,"id":"0076","lesson":8,"index":6,"okDist":false,"avoid":[],"segments":[[[16,22]],[[8,14]],[[17,23]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"hambre","modes":["definition","matching","blank","sentenceTiles"],"multi":false},"sentence1":"Empiezo a tener hambre.","sentence1_en":"I’m getting hungry.","sentence2":"¿Tienes hambre?","sentence2_en":"Are you hungry?","sentence3":"Todavía no tengo hambre.","sentence3_en":"I’m not hungry yet.","forms":["hambre"],"tip":"說餓了用 tener hambre。Tengo hambre. 是「我餓了」，強調很餓用 Tengo mucha hambre."},
+{"id":"es_0077","category":"基礎狀態1-描述自己","word":"sed","lang":"spanish","meaning":"thirsty","zh":"口渴","ark":{"kind":"noun_in_construction","noSolo":true,"id":"0077","lesson":8,"index":7,"okDist":false,"avoid":[],"segments":[[[6,9]],[[42,45]],[[6,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"sed","modes":["definition","matching","blank","sentenceTiles"],"multi":false},"sentence1":"Tengo sed. ¿Hay agua?","sentence1_en":"I’m thirsty. Is there any water?","sentence2":"Esto está demasiado salado. Me está dando sed.","sentence2_en":"This is too salty. It’s making me thirsty.","sentence3":"Tenía sed después de correr.","sentence3_en":"I was thirsty after running.","forms":["sed"],"tip":"tener sed 表示口渴。說很渴用 Tengo mucha sed.，sed 是陰性名詞。"},
+{"id":"es_0078","category":"核心問句詞","word":"qué","lang":"spanish","meaning":"what","zh":"詢問事物／行動的什麼","ark":{"kind":"word","noSolo":false,"id":"0078","lesson":8,"index":8,"okDist":true,"avoid":["0366"],"segments":[[[1,4]],[[1,4]],[[1,4]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"qué","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"¿Qué estás haciendo?","sentence1_en":"What are you doing?","sentence2":"¿Qué dijiste?","sentence2_en":"What did you say?","sentence3":"¿Qué debería hacer?","sentence3_en":"What should I do?","forms":["Qué"],"tip":"qué 問事情或內容。若你已經把兩個選項擺出來讓人選，可改用 cuál 問「哪一個」。"},
+{"id":"es_0079","category":"核心問句詞","word":"estar","lang":"spanish","meaning":"be","zh":"人在某處的be","ark":{"kind":"word","noSolo":false,"id":"0079","lesson":8,"index":9,"okDist":true,"avoid":[],"segments":[[[0,6]],[[11,16]],[[7,16]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"estar","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Estaré en casa esta noche.","sentence1_en":"I’ll be home tonight.","sentence2":"Ya debería estar aquí.","sentence2_en":"He should be here by now.","sentence3":"¿Dónde estuviste ayer?","sentence3_en":"Where were you yesterday?","forms":["Estaré","estar","estuviste"],"tip":"說人在哪裡用 estar。Estoy en casa. 是我現在在家，Estaré en casa. 是我到時會在家。"},
+{"id":"es_0080","category":"核心問句詞","word":"dónde","lang":"spanish","meaning":"where","zh":"詢問地點","ark":{"kind":"word","noSolo":false,"id":"0080","lesson":8,"index":10,"okDist":true,"avoid":[],"segments":[[[1,6]],[[1,6]],[[1,6]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"dónde","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Dónde estoy?","sentence1_en":"Where am I?","sentence2":"¿Dónde puedo rellenar mi botella de agua?","sentence2_en":"Where can I refill my water bottle?","sentence3":"¿Dónde está el baño?","sentence3_en":"Where is the toilet?","forms":["Dónde"],"tip":"用 dónde 等對方回答地點。要問的是出發地或來處，還得留意表示「從」的 de。"},
+{"id":"es_0081","category":"核心問句詞","word":"venir","lang":"spanish","meaning":"come","zh":"來／來到說話者的所在","ark":{"kind":"word","noSolo":false,"id":"0081","lesson":9,"index":1,"okDist":true,"avoid":["0627","2487"],"segments":[[[12,18]],[[0,4]],[[12,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"venir","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿A qué hora vienes?","sentence1_en":"What time are you coming?","sentence2":"Vine aquí en autobús.","sentence2_en":"I came here by bus.","sentence3":"Gracias por venir.","sentence3_en":"Thanks for coming.","forms":["vienes","Vine","venir"],"tip":"venir 用在這裡是「朝說話者這邊過來」。alejarse 則是「動作讓距離拉遠」。"},
+{"id":"es_0082","category":"核心問句詞","word":"de","lang":"spanish","meaning":"from","zh":"從某處而來的來源","ark":{"kind":"word","noSolo":false,"id":"0082","lesson":9,"index":2,"okDist":true,"avoid":[],"segments":[[[21,23]],[[19,21]],[[14,16]]],"cloze":[1,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"de","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Vienes directamente de la oficina?","sentence1_en":"Did you come straight from the office?","sentence2":"Estas galletas son de la panadería de al lado.","sentence2_en":"These cookies are from the bakery next door.","sentence3":"Este queso es de Italia.","sentence3_en":"This cheese came from Italy.","forms":["de"],"tip":"說旅程時，de 標出從哪裡出發。把起點和要去的地方分開看，你就知道它跟哪個地名一起用。"},
+{"id":"es_0083","category":"核心問句詞","word":"deber en condicional","lang":"spanish","meaning":"should","zh":"建議／詢問該不該","ark":{"kind":"construction","noSolo":true,"id":"0083","lesson":9,"index":3,"okDist":false,"avoid":["2328"],"segments":[[[1,8]],[[0,8]],[[0,10]]],"cloze":[],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"deber en condicional","modes":["definition","matching","sentenceTiles"],"multi":false},"sentence1":"¿Debería llevar algo?","sentence1_en":"Should I bring anything?","sentence2":"Deberías cargar tu teléfono primero.","sentence2_en":"You should charge your phone first.","sentence3":"Deberíamos irnos antes de que empiece a llover.","sentence3_en":"We should leave before it starts raining.","forms":["Debería","Deberías","Deberíamos"],"tip":"debería 可以說我應該，對熟人說你應該改成 deberías。後面的動詞用原形。"},
+{"id":"es_0084","category":"核心問句詞","word":"verse","lang":"spanish","meaning":"meet","zh":"約定碰面","ark":{"kind":"word","noSolo":false,"id":"0084","lesson":9,"index":4,"okDist":true,"avoid":["2209","2730"],"segments":[[[16,22]],[[0,9]],[[0,9]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"verse","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Cuándo podemos vernos?","sentence1_en":"When can we meet?","sentence2":"Nos vemos en la entrada.","sentence2_en":"Let’s meet at the entrance.","sentence3":"Nos vemos abajo.","sentence3_en":"I’ll meet you downstairs.","forms":["vernos","Nos vemos"],"tip":"verse 裡的代名詞要跟著主詞變。在「Nos vemos」裡用 nos，放在變位動詞前面。"},
+{"id":"es_0085","category":"核心問句詞","word":"por qué","lang":"spanish","meaning":"why","zh":"詢問原因","ark":{"kind":"phrase","noSolo":false,"id":"0085","lesson":9,"index":5,"okDist":true,"avoid":["0086"],"segments":[[[1,8]],[[6,13]],[[7,14]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"por qué","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"¿Por qué está abierta la puerta?","sentence1_en":"Why is the door open?","sentence2":"No sé por qué mi teléfono va tan lento.","sentence2_en":"I don’t know why my phone is so slow.","sentence3":"¿Sabes por qué esto sabe diferente?","sentence3_en":"Do you know why this tastes different?","forms":["Por qué","por qué"],"tip":"問為什麼分開寫 por qué，qué 有重音。回答因為連寫成 porque，沒有重音。"},
+{"id":"es_0086","category":"核心問句詞","word":"porque","lang":"spanish","meaning":"because","zh":"解釋原因的因為","ark":{"kind":"word","noSolo":false,"id":"0086","lesson":9,"index":6,"okDist":true,"avoid":["0085"],"segments":[[[12,18]],[[17,23]],[[6,12]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"porque","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"No puedo ir porque estoy enfermo.","sentence1_en":"I can’t go because I’m sick.","sentence2":"Me quedé adentro porque estaba lloviendo.","sentence2_en":"I stayed inside because it was raining.","sentence3":"Llamé porque necesitaba ayuda.","sentence3_en":"I called because I needed help.","forms":["porque"],"tip":"porque 連寫表示因為。問為什麼分開寫成 por qué，重音在 qué。"},
+{"id":"es_0087","category":"核心問句詞","word":"así que","lang":"spanish","meaning":"so","zh":"因果結果的所以","ark":{"kind":"phrase","noSolo":false,"id":"0087","lesson":9,"index":7,"okDist":true,"avoid":[],"segments":[[[34,41]],[[24,31]],[[26,33]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"así que","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Mi teléfono se quedó sin batería, así que no pude llamarte.","sentence1_en":"My phone died, so I couldn’t call you.","sentence2":"Hemos llegado temprano, así que tenemos tiempo para un café.","sentence2_en":"We’re early, so we have time for coffee.","sentence3":"El camino está bloqueado, así que no podemos ir por aquí.","sentence3_en":"The road is blocked, so we can’t go this way.","forms":["así que"],"tip":"así que 接結果。前面說下雨，接著說活動取消，así que 就放在引出取消決定的地方。"},
+{"id":"es_0088","category":"核心問句詞","word":"pero","lang":"spanish","meaning":"but","zh":"轉折的但是","ark":{"kind":"word","noSolo":false,"id":"0088","lesson":9,"index":8,"okDist":true,"avoid":[],"segments":[[[15,19]],[[7,11]],[[13,17]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"pero","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Estoy cansado, pero no puedo dormir.","sentence1_en":"I’m tired, but I can’t sleep.","sentence2":"Llamé, pero nadie contestó.","sentence2_en":"I called, but no one answered.","sentence3":"Quiero este, pero es demasiado caro.","sentence3_en":"I want this one, but it’s too expensive.","forms":["pero"],"tip":"先答應，再補一句「可是我得早點走」，轉折用 pero。後半句才是對方需要留意的限制。"},
+{"id":"es_0089","category":"核心問句詞","word":"cuándo","lang":"spanish","meaning":"when","zh":"詢問時間的何時","ark":{"kind":"word","noSolo":false,"id":"0089","lesson":9,"index":9,"okDist":true,"avoid":[],"segments":[[[1,7]],[[1,7]],[[1,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cuándo","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Cuándo sale el tren?","sentence1_en":"When does the train leave?","sentence2":"¿Cuándo debería volver?","sentence2_en":"When should I come back?","sentence3":"¿Cuándo pasó esto?","sentence3_en":"When did this happen?","forms":["Cuándo"],"tip":"cuándo 問事情發生在什麼時候，可以回答明天或下午三點。想知道要花多久，改問 ¿Cuánto se tarda。"},
+{"id":"es_0090","category":"核心問句詞","word":"cuánto","lang":"spanish","meaning":"how much","zh":"詢問金錢數額","ark":{"kind":"word","noSolo":false,"id":"0090","lesson":9,"index":10,"okDist":true,"avoid":["0360"],"segments":[[[1,7]],[[1,7]],[[7,13]]],"cloze":[1,2,3],"unique":[2,3],"related":[],"tiles":[1,2,3],"speak":"cuánto","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"¿Cuánto cuesta esto?","sentence1_en":"How much is this?","sentence2":"¿Cuánto te debo?","sentence2_en":"How much do I owe you?","sentence3":"¿Sabes cuánto cuesta el envío?","sentence3_en":"Do you know how much delivery costs?","forms":["Cuánto","cuánto"],"tip":"結帳時用 cuánto 問金額，可以指著商品問單價，也可以在拿好幾樣以後問總共多少。"},
+{"id":"es_0091","category":"核心問句詞","word":"diez","lang":"spanish","meaning":"ten","zh":"數量十","ark":{"kind":"word","noSolo":false,"id":"0091","lesson":10,"index":1,"okDist":true,"avoid":["0373","0382"],"segments":[[[13,17]],[[17,21]],[[25,29]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"diez","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Camina otros diez metros.","sentence1_en":"Walk another ten meters.","sentence2":"Mi cita es a las diez.","sentence2_en":"My appointment is at ten.","sentence3":"Nos conocemos desde hace diez años.","sentence3_en":"We’ve known each other for ten years.","forms":["diez"],"tip":"diez 是十，十一到十五另有名稱。十六開始用 dieci- 連寫，例如 dieciséis。"},
+{"id":"es_0092","category":"核心問句詞","word":"cien","lang":"spanish","meaning":"hundred","zh":"數量一百","ark":{"kind":"word","noSolo":false,"id":"0092","lesson":10,"index":2,"okDist":true,"avoid":[],"segments":[[[17,21]],[[16,20]],[[25,29]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"cien","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Este libro tiene cien páginas.","sentence1_en":"This book has a hundred pages.","sentence2":"Vinieron más de cien personas.","sentence2_en":"More than a hundred people came.","sentence3":"El edificio tiene más de cien años.","sentence3_en":"The building is over a hundred years old.","forms":["cien"],"tip":"剛好一百用 cien，一百零一改成 ciento uno。兩百則要看名詞，doscientos libros、doscientas páginas。"},
+{"id":"es_0093","category":"核心問句詞","word":"mil","lang":"spanish","meaning":"thousand","zh":"數量一千","ark":{"kind":"word","noSolo":false,"id":"0093","lesson":10,"index":3,"okDist":true,"avoid":[],"segments":[[[24,27]],[[13,16]],[[12,15]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"mil","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Este video tiene más de mil visualizaciones.","sentence1_en":"This video has over a thousand views.","sentence2":"Tengo más de mil fotos en el teléfono.","sentence2_en":"I have more than a thousand photos on my phone.","sentence3":"Está a casi mil kilómetros.","sentence3_en":"It’s nearly a thousand kilometers away.","forms":["mil"],"tip":"一千直接說 mil，兩千是 dos mil。說好幾千人時，則可說 miles de personas。"},
+{"id":"es_0094","category":"基礎地點","word":"baño","lang":"spanish","meaning":"toilet","zh":"廁所／使用廁所的場所","ark":{"kind":"word","noSolo":false,"id":"0094","lesson":10,"index":4,"okDist":true,"avoid":["0886","0887","0888","1378","1379","1380","1381","1382","1383","1384"],"segments":[[[15,19]],[[8,12]],[[3,7]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"baño","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Necesito ir al baño.","sentence1_en":"I need to go to the toilet.","sentence2":"¿Hay un baño cerca?","sentence2_en":"Is there a toilet nearby?","sentence3":"El baño está allí.","sentence3_en":"The toilet is over there.","forms":["baño"],"tip":"去洗手間說 ir al baño。al 是 a 和 el 的縮合，問位置用 ¿Dónde está el baño?","sense":"restroom"},
+{"id":"es_0095","category":"基礎地點","word":"aquí","lang":"spanish","meaning":"here","zh":"此處","ark":{"kind":"word","noSolo":false,"id":"0095","lesson":10,"index":5,"okDist":true,"avoid":["0096","0532","0828","0829","0830","0831","0832","0833"],"segments":[[[6,10]],[[18,22]],[[16,20]]],"cloze":[1,2,3],"unique":[1,2],"related":[],"tiles":[1,2,3],"speak":"aquí","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Estoy aquí.","sentence1_en":"I’m here.","sentence2":"Por favor, espera aquí.","sentence2_en":"Please wait here.","sentence3":"¿Puedo sentarme aquí?","sentence3_en":"Can I sit here?","forms":["aquí"],"tip":"aquí 指說話的人所在的地方。通話時，兩個人各自說「這裡」，指的可能是兩個不同的地方。"},
+{"id":"es_0096","category":"基礎地點","word":"allí","lang":"spanish","meaning":"there","zh":"彼處","ark":{"kind":"word","noSolo":false,"id":"0096","lesson":10,"index":6,"okDist":true,"avoid":["0095","0828","0829","0830","0831","0832","0833"],"segments":[[[11,15]],[[10,14]],[[14,18]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"allí","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"¿Qué haces allí?","sentence1_en":"What are you doing there?","sentence2":"Nos vemos allí.","sentence2_en":"I’ll meet you there.","sentence3":"¿Todavía está allí?","sentence3_en":"Is it still there?","forms":["allí"],"tip":"allí 指你說的那個地方。電話中問對方那邊的情況時，跟自己這邊的 aquí 分開用。"},
+{"id":"es_0097","category":"基礎地點","word":"casa","lang":"spanish","meaning":"home","zh":"回家／以家為目的地","ark":{"kind":"word","noSolo":false,"id":"0097","lesson":10,"index":7,"okDist":true,"avoid":["0287"],"segments":[[[9,13]],[[19,23]],[[18,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"casa","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":true},"sentence1":"Me voy a casa.","sentence1_en":"I’m going home.","sentence2":"¿Puedes llevarme a casa?","sentence2_en":"Can you take me home?","sentence3":"Acabo de llegar a casa.","sentence3_en":"I just got home.","forms":["casa"],"tip":"同樣寫成 casa，這裡指「回家／以家為目的地」（home）。另一種用法是「居住的房屋」（house）。"},
+{"id":"es_0098","category":"基礎地點","word":"de camino","lang":"spanish","meaning":"on the way","zh":"前往目的地的途中","ark":{"kind":"phrase","noSolo":false,"id":"0098","lesson":10,"index":8,"okDist":true,"avoid":[],"segments":[[[14,23]],[[6,15]],[[13,22]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"de camino","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Compraré agua de camino.","sentence1_en":"I’ll buy some water on the way.","sentence2":"Estoy de camino ahora.","sentence2_en":"I’m on my way now.","sentence3":"Nos perdimos de camino.","sentence3_en":"We got lost on the way.","forms":["de camino"],"tip":"對方問你到了沒，回答 de camino 表示已經出發、還沒到。後面可以補充目的地或還要多久。"},
+{"id":"es_0099","category":"基礎動作5-行動","word":"ir","lang":"spanish","meaning":"go","zh":"去某處","ark":{"kind":"word","noSolo":false,"id":"0099","lesson":10,"index":9,"okDist":true,"avoid":[],"segments":[[[10,14]],[[16,18]],[[0,3]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"ir","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Tengo que irme ahora.","sentence1_en":"I need to go now.","sentence2":"¿Por dónde debo ir?","sentence2_en":"Which way should I go?","sentence3":"Fui a la recepción.","sentence3_en":"I went to the front desk.","forms":["irme","ir","Fui"],"tip":"debo ir 裡的 debo 表示「我應該」，後接原形 ir。"},
+{"id":"es_0100","category":"基礎動作5-行動","word":"a","lang":"spanish","meaning":"to","zh":"移動的目的地","ark":{"kind":"word","noSolo":false,"id":"0100","lesson":10,"index":10,"okDist":true,"avoid":[],"segments":[[[7,8]],[[16,18]],[[17,19]]],"cloze":[1,2,3],"unique":[1,2,3],"related":[],"tiles":[1,2,3],"speak":"a","modes":["definition","matching","spelling","blank","sentenceTiles","listening"],"multi":false},"sentence1":"Caminé a la estación.","sentence1_en":"I walked to the station.","sentence2":"Este autobús va al aeropuerto.","sentence2_en":"This bus goes to the airport.","sentence3":"¿Puedes llevarme al hotel?","sentence3_en":"Can you take me to the hotel?","forms":["a","al"],"tip":"ir a la estación 是去車站。a 指目的地，後面是 el 時合成 al，例如 ir al banco。"}
 );
