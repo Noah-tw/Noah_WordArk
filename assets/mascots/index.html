@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordArk · Mascots</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px 18px 24px;background:#f4f6f9;color:#1a1a2e;font:16px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:1080px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:21px}
+h1{font-size:clamp(27px,4vw,36px);letter-spacing:-.8px;margin:0 0 4px;font-weight:900}
+p{margin:0 0 8px;color:#52576f}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:18px}
+article{padding:18px 16px 15px;background:white;border:2px solid #e1e6ee;border-radius:22px;box-shadow:0 3px 0 #d7dde7}
+h2{font-size:21px;line-height:1.1;margin:3px 0}
+small{font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#575e76}
+.stage{height:184px;position:relative;isolation:isolate;margin:4px 0 9px}
+.stage:before{content:'';position:absolute;width:144px;height:144px;left:calc(50% - 72px);top:20px;background:var(--tone);border-radius:50%;z-index:-1}
+button,select{font:inherit;font-size:15px;font-weight:750;cursor:pointer;border-radius:13px}
+select{display:block;width:100%;color:#383d57;background:white;border:2px solid #dce3eb;padding:9px 8px;}
+button{background:#e3f6ff;color:#086c9b;border:2px solid #b2e2fc;padding:9px 16px;box-shadow:0 2px 0 #90d5f6}
+article button{width:100%;margin:10px 0 1px}
+button:active{transform:translateY(2px);box-shadow:none}
+button:hover{background:#d1efff}
+#play-all{color:white;font-weight:850;background:#278400;border-color:#278400;box-shadow:0 3px 0 #1c6201;padding:10px 20px}
+button:focus-visible,select:focus-visible{outline:3px solid #009bd5;outline-offset:3px}
+footer{font-size:14px;margin-top:24px;color:#52576f;overflow-wrap:anywhere}
+a{color:#126194}
+code{font-size:13px}
+@media(max-width:575px){body{padding:18px 14px}header{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>WordArk mascots</h1><p>Choose a pose or action to preview it.</p></div>
+ <button id="play-all" type="button">Play all greetings</button>
+</header>
+<section id="grid" aria-label="Mascot animations"></section>
+<footer>
+ <p>All eight characters and their actions live in <a href="../../engine/engine_cast.js"><code>engine/engine_cast.js</code></a>.
+ The game uses <code>engine/engine_mascot.js</code> for round results and <code>engine/engine_spotlight.js</code> for Word Spotlight.</p>
+ <p>The separate Mime SVG is an earlier source drawing. Keep this preview in the original folder to load the live artwork.</p>
+</footer>
+</main>
+<script src="../../engine/engine_cast.js"></script>
+<script>
+'use strict';
+const grid=document.getElementById('grid'),all=document.getElementById('play-all');
+const languages={EN:'English',FI:'Finnish',FR:'French',ES:'Spanish',IT:'Italian',JP:'Japanese',DE:'German',HE:'Hebrew'};
+if(!window.WordArkCast){
+ grid.textContent='Extract the complete WordArk folder first, then open this page again.';
+ all.disabled=true;
+}else{
+ const actors=WordArkCast.cast.map(({id,lang,name,labels,tone})=>{
+   const card=grid.appendChild(document.createElement('article'));
+   card.style.setProperty('--tone','#'+tone);
+   card.innerHTML='<small></small><h2></h2><div class="stage"></div><select></select><button type="button">Play</button>';
+   card.querySelector('small').textContent=languages[lang]||lang;
+   card.querySelector('h2').textContent=name;
+   const host=card.querySelector('.stage'),select=card.querySelector('select'),play=card.querySelector('button');
+   const actor=WordArkCast.create(host,id);
+   select.setAttribute('aria-label',name+' action');
+   labels.forEach((label,i)=>select.add(new Option(label,i)));
+   select.value='1';
+   let job=null,started=0;
+   function label(text){play.textContent=text;play.setAttribute('aria-label',text+' · '+name)}
+   function stop(){cancelAnimationFrame(job);job=null;label('Replay')}
+   function tick(now){
+     const t=Math.max(0,(now-started)/1000);
+     actor.seek(+select.value,Math.min(t,WordArkCast.seconds));
+     if(t>=WordArkCast.seconds)stop();else job=requestAnimationFrame(tick);
+   }
+   function run(){
+     stop();started=performance.now();label('Stop');
+     job=requestAnimationFrame(tick);
+   }
+   label('Play');select.onchange=run;
+   play.onclick=()=>job===null?run():stop();
+   return {greet(){select.value='1';run()},stop};
+ });
+ all.onclick=()=>actors.forEach(a=>a.greet());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)actors.forEach(a=>a.stop())});
+}
+</script>
+</body>
+</html>
