@@ -15,7 +15,7 @@
      time you ship an actual update after that point. -->
 <script>
   const CACHE_DEV_MODE = false;     // release: allow browser/PWA caching
-  const RELEASE_VERSION = '57-v72-pwa-window'; // Same lesson data and engine.
+  const RELEASE_VERSION = '57-v72-pwa-fullheight'; // Same lesson data and engine.
   window.APP_VERSION = CACHE_DEV_MODE ? Date.now() : RELEASE_VERSION;
 </script>
 <meta charset="UTF-8">
@@ -32,14 +32,17 @@
   window.isStandalonePWA = window.navigator.standalone === true ||
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 
+  // WordArk's standalone screens already use 100vh (v112). Give the
+  // document the identical CSS height, even when BOTH viewport APIs
+  // report a smaller value after startup or return from background.
   function setRealVH(){
-    const visible = window.visualViewport && window.visualViewport.height;
-    // A transient, short visualViewport reading alone should not resize the game.
-    // CSS also limits all three boxes to their actual containing block.
-    const h = window.isStandalonePWA
-      ? Math.max(window.innerHeight, visible || 0)
-      : (visible || window.innerHeight);
-    if(h > 0) document.documentElement.style.setProperty('--vh100', h + 'px');
+    const root = document.documentElement;
+    if(window.isStandalonePWA){
+      root.style.setProperty('--vh100', '100vh');
+      return;
+    }
+    const h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    if(h > 0) root.style.setProperty('--vh100', h + 'px');
   }
   setRealVH();
   window.addEventListener('resize', setRealVH);
@@ -50,6 +53,39 @@
   if(window.isStandalonePWA){
     const root = document.documentElement;
     root.classList.add('is-standalone');
+
+    // A genuinely smaller layout viewport is a different case. Only use
+    // fixed top/bottom sizing if a live control crosses the layout edge
+    // AND a hit test just inside the control falls outside the document.
+    function watchControls(){
+      const game = document.getElementById('scr-game');
+      const bar = document.getElementById('bot-bar');
+      if(!game || !bar || !document.elementFromPoint) return;
+      function verify(){
+        if(document.hidden) return;
+        game.classList.remove('fit-live-window');
+        const bottom = root.clientHeight;
+        if(!bottom || game.getBoundingClientRect().bottom <= bottom + 1) return;
+        const vv = window.visualViewport;
+        if(vv && (Math.abs(vv.scale-1)>0.01 || Math.abs(vv.offsetTop)>1)) return;
+        for(const button of bar.children){
+          const r = button.getBoundingClientRect();
+          if(!r.height || r.bottom <= bottom + 1) continue;
+          const x = r.left + r.width/2;
+          if(document.elementFromPoint(x, bottom-1) && !document.elementFromPoint(x, r.bottom-1)){
+            game.classList.add('fit-live-window');
+            break;
+          }
+        }
+      }
+      if(window.ResizeObserver) new ResizeObserver(verify).observe(bar);
+      window.addEventListener('resize', verify);
+      window.addEventListener('pageshow', verify);
+      document.addEventListener('visibilitychange', verify);
+      verify();
+    }
+    document.addEventListener('DOMContentLoaded', watchControls);
+
     const vp = document.querySelector('meta[name="viewport"]');
     const cover = vp && vp.getAttribute('content');
     let frame = null;
@@ -73,8 +109,6 @@
       clearTimeout(restoreTimer);
       restoreTimer = null;
       vp.setAttribute('content', cover);
-      // The old (auto) height can still be visible in this task.
-      if(!document.hidden) requestAnimationFrame(setRealVH);
     }
     function suspend(){
       if(frame !== null) cancelAnimationFrame(frame);
@@ -86,18 +120,14 @@
     // No viewport mutation in the normal case. Never retry in a resize loop.
     window.forceViewportRecalc = function(){
       if(document.hidden) return;
-      setRealVH();
       if(frame !== null) return;
       frame = requestAnimationFrame(function(){
         frame = null;
         if(document.hidden) return;
-        // A resume can deliver the previous orientation's size before paint.
-        setRealVH();
         if(tried || !cover || !cover.includes('viewport-fit=cover') || !missingInset()) return;
         frame = requestAnimationFrame(function(){
           frame = null;
           if(document.hidden) return;
-          setRealVH();
           if(!missingInset()) return;
           tried = true;
           restoreTimer = setTimeout(restoreCover, 60);
@@ -122,14 +152,8 @@
 <script>document.write('<link rel="stylesheet" href="styles.css?v='+encodeURIComponent(window.APP_VERSION)+'">');</script>
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 <style>
-  /* Keep the original standalone height when it fits. If iOS supplies
-     less space, bound the whole app and let its existing flex layout
-     handle that size. All controls keep their original styles. */
-  html.is-standalone, html.is-standalone body, html.is-standalone .screen {
-    height: 100vh;
-    max-height: 100%;
-    max-height: min(100%, var(--vh100, 100%));
-  }
+  /* Only active when a displayed game button is outside the hit-test area. */
+  html.is-standalone #scr-game.fit-live-window { height:auto; }
 </style>
 </head>
 <body>
