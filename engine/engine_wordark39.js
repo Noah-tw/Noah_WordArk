@@ -163,11 +163,47 @@ const ArkPron = (() => {
     if(!long||short.some((v,i)=>long[i]!==v))return rt(text,reading);
     return chunks.map((w,i)=>i%2?rt(w,short[(i+1)/2]):esc(w)).join('');
   }
-  // Most sentence readings respell only the target. Other kanji in that
-  // field are context for speech, not furigana. Use exact spans instead of
-  // attaching those kanji to the previous character as a reading.
+  // An example has one source text, its own spoken form, and an optional
+  // display layer. Never derive the audio or the accepted answer from HTML.
+  function annotateExample(r,z){
+    const encoded=window.ArkSentenceKana?.[r.ark.id+String(z.j)];
+    if(!encoded)return;
+    const spans=[],re=/\{([^{}|]+)\|([ぁ-ゖー]+)\}/g;
+    let i=0,m,plain='';
+    while((m=re.exec(encoded))){
+      plain+=encoded.slice(i,m.index);
+      const a=plain.length;
+      plain+=m[1];
+      spans.push([a,plain.length,'<ruby>'+esc(m[1])+'<rt>'+esc(m[2])+'</rt></ruby>']);
+      i=re.lastIndex;
+    }
+    // Reject a stale mapping in its entirety if an example or its target changed.
+    if(plain+encoded.slice(i)!==z.s||spans.some(([a,b])=>
+      z.sp.some(([l,h])=>(a<l&&l<b)||(a<h&&h<b))))return;
+    function range(start,end){
+      let p=start,html='';
+      for(const [a,b,rt] of spans)if(a>=start&&b<=end){
+        html+=esc(z.s.slice(p,a))+rt;p=b;
+      }
+      return html+esc(z.s.slice(p,end));
+    }
+    let p=0,hl='';
+    for(const [a,b] of z.sp){
+      hl+=range(p,a)+'<b>'+range(a,b)+'</b>';
+      p=b;
+    }
+    z.hl=hl+range(p,z.s.length);
+    // A cloze removes the whole target, including any attached reading.
+    if(z.sp.length===1){
+      const [a,b]=z.sp[0];
+      z.rubyStem=range(0,a)+'___'+range(b,z.s.length);
+      z.rubyAnswer=range(a,b);
+    }
+  }
+  // Older decks may have only the target reading. Keep that fallback separate.
   function example(row,z){
     if(!row||!z)return '';
+    if(z.hl?.includes('<ruby>'))return z.hl.replace(/<\/?b>/g,'');
     const [a,b]=z.sp[0],pre=z.s.slice(0,a),post=z.s.slice(b);
     const read=answer(row,z.form);
     if(z.sp.length===1&&read){
@@ -178,7 +214,7 @@ const ArkPron = (() => {
     if(!kanji.test(z.tts)&&z.tts!==z.s)return jpRuby(z.s,z.tts);
     return esc(z.s);
   }
-  return {apply,sample,ruby,answer,example};
+  return {apply,sample,ruby,answer,example,annotateExample};
 })();
 
 
@@ -204,7 +240,9 @@ const Ark39=(()=>{
         html+=esc(s.slice(p,a))+'<b>'+esc(s.slice(a,b))+'</b>';p=b;
       }
       const [a,b]=sp[0];
-      return {s,en,tts,hl:html+esc(s.slice(p)),j:i+1,sp,form:s.slice(a,b),stem:s.slice(0,a)+'___'+s.slice(b)};
+      const slide={s,en,tts,hl:html+esc(s.slice(p)),j:i+1,sp,form:s.slice(a,b),stem:s.slice(0,a)+'___'+s.slice(b)};
+      if(r.id.startsWith('ja_'))ArkPron.annotateExample(r,slide);
+      return slide;
     });
     // The authored slides remain available for cards, examples and cloze.
     // Only the two sentence reconstruction modes share the short sentence pool.

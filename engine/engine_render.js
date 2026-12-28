@@ -538,7 +538,7 @@ function blankCardHtml(q){
       <button class="wc-tts" onclick="G_speakNow()">🔊</button>
     </div>
     ${engLine}
-    <div class="blank-box" lang="${lc.ttsLang}"${rtl}>${q.sentenceDisplay}</div>
+    <div class="blank-box" lang="${lc.ttsLang}"${rtl}>${q.z?.rubyStem??q.sentenceDisplay}</div>
   </div>`;
 }
 
@@ -694,8 +694,8 @@ function G_onMC(btn){
       const box=document.querySelector('.blank-box');
       if(box){
         const fillText=S.lang==='english_ielts'?S.q.answer:(S.q.fillWord||S.q.answer);
-        const filledText=S.q.optReadings?.[fillText]?ArkPron.ruby(fillText,S.q.optReadings[fillText]):
-          S.q.ark?WordCatalog.html(fillText):_displayLearningWord(fillText);
+        const filledText=S.q.z?.rubyAnswer??(S.q.optReadings?.[fillText]?ArkPron.ruby(fillText,S.q.optReadings[fillText]):
+          S.q.ark?WordCatalog.html(fillText):_displayLearningWord(fillText));
         const filled=box.innerHTML.replace('___',`<span class="blank-filled">${filledText}</span>`);
         box.innerHTML=filled;
         // Grammar note: explain why word changed form
@@ -1991,6 +1991,59 @@ function updateLessonMapHeader(){
   if(fill)fill.style.width=pct+'%';
 }
 
+// The landing portrait has its own SVG instance. The ready and result views
+// own their actors independently, even for the same language.
+const LandingPortrait=(()=>{
+  const hello={finnish:'Hei!',french:'Bonjour !',spanish:'¡Hola!',italian:'Ciao!',
+    hebrew:'שלום!',japanese:'こんにちは',english_ielts:'Hello!',german:'Hallo!'};
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let actor=null,id=null,frame=0;
+  function stop(){
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;
+  }
+  function greet(clip){
+    stop();
+    if(!actor)return;
+    actor.seek('idle',0);
+    if(!clip||document.hidden||reduced?.matches)return;
+    const first=performance.now();
+    let prior=-Infinity;
+    function draw(now){
+      const elapsed=Math.max(0,now-first)/1000;
+      if(document.hidden||reduced?.matches||eid('scr-landing').classList.contains('hidden')||
+        elapsed>=window.WordArkCast.seconds){
+        actor.seek('idle',0);frame=0;return;
+      }
+      if(now-prior>=32){actor.seek(clip,elapsed);prior=now;}
+      frame=requestAnimationFrame(draw);
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  function show(lang,animate=false){
+    const lc=LC[lang],bubble=eid('landing-hello'),portrait=eid('landing-portrait');
+    if(!bubble||!portrait)return;
+    bubble.lang=lc.ttsLang.split('-')[0];bubble.dir=lc.rtl?'rtl':'ltr';
+    bubble.textContent=hello[lang];
+    const cast=window.WordArkCast,pick=window.Mascot?.characterFor?.(lang);
+    const character=cast?.cast.find(c=>c.id===pick);
+    const host=eid('landing-actor');
+    if(!character||!document.createElementNS){
+      host.textContent=lc.flag;return;
+    }
+    stop();
+    if(id!==pick||!actor){
+      actor?.destroy();host.textContent='';actor=cast.create(host,pick);id=pick;
+    }
+    eid('landing-gate').style.setProperty('--home-accent','#'+character.tone);
+    portrait.setAttribute('aria-label','Greet '+character.name+' · '+landingName(lang));
+    portrait.onclick=()=>greet('cheer');
+    greet(animate?'hello':null);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)greet(null);});
+  return {show};
+})();
+function landingName(lang){return lang==='english_ielts'?'English':LC[lang].name;}
 let _landingStatsBuildSeq = 0;
 function updateLandingStats(){
   // BUG-FIX (landing-page stats bug): the comment that used to sit here — "this runs
@@ -2080,19 +2133,21 @@ function buildLangGrid(){
 }
 function buildLandingLangs(){
   const row=eid('l-lang-row');if(!row)return;row.innerHTML='';
+  LandingPortrait.show(S.lang);
   Object.values(LC).forEach(lc=>{
     const b=document.createElement('button');
-    b.className='l-lang'+(lc.id===S.lang?' sel':'');
-    const code=LANG_CODE[lc.id]||lc.name.slice(0,2).toUpperCase();
-    b.innerHTML=`<span class="l-lang-flag">${lc.flag}</span><span class="l-lang-code">${lc.id==='english_ielts'?'English':lc.name}</span>`;
-    b.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px;';
-    b.title=lc.name;
+    b.className='l-lang wa-choice'+(lc.id===S.lang?' sel':'');
+    b.type='button';b.dataset.lang=lc.id;
+    b.setAttribute('aria-pressed',String(lc.id===S.lang));
+    b.innerHTML=`<span aria-hidden="true">${lc.flag}</span>${landingName(lc.id)}`;
+    b.setAttribute('aria-label',lc.name);
     b.onclick=()=>{
       // BUG-FIX (silent landing-page language pick): this handler never called SFX at
       // all — unlike G_switchLang() (the in-game language switcher), which does. Fire it
       // first, even on the already-selected no-op tap below, so every tap on this row
       // gives feedback, matching G_switchLang()'s own behavior for the same case.
       SFX.click();
+      LandingPortrait.show(lc.id,true);
       if(lc.id===S.lang){if(Store.failed(lc.id))G_retryLang();return;}
       const switchSeq=++_langSwitchSeq;
       cancelSessionBuild();
@@ -2108,8 +2163,9 @@ function buildLandingLangs(){
       // Reset any in-progress session so next Start uses the new language.
       S.queue=[]; S.qi=0; S.q=null;
       _showLanguageLoadingState();
-      row.querySelectorAll('.l-lang').forEach(x=>x.classList.remove('sel'));
-      b.classList.add('sel');
+      row.querySelectorAll('.l-lang').forEach(x=>{
+        x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b));
+      });
 
       // Ignore a callback from a language the player has already left. Store.load()
       // performs the same guard before it can replace the active catalogue.
