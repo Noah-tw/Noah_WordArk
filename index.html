@@ -15,7 +15,7 @@
      time you ship an actual update after that point. -->
 <script>
   const CACHE_DEV_MODE = false;     // release: allow browser/PWA caching
-  const RELEASE_VERSION = '57-v72-tips-spotlight'; // V72 vocabulary; compact word browser
+  const RELEASE_VERSION = '57-v72-pwa-fit'; // Same lesson data and engine.
   window.APP_VERSION = CACHE_DEV_MODE ? Date.now() : RELEASE_VERSION;
 </script>
 <meta charset="UTF-8">
@@ -51,7 +51,7 @@
           a side effect of genuinely changing the screen size).
           window.forceViewportRecalc() reproduces that by briefly toggling the
           viewport meta tag's viewport-fit between cover/auto. It runs on cold
-          launch, when entering gameplay (engine_actions.js), and on resume
+          launch, on Start, on the first visible round, and on resume
           from background — the gap was also observed recurring after being
           backgrounded a few minutes, not just on a true cold launch. -->
 <script>
@@ -69,9 +69,7 @@
     // content exists — #scr-landing never did, since the very first call above
     // fires before <body> is even parsed, i.e. before landing exists to repaint.
     // This is the same function, called the same way, just at the one missing
-    // moment. It only toggles the viewport meta tag's content attribute for
-    // ~60ms and restores it — no new elements, no reload, nothing touch/click
-    // related — so it can't newly cause a stuck overlay or a dropped tap.
+    // moment. Share the in-flight refresh if startup is still in progress.
     if(window.isStandalonePWA && window.forceViewportRecalc){
       requestAnimationFrame(window.forceViewportRecalc);
     }
@@ -81,23 +79,35 @@
   window.isStandalonePWA = window.navigator.standalone === true ||
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 
-  window.forceViewportRecalc = function(){
-    var vp = document.querySelector('meta[name="viewport"]');
-    if(!vp) return;
-    var original = vp.getAttribute('content');
-    vp.setAttribute('content', original.replace('viewport-fit=cover', 'viewport-fit=auto'));
-    void document.documentElement.offsetHeight; // force sync reflow between the two steps
-    setTimeout(function(){ vp.setAttribute('content', original); }, 60);
-  };
-
   if(window.isStandalonePWA){
+    // Capture cover once, before any temporary switch. Two refresh requests
+    // must never leave a second timer restoring the intermediate auto value.
+    const vp = document.querySelector('meta[name="viewport"]');
+    const cover = vp && vp.getAttribute('content');
+    let restoreTimer = null;
+    function restoreCover(){
+      if(restoreTimer !== null) clearTimeout(restoreTimer);
+      restoreTimer = null;
+      if(cover && vp.getAttribute('content') !== cover) vp.setAttribute('content', cover);
+    }
+    window.forceViewportRecalc = function(){
+      if(!cover || document.hidden || restoreTimer !== null) return;
+      restoreTimer = setTimeout(restoreCover, 60);
+      vp.setAttribute('content', cover.replace('viewport-fit=cover', 'viewport-fit=auto'));
+      void document.documentElement.offsetHeight;
+    };
     // CSS's @media (display-mode:standalone) is unreliable on at least one
     // real device tested — matchMedia read false on a confirmed standalone
     // launch. This class is what CSS actually keys off instead (see styles.css).
     document.documentElement.classList.add('is-standalone');
     window.forceViewportRecalc();
     document.addEventListener('visibilitychange', function(){
-      if(document.visibilityState === 'visible'){ window.forceViewportRecalc(); }
+      if(document.visibilityState === 'visible') window.forceViewportRecalc();
+      else restoreCover();
+    });
+    window.addEventListener('pagehide', restoreCover);
+    window.addEventListener('pageshow', function(e){
+      if(e.persisted) window.forceViewportRecalc();
     });
   }
 </script>
@@ -449,6 +459,7 @@
   var gmPoolIcon  = document.getElementById('gm-pool-icon');
 
   var manualExpand = false; // per-round override, reset whenever the strip re-appears
+  var refreshedFirstRound = false;
 
   function stripVisible(){
     return strip.style.display!=='none' && strip.style.display!=='';
@@ -459,6 +470,20 @@
     if(playing && !manualExpand)      scrGame.classList.add('hdr-collapsed');
     else if(playing && manualExpand)  scrGame.classList.add('hdr-expanded-midround');
     else manualExpand = false; // leaving the round — next round starts collapsed again
+    // Start opens the chooser. Its bottom buttons are still hidden. Refresh
+    // once after the first live round and its collapsed header have painted.
+    if(playing && window.isStandalonePWA && !refreshedFirstRound){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          if(refreshedFirstRound || document.hidden || !stripVisible() ||
+             scrGame.classList.contains('hidden') || scrGame.classList.contains('review-active')) return;
+          const bar = document.getElementById('bot-bar');
+          if(!bar || !Array.from(bar.children).some(b => b.getClientRects().length)) return;
+          refreshedFirstRound = true;
+          window.forceViewportRecalc();
+        });
+      });
+    }
   }
   window.G_toggleHdr = function(){
     // BUG-FIX (silent header fold toggle): this button had no SFX call at all.
