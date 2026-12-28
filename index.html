@@ -15,7 +15,7 @@
      time you ship an actual update after that point. -->
 <script>
   const CACHE_DEV_MODE = false;     // release: allow browser/PWA caching
-  const RELEASE_VERSION = '57-v72-pwa-fullheight'; // Same lesson data and engine.
+  const RELEASE_VERSION = '58-v72-landing-furigana'; // Landing, question controls and Japanese display data.
   window.APP_VERSION = CACHE_DEV_MODE ? Date.now() : RELEASE_VERSION;
 </script>
 <meta charset="UTF-8">
@@ -161,18 +161,19 @@
 <!-- ====================================================  LANDING  ==================================================== -->
 <div id="scr-landing" class="screen">
 <div class="l-inner">
-  <!-- Hero -->
-  <div class="l-hero">
-    <div class="l-owl-wrap"><div class="l-owl">🦜</div></div>
-    <div class="l-title">Noah's <em>WordArk</em></div>
-    <div class="l-byline">crafted by <span class="l-byline-emphasis">Noah</span></div>
-    <div class="l-sub">Learn languages by playing</div>
-  </div>
-
-  <!-- Language picker -->
-  <div class="l-lang-section">
-    <span class="l-lang-label">Language</span>
-    <div class="l-langs" id="l-lang-row"></div>
+  <div class="wa-gate" id="landing-gate" lang="en">
+    <div class="wa-brand">
+      <h1 class="wa-logo">Noah's <span>WordArk</span></h1>
+    </div>
+    <button type="button" class="wa-portrait" id="landing-portrait" aria-label="Greet the mascot">
+      <span class="wa-disc" aria-hidden="true"></span>
+      <span class="wa-glint wa-starone" aria-hidden="true">✦</span>
+      <span class="wa-glint wa-startwo" aria-hidden="true">✦</span>
+      <span class="wa-actor" id="landing-actor" aria-hidden="true"></span>
+      <span class="wa-hello" id="landing-hello" lang="fi">Hei!</span>
+    </button>
+    <div class="wa-pick-head" id="landing-pick">Choose a language</div>
+    <div class="wa-languages" id="l-lang-row" role="group" aria-labelledby="landing-pick"></div>
   </div>
 
   <!-- Progress stats -->
@@ -203,9 +204,8 @@
     <div class="g-tabs" role="group" aria-label="Study sections">
       <button class="g-tab on" aria-pressed="true" data-t="play"   onclick="G_tab('play')">Game</button>
       <button class="g-tab" aria-pressed="false" data-t="review" onclick="G_tab('review')">Review</button>
-      <button class="g-tab" id="rtip-open" data-t="tips" aria-pressed="false" aria-label="Language Tips" aria-controls="rtip-panel" onclick="G_tab('tips')"><span class="tip-bulb" aria-hidden="true">💡</span>Tips</button>
+      <button class="g-tab" id="rtip-open" data-t="tips" aria-pressed="false" aria-label="Language Tips" aria-controls="rtip-panel" onclick="G_tab('tips')">Tips</button>
     </div>
-    <button class="btn-cfg" onclick="G_openOv('ov-modes')" title="Question modes">🎮</button>
     <button class="btn-lang-sw" id="cur-lang" onclick="G_openOv('ov-lang')">
       <span class="blsw-flag">🇫🇮</span>
       <span class="blsw-code">FI</span>
@@ -225,6 +225,7 @@
         <div class="romaji-track"><div class="romaji-thumb" style="left:14px"></div></div>
         <span>Rōmaji</span>
       </button>
+      <button class="btn-cfg" onclick="G_openOv('ov-modes')" title="Question modes" aria-label="Question types">🎮</button>
       <!-- Fold back to the mini strip — only shown after a manual unfold mid-round
            (G_toggleHdr). Lives inside the existing subbar row so unfolding never
            adds a new row/height, just restores panel 1+2 to their normal size. -->
