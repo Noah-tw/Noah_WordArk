@@ -15,7 +15,7 @@
      time you ship an actual update after that point. -->
 <script>
   const CACHE_DEV_MODE = false;     // release: allow browser/PWA caching
-  const RELEASE_VERSION = '57-v72-pwa-fit'; // Same lesson data and engine.
+  const RELEASE_VERSION = '57-v72-pwa-window'; // Same lesson data and engine.
   window.APP_VERSION = CACHE_DEV_MODE ? Date.now() : RELEASE_VERSION;
 </script>
 <meta charset="UTF-8">
@@ -26,86 +26,92 @@
 <meta name="apple-mobile-web-app-title" content="WordArk">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#58CC02">
-<!-- FIX (Aug 2026, iPhone bottom-gap): on iOS Safari, 100dvh can settle on the
-     wrong value on first paint — especially here, since html/body deliberately
-     never scroll (overflow:hidden, to stop pull-to-refresh), so Safari's toolbar
-     never gets the scroll cue it normally uses to finish sizing the viewport.
-     This measures the real visible viewport with JS and republishes it as
-     --vh100; styles.css prefers --vh100 over 100dvh wherever the game must
-     fill the screen exactly, and falls back to 100dvh until this first runs.
-     This path is for ordinary Safari-tab visits.
-
-     Standalone PWA has a related but different bug, confirmed through device
-     testing: iOS's "dynamic" viewport metrics (100dvh, window.innerHeight,
-     visualViewport.height) can settle on a too-small value on cold launch and
-     never self-correct on their own — only a manual device rotation fixed it,
-     proving these were genuinely stuck, not just read too early. Two fixes,
-     both scoped to html.is-standalone (added by the script below) so ordinary
-     Safari-tab visits are untouched:
-       1. styles.css uses the STATIC 100vh unit instead of dvh for standalone
-          — it isn't subject to the same cold-launch bug, and standalone has
-          no browser toolbar to make 100vh overflow (the usual reason it's
-          avoided on mobile).
-       2. Even with correct layout numbers, the actual painted pixels can stay
-          stale until something forces a real repaint (rotation does this as
-          a side effect of genuinely changing the screen size).
-          window.forceViewportRecalc() reproduces that by briefly toggling the
-          viewport meta tag's viewport-fit between cover/auto. It runs on cold
-          launch, on Start, on the first visible round, and on resume
-          from background — the gap was also observed recurring after being
-          backgrounded a few minutes, not just on a true cold launch. -->
+<!-- Safari tabs follow the visible area. Installed WordArk keeps its
+     viewport declaration stable during launch, play, and rotation. -->
 <script>
+  window.isStandalonePWA = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
   function setRealVH(){
-    const h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-    document.documentElement.style.setProperty('--vh100', h + 'px');
+    const visible = window.visualViewport && window.visualViewport.height;
+    // A transient, short visualViewport reading alone should not resize the game.
+    // CSS also limits all three boxes to their actual containing block.
+    const h = window.isStandalonePWA
+      ? Math.max(window.innerHeight, visible || 0)
+      : (visible || window.innerHeight);
+    if(h > 0) document.documentElement.style.setProperty('--vh100', h + 'px');
   }
   setRealVH();
   window.addEventListener('resize', setRealVH);
   window.addEventListener('orientationchange', function(){ setTimeout(setRealVH, 50); });
-  window.addEventListener('load', function(){
-    requestAnimationFrame(setRealVH);
-    // FIX (Aug 2026, landing-screen cold-launch gap): #scr-game (on Start) and
-    // resume-from-background already re-run forceViewportRecalc() once real
-    // content exists — #scr-landing never did, since the very first call above
-    // fires before <body> is even parsed, i.e. before landing exists to repaint.
-    // This is the same function, called the same way, just at the one missing
-    // moment. Share the in-flight refresh if startup is still in progress.
-    if(window.isStandalonePWA && window.forceViewportRecalc){
-      requestAnimationFrame(window.forceViewportRecalc);
-    }
-  });
+  window.addEventListener('load', function(){ requestAnimationFrame(setRealVH); });
   if(window.visualViewport){ window.visualViewport.addEventListener('resize', setRealVH); }
 
-  window.isStandalonePWA = window.navigator.standalone === true ||
-    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-
   if(window.isStandalonePWA){
-    // Capture cover once, before any temporary switch. Two refresh requests
-    // must never leave a second timer restoring the intermediate auto value.
+    const root = document.documentElement;
+    root.classList.add('is-standalone');
     const vp = document.querySelector('meta[name="viewport"]');
     const cover = vp && vp.getAttribute('content');
+    let frame = null;
     let restoreTimer = null;
-    function restoreCover(){
-      if(restoreTimer !== null) clearTimeout(restoreTimer);
-      restoreTimer = null;
-      if(cover && vp.getAttribute('content') !== cover) vp.setAttribute('content', cover);
+    let tried = false;
+
+    // Keep the v112 fallback only for a full-width iPhone window reporting
+    // a missing status-bar height while still applying the top safe inset.
+    // Screen dimensions are a cross-check only, never a layout size.
+    function missingInset(){
+      const vv = window.visualViewport;
+      if(navigator.standalone !== true || !vv || !window.screen ||
+         window.innerWidth >= window.innerHeight || Math.abs(screen.width - innerWidth) > 1 ||
+         Math.abs(vv.scale - 1) > 0.01 || Math.abs(vv.offsetTop) > 1 ||
+         Math.abs(vv.height - innerHeight) > 1) return false;
+      const top = parseFloat(getComputedStyle(root).getPropertyValue('--sat'));
+      return top > 1 && Math.abs(screen.height - innerHeight - top) <= 1;
     }
+    function restoreCover(){
+      if(restoreTimer === null) return;
+      clearTimeout(restoreTimer);
+      restoreTimer = null;
+      vp.setAttribute('content', cover);
+      // The old (auto) height can still be visible in this task.
+      if(!document.hidden) requestAnimationFrame(setRealVH);
+    }
+    function suspend(){
+      if(frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      restoreCover();
+      tried = false;
+    }
+    // Called by the existing Start handler, on load, and on return to the app.
+    // No viewport mutation in the normal case. Never retry in a resize loop.
     window.forceViewportRecalc = function(){
-      if(!cover || document.hidden || restoreTimer !== null) return;
-      restoreTimer = setTimeout(restoreCover, 60);
-      vp.setAttribute('content', cover.replace('viewport-fit=cover', 'viewport-fit=auto'));
-      void document.documentElement.offsetHeight;
+      if(document.hidden) return;
+      setRealVH();
+      if(frame !== null) return;
+      frame = requestAnimationFrame(function(){
+        frame = null;
+        if(document.hidden) return;
+        // A resume can deliver the previous orientation's size before paint.
+        setRealVH();
+        if(tried || !cover || !cover.includes('viewport-fit=cover') || !missingInset()) return;
+        frame = requestAnimationFrame(function(){
+          frame = null;
+          if(document.hidden) return;
+          setRealVH();
+          if(!missingInset()) return;
+          tried = true;
+          restoreTimer = setTimeout(restoreCover, 60);
+          vp.setAttribute('content', cover.replace('viewport-fit=cover', 'viewport-fit=auto'));
+          void root.offsetHeight;
+        });
+      });
     };
-    // CSS's @media (display-mode:standalone) is unreliable on at least one
-    // real device tested — matchMedia read false on a confirmed standalone
-    // launch. This class is what CSS actually keys off instead (see styles.css).
-    document.documentElement.classList.add('is-standalone');
-    window.forceViewportRecalc();
+    window.addEventListener('load', window.forceViewportRecalc);
     document.addEventListener('visibilitychange', function(){
-      if(document.visibilityState === 'visible') window.forceViewportRecalc();
-      else restoreCover();
+      if(document.hidden) suspend();
+      else window.forceViewportRecalc();
     });
-    window.addEventListener('pagehide', restoreCover);
+    window.addEventListener('pagehide', suspend);
     window.addEventListener('pageshow', function(e){
       if(e.persisted) window.forceViewportRecalc();
     });
@@ -115,6 +121,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Outfit:wght@700;800;900&family=Rubik:wght@500;600;700;800;900&family=Playfair+Display:wght@700;900&family=DM+Mono:wght@500&family=Noto+Sans+Hebrew:wght@500;700;900&display=swap" rel="stylesheet">
 <script>document.write('<link rel="stylesheet" href="styles.css?v='+encodeURIComponent(window.APP_VERSION)+'">');</script>
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
+<style>
+  /* Keep the original standalone height when it fits. If iOS supplies
+     less space, bound the whole app and let its existing flex layout
+     handle that size. All controls keep their original styles. */
+  html.is-standalone, html.is-standalone body, html.is-standalone .screen {
+    height: 100vh;
+    max-height: 100%;
+    max-height: min(100%, var(--vh100, 100%));
+  }
+</style>
 </head>
 <body>
 
@@ -459,7 +475,6 @@
   var gmPoolIcon  = document.getElementById('gm-pool-icon');
 
   var manualExpand = false; // per-round override, reset whenever the strip re-appears
-  var refreshedFirstRound = false;
 
   function stripVisible(){
     return strip.style.display!=='none' && strip.style.display!=='';
@@ -470,20 +485,6 @@
     if(playing && !manualExpand)      scrGame.classList.add('hdr-collapsed');
     else if(playing && manualExpand)  scrGame.classList.add('hdr-expanded-midround');
     else manualExpand = false; // leaving the round — next round starts collapsed again
-    // Start opens the chooser. Its bottom buttons are still hidden. Refresh
-    // once after the first live round and its collapsed header have painted.
-    if(playing && window.isStandalonePWA && !refreshedFirstRound){
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          if(refreshedFirstRound || document.hidden || !stripVisible() ||
-             scrGame.classList.contains('hidden') || scrGame.classList.contains('review-active')) return;
-          const bar = document.getElementById('bot-bar');
-          if(!bar || !Array.from(bar.children).some(b => b.getClientRects().length)) return;
-          refreshedFirstRound = true;
-          window.forceViewportRecalc();
-        });
-      });
-    }
   }
   window.G_toggleHdr = function(){
     // BUG-FIX (silent header fold toggle): this button had no SFX call at all.
