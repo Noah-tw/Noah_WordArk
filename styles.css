@@ -2932,3 +2932,31 @@ html.is-standalone #bot-bar{position:static;}
   .ready-card-inner{padding-block:10px;gap:7px}
   #q-area:has(>.ready-dual){padding-block:10px}
 }
+
+/* Short spoken examples have a separate role from the phonetic transcription. */
+.word-audio-example{line-height:1.65;color:var(--learn-translation);overflow-wrap:anywhere}
+.word-audio-example>span{font:800 var(--ui-control)/1.4 var(--learn-copy);color:var(--ink2);margin-inline-end:3px}
+.word-audio-example bdi{font-weight:800;text-wrap:balance}
+.word-audio-example rt{color:inherit}
+.intro-card>.word-audio-example,.wcard>.word-audio-example,.mbtn .word-audio-example{
+  text-align:center;align-self:center;max-width:100%;margin:4px auto 6px
+}
+.jp-unit{display:inline-block;vertical-align:baseline;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.jp-card .wc-sent-row{position:relative}
+.jp-card .wc-sent-tts{position:absolute;top:9px;right:0}
+.jp-card .wc-sent-body{padding-inline:9px}
+.jp-card .wc-sent-toggle{max-width:calc(100% - 52px)}
+.rtip-note .rtip-preview{align-items:center}
+.rtip-note .rtip-icon{background:var(--blue-lt)}
+.rtip-note .rtip-term{line-height:1.28;text-wrap:balance}
+.rtip-note .rtip-zh{text-wrap:pretty}
+.rtip-more{pointer-events:none;display:block;width:42px;margin-right:10px;text-align:center;
+  font:800 1.6rem/1 var(--learn-copy);color:var(--learn-translation)}
+.ic-note .ic-note-title{font:900 var(--learn-medium)/1.28 var(--learn-copy);color:var(--learn-ink);text-wrap:balance}
+.ic-note .ic-en.ic-en-sub,.ic-note .ic-zh{text-align:left;line-height:1.55;overflow-wrap:anywhere;text-wrap:pretty}
+.ic-note .ic-en.ic-en-sub{margin-top:12px}
+.ic-note .ic-zh{border-top:1.5px solid var(--border);padding-top:12px}
+
+
+.ic-note .ic-zh{color:var(--learn-zh)}
+.rtip-note .rtip-more{flex:none;width:24px;margin-right:12px}
