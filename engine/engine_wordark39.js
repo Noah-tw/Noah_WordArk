@@ -55,12 +55,32 @@ const ArkPron = (() => {
     if(v.id==='fr_0532')v.voice='je peux ?';
     if(v.id==='ja_2369')v.voice='させてくれる';
   }
+  // Break only at approved boundaries. A ruby base and its reading always travel together.
+  function layout(text,html,cls='jp-unit'){
+    if(!text)return html;
+    const marks=window.ArkJapaneseBreaks?.[text];
+    if(!Array.isArray(marks)||!marks.length)return html;
+    const runs=html.match(/<ruby>[^<>]*<rt>[^<>]*<\/rt><\/ruby>|<wbr>|&(?:[a-z]+|#\d+);|[^<&]/gu);
+    if(!runs||runs.join('')!==html)return html;
+    let n=0,part='',out='';
+    const wrap=s=>'<span class="'+cls+'">'+s+'</span>';
+    for(const run of runs){
+      if(run==='<wbr>')continue;
+      if(part&&marks.includes(n)){out+=wrap(part);part=''}
+      part+=run;
+      n+=run.startsWith('<ruby>')?run.indexOf('<rt>')-6:run[0]==='&'?1:run.length;
+    }
+    return out&&part&&n===text.length?out+wrap(part):html;
+  }
+  function label(text,reading){return layout(text,ruby(text,reading))}
   function sample(r){
     if(!r?.saySample)return '';
-    const jp=r.lang==='japanese';
-    const form=jp?ruby(r.saySample,r.voice):esc(r.saySample);
-    return '<div class="word-audio-example" dir="ltr"><span lang="en">e.g.</span> <bdi dir="auto"'+(jp?' lang="ja"':'')+'>'+form+'</bdi></div>';
+    const jp=r.lang==='japanese',v=r.saySample;
+    const form=jp?label(v,r.voice):esc(v);
+    const lang=jp?'ja':LC[r.lang]?.ttsLang||'';
+    return '<span class="word-audio-example" dir="ltr"><span lang="en">e.g.</span> <bdi dir="auto" lang="'+esc(lang)+'">'+form+'</bdi></span>';
   }
+
   // The ten original hand-written romanizations take precedence. Other
   // readings use the game's kana map with the same ou/uu notation.
   function roman(reading,id){
@@ -192,9 +212,12 @@ const ArkPron = (() => {
     }
     // Break hints must never split a reading or the highlighted answer.
     const stops=[...cuts].map(c=>c.charCodeAt(0)-64).filter(x=>x>0&&x<z.s.length&&
+      !/^[。、，！？）」』々ぁぃぅぇぉっゃゅょァィゥェォッャュョー]/u.test(z.s.slice(x))&&
+      !/[（「『]$/u.test(z.s.slice(0,x))&&
       !spans.some(([a,b])=>a<x&&x<b)&&!z.sp.some(([a,b])=>a<x&&x<b));
     function compose(gap){
-      let p=0,html='',i=0;
+      let p=0,html='',i=0,clause='';
+      const grouped=stops.some(end=>/[。！？][　 ]*$/u.test(z.s.slice(0,end)));
       for(const end of [...stops,z.s.length]){
         let chunk='';
         while(i<z.sp.length&&z.sp[i][1]<=end){
@@ -203,7 +226,10 @@ const ArkPron = (() => {
           p=b;
         }
         chunk+=range(p,end);p=end;
-        html+=stops.length?'<span class="jp-unit">'+chunk+'</span>':chunk;
+        clause+=stops.length?'<span class="jp-unit">'+chunk+'</span>':chunk;
+        if(end===z.s.length||/[。！？][　 ]*$/u.test(z.s.slice(0,end))){
+          html+=grouped?'<span class="jp-unit">'+clause+'</span>':clause;clause='';
+        }
       }
       return html;
     }
@@ -237,7 +263,7 @@ const ArkPron = (() => {
     }
     return answer(row,z.form)||z.form;
   }
-  return {apply,sample,ruby,answer,example,annotateExample,cue};
+  return {apply,sample,ruby,answer,example,annotateExample,cue,layout,label};
 })();
 
 
@@ -303,7 +329,7 @@ const Ark39=(()=>{
       .replace(/[^\p{L}\p{N}\u3099\u309a]+/gu,'').normalize('NFC');
   }
   const search=(r,q)=>!q?.trim()||(/^\d{4}$/.test(q.trim())?r.ark.id===q.trim():r._search.includes(searchKey(q)));
-  const label=r=>r.lang==='japanese'?ArkPron.ruby(r.word,r.reading):esc(r.word);
+  const label=r=>r.lang==='japanese'?ArkPron.label(r.word,r.reading):esc(r.word);
   const gloss=r=>r.meaning;
   const grammarHints={
   "finnish": {

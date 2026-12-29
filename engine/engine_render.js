@@ -149,7 +149,7 @@ function showIntroCard(q,mode){
   const tts=r.ark?r.voice:isJP?(r.reading||r.word):(isIELTS?_englishSpeech(r):r.word);
   const rtl=lc.rtl?' dir="rtl"':'';
 
-  const wordHtml=isJP?ArkPron.ruby(word,reading):word;
+  const wordHtml=isJP?ArkPron.label(word,reading):word;
 
   area.scrollTop=0;
   // Cleaner UI layout for IELTS definitions vs other languages
@@ -384,7 +384,7 @@ function wordCardHtml(q){
 
   const display = q.ark?q.displayWord:_displayLearningWord(q.displayWord);
   const primary=(lc.type==='japanese'&&q.displayReading)
-    ?ArkPron.ruby(display,q.displayReading)
+    ?ArkPron.label(display,q.displayReading)
     :display;
 
 
@@ -497,7 +497,7 @@ function mcHtml(options, q){
     const rtlAttr=scriptMode?' dir="rtl"':'';
     const langAttr=' lang="'+(q?.mode==='definition'?'en':lc.ttsLang)+'"';
     const isMeaningOption=q?.mode==='definition';
-    const displayOption=q?.ark?(q.optReadings?.[o]?ArkPron.ruby(o,q.optReadings[o]):WordCatalog.html(o)):isMeaningOption?o.trim():_displayLearningWord(o);
+    const displayOption=q?.ark?(lc.type==='japanese'&&!isMeaningOption?ArkPron.label(o,q.optReadings?.[o]):WordCatalog.html(o)):isMeaningOption?o.trim():_displayLearningWord(o);
     const lockCls=isListenWord?' mc-locked':'';
     const lockDisabled=isListenWord?' disabled':'';
     return `<button class="mc-opt${lockCls}"${lockDisabled} data-a="${e}" onclick="G_onMC(this)">
@@ -647,26 +647,41 @@ function renderQ(q){
 // Wrong answer: shake + red, player can try again. Correct: lock + green + next.
 
 
-// Grade immediately. Let the actual end of the learner's selection time the sentence.
-// A replay, navigation or a second selection invalidates both stages.
-function _answerThenSentence(q,record,word){
+// Grade immediately. Time each pause from the actual end of the selection.
+// A replay or a change of question, board, tab or language invalidates both stages.
+function _answerThenSentence(q,record,word,board=null){
   const epoch=_speechEpoch, lang=S.lang, code=getLc().ttsLang;
-  const full=q.z?.tts||q.tts;
-  let ended=false;
+  const full=board?q.tts:(q.z?.tts||q.tts);
   const active=()=>epoch===_speechEpoch&&S.q===q&&S.lang===lang&&S.phase==='done'&&
-    S.activeTab==='play'&&!S._introCard&&!S._interstitialQ&&!S._viewingLessonMap&&!document.hidden;
-  const complete=ok=>{
-    if(ended||!active())return;
-    ended=true;
-    if(!full||ok!==false&&word===full)return;
+    (!board||S.ct===board)&&S.activeTab==='play'&&!S._introCard&&!S._interstitialQ&&
+    !S._viewingLessonMap&&!document.hidden;
+  const later=(fn,delay)=>{
     _qTtsTimer=setTimeout(()=>{
-      if(!active()){if(epoch===_speechEpoch)_qTtsTimer=null;return;}
+      if(epoch!==_speechEpoch)return;
       _qTtsTimer=null;
-      _speakQuestion(q,full,.85);
-    },ok===false?0:240);
+      if(active())fn();
+    },delay);
   };
-  _sayLearning(record,word,code,.90,false,complete);
+  const complete=()=>{if(full)_speakQuestion(q,full,.85);};
+  const speak=retry=>{
+    let settled=false;
+    // Guaranteed playback also covers repeated tiles that happen to be identical.
+    _sayLearning(record,word,code,board?1:.90,false,ok=>{
+      if(settled||!active())return;
+      settled=true;
+      if(ok===false){
+        if(!retry){later(()=>speak(true),160);return;}
+        if(word===full){toast('Audio unavailable. Tap 🔊 to retry.',2500);return;}
+        toast('Could not play the selected sound.',2000);
+      }else if(word===full)return;
+      later(complete,board?240:420);
+    });
+  };
+  if(!active())return;
+  // A long-vowel mark or small tsu has no sound on its own.
+  if(word)speak(false);else complete();
 }
+
 function G_onMC(btn){
   if(!S.q||S._introCard||!S.q.options||S.q.mode==='listeningWord'&&!S.q._heard)return;
   if(S.phase==='done')return;
@@ -847,7 +862,7 @@ function G_stPut(i){
   const word=st.avail[i];
   if(!word)return;
   _cancelQueuedTTS();
-  const tileCue=S.q.ark?_getCoreWord(word):_displayLearningWord(word);
+  const tileCue=S.q.ark?_getCoreWord(word).replace(/^[¿¡«“"]+/u,''):_displayLearningWord(word);
 
   const q=S.q;
   // Use answerTiles (per-token array) when available; fall back to splitting answerClean
@@ -1059,35 +1074,7 @@ function G_ctTap(idx){
   const isCorrect=_nfkc(tile.char)===_nfkc(ct.slots[slotIdx].char);
   const isLastLetter=isCorrect && ct.slots.filter(s=>!s.filled).length===1;
 
-  // BUG-FIX (last letter silent, take 2): the previous fix ("always speak the tapped
-  // letter" + a fixed 1000ms delay before the full-word replay) assumed a single HE/
-  // kana character's audio always resolves within 1000ms. It doesn't: Hebrew/Japanese
-  // have no dictionary-audio fallback (that tier is English-only, see
-  // _isEnglishSingleToken in engine_data.js), so a single letter always goes through
-  // Google's network waterfall — whose OWN configured per-source timeout (1500ms,
-  // patient mode) already exceeds the 1000ms budget. A legitimately-succeeding-but-
-  // slightly-slow response was routinely still arriving AFTER the 1000ms timer had
-  // already called TTS.stop() to make room for the word-complete audio, so the last
-  // letter's sound was cut off before it ever played — every time, not just sometimes.
-  // Fix: make the wait event-driven instead of a fixed guess. TTS.say() now takes an
-  // optional onEnded callback (engine_data.js), fired once THIS utterance's audio
-  // truly finishes, however long that actually takes. Use it to fire the completed-
-  // word audio right after the last letter is really, audibly done. A generous 3000ms
-  // timer stays as a pure safety net (should never normally be reached) so a total
-  // audio failure still can't leave the round with no completion sound at all.
-  if(isLastLetter){
-    const current=S.q,board=S.ct;
-    const completedWord=S.q.tts, completedLang=LC[S.lang].ttsLang;
-    const playCompletedWord=()=>{TTS.stop();TTS.say(completedWord,completedLang,0.85);};
-    _scheduleQueuedTTS(playCompletedWord,3000); // safety net
-    const pending=_qTtsTimer;
-    TTS.say(tile.char, LC[S.lang].ttsLang, 1.0, true, ()=>{
-      if(S.q!==current||board!==S.ct||S._introCard||_qTtsTimer!==pending)return;
-      _scheduleQueuedTTS(playCompletedWord,100); // real trigger — supersedes the safety net above
-    });
-  } else {
-    TTS.say(tile.char, LC[S.lang].ttsLang, 1.0);
-  }
+  if(!isLastLetter)TTS.say(tile.char,LC[S.lang].ttsLang,1);
 
   if(isCorrect){
     // CORRECT letter
@@ -1104,6 +1091,7 @@ function G_ctTap(idx){
       SFX.done();
       showFeedback(true,null);
       showNextBtn();
+      _answerThenSentence(S.q,null,tile.char,ct);
     }
 
 
@@ -1186,7 +1174,7 @@ function renderKS(q){
   const rawSize=Math.floor((availW-gapTotal)/n);
   const cs=Math.max(28,Math.min(52,rawSize));
   // Show kanji word + meaning as context
-  const wordDisplay=ArkPron.ruby(q.displayWord,q.displayReading);
+  const wordDisplay=ArkPron.label(q.displayWord,q.displayReading);
   area.innerHTML=`
     <div class="wcard">
       <div class="wc-top">
@@ -1280,29 +1268,8 @@ function G_ksTap(idx){
   const isCorrect=S.q.ark?tile.char===ct.slots[slotIdx].char:_kanaMatch(tile.char, ct.slots[slotIdx].char);
   const isLastChar=isCorrect && ct.slots.filter(s=>!s.filled).length===1;
 
-  // BUG-FIX (last kana silent, take 2): same root cause and same fix as G_ctTap —
-  // see the comment there. Single-character HE/JA audio has no dictionary fallback
-  // and always goes through Google's network waterfall, whose own per-source timeout
-  // (1500ms patient) already exceeds the old fixed 1000ms wait, so the last kana's
-  // sound was reliably cut off before the word-complete audio was scheduled. Now
-  // event-driven via TTS.say()'s onEnded callback, with a 3000ms safety-net timer.
   const spoken=kanaTileSpeech(tile.char,S.q);
-  if(!spoken){
-    // Sokuon has timing but no stand-alone syllable. Keep the tap cue.
-    if(isLastChar)TTS.say(S.q.tts,LC[S.lang].ttsLang,1.0);
-  }else if(isLastChar){
-    const current=S.q,board=S.ct;
-    const completedWord=S.q.tts, completedLang=LC[S.lang].ttsLang;
-    const playCompletedWord=()=>{TTS.stop();TTS.say(completedWord,completedLang,0.85);};
-    _scheduleQueuedTTS(playCompletedWord,3000); // safety net
-    const pending=_qTtsTimer;
-    TTS.say(spoken, LC[S.lang].ttsLang, 1.0, true, ()=>{
-      if(S.q!==current||board!==S.ct||S._introCard||_qTtsTimer!==pending)return;
-      _scheduleQueuedTTS(playCompletedWord,100); // real trigger — supersedes the safety net above
-    });
-  } else {
-    TTS.say(spoken, LC[S.lang].ttsLang, 1.0);
-  }
+  if(spoken&&!isLastChar)TTS.say(spoken,LC[S.lang].ttsLang,1);
 
   if(isCorrect){
     SFX.pop();
@@ -1316,6 +1283,7 @@ function G_ksTap(idx){
       SFX.done();
       showFeedback(true,null);
       showNextBtn();
+      _answerThenSentence(S.q,null,spoken,ct);
     }
 
 
@@ -1368,21 +1336,8 @@ function G_ksHint(){
 // ── Matching ───────────────────────────────────────────────
 // Soft wrap points for the longest compounds. No spaces are inserted in
 // the spelling or reading and neither the answer nor the voice is changed.
-const matchBreaks=new Map([
- 'じゅうにがつ|にじゅうごにち','かみさまの|しゅくふくが|ありますように','神様の|祝福が|ありますように。',
- 'こうきょう|りょうきんの|せいきゅうしょ','公共料金の|請求書','しはらい|きげんを|すぎている','支払い|期限を|過ぎている',
- 'どんどん|じょうたつする','どんどん|上達する','たいりょくを|おんぞんする','体力を|温存する',
- 'おたんじょうび|おめでとう','お誕生日|おめでとう！','しっかり|こてい|されている','しっかり|固定|されている',
- 'かたみちの|こうくうけん','おうふくの|こうくうけん','うんてん|めんきょしょう','おなまえは|なんですか',
- 'じゅういちじ|はんです','しんしゅく|せいがある','じゅんびが|できている','お名前は|何ですか','準備が|できている',
- 'どのくらい|かかりますか？','おはよう|ございます','トイレット|ペーパー','ショッピング|カート','ショッピング|モール',
- 'クラクションを|鳴らす','クラクションを|ならす','ドリルで|穴を開ける','ドリルで|あなをあける',
- 'アイス|クリーム|ディッシャー','カスタマー|サービス','そういう|こともある','どうぞ、|召し上がれ',
- 'くしゃくしゃ|にする','たんさん|いんりょう','かいちゅう|でんとう','にゅうしつ|けんげん','だっすい|しょうじょう'
-].map(s=>[s.replace(/\|/g,''),s.split('|')]));
 function matchJapaneseText(s){
-  const parts=matchBreaks.get(s);
-  return parts?parts.map(part=>'<span class="match-unit">'+WordCatalog.html(part)+'</span>').join(''):WordCatalog.html(s);
+  return ArkPron.layout(s,WordCatalog.html(s),'match-unit');
 }
 function renderMatching(q){
   const area=eid('q-area');if(!area)return;
@@ -1405,7 +1360,7 @@ function renderMatching(q){
     }
     if(it.side==='word'&&q.ark){
       const form=ArkPron.sample(Store.getById(S.lang,it.id));
-      if(form)dispVal='<span>'+dispVal+form+'</span>';
+      if(form)dispVal='<span class="match-form"><span class="match-value">'+dispVal+'</span>'+form+'</span>';
     }
     const langAttr=' lang="'+(it.side==='word'?lc.ttsLang:'en')+'"';
 
@@ -1673,6 +1628,18 @@ const _usageNotes=[
 ];
 function _usageNote(text){return _usageNotes.find(([prefix])=>text?.startsWith(prefix))}
 
+// The shelf previews one complete sense. Detail, search and pronunciation
+// always use the authored card, including all explanations and examples.
+function _tipSummary(body){
+  const s=String(body||'').trim();
+  if(s.length<=14)return s;
+  const first=s.match(/^(.{3,}?)(?:——|[。！？](?:[」』”])?|；)/u);
+  if(!first||/^(?:字面|直譯|原義|直翻)/.test(first[1]))return s;
+  const end=first[0].replace(/(?:——|；)$/,'');
+  const pairs=[['「','」'],['『','』'],['（','）'],['“','”']];
+  return pairs.some(([a,b])=>end.split(a).length!==end.split(b).length)?s:end;
+}
+
 function _getTipParts(card){
   if(card.term) return {term:card.term, translit:card.translit||null, enBody:card.en, zhBody:card.zh};
   return _splitTipCard(card.en, card.zh);
@@ -1706,6 +1673,13 @@ function tipSpeech(card,term){
 function _tipTranslitAttrs(lc){
   return lc.type==='japanese'?' lang="ja-Latn"'+(S.romaji?'':' hidden'):'';
 }
+function _tipJapanese(term,reading){
+  // The lexical boundary 蛙 / 大海 is inside a run of consecutive kanji.
+  if(term==='井の中の蛙大海を知らず'&&reading==='いのなかのかわずたいかいをしらず'){
+    return ArkPron.layout(term,jpRuby('井の中の蛙','いのなかのかわず')+jpRuby('大海を知らず','たいかいをしらず'));
+  }
+  return ArkPron.layout(term,jpRuby(term,reading));
+}
 function _tipMarkup(card,review){
   const lc=getLc();
   const eyebrow = card._kind==='tip' ? `💡 ${lc.name||'Language'} Tip` : '✨ Keep Going';
@@ -1725,7 +1699,7 @@ function _tipMarkup(card,review){
   // term). Entries without one just show the term as plain text, same as
   // before — nothing breaks for the entries that haven't been given a
   // reading yet.
-  const termForDisplay = (lc.type==='japanese' && card.reading) ? jpRuby(term, card.reading) : term;
+  const termForDisplay = lc.type==='japanese'&&term ? _tipJapanese(term,card.reading) : term;
   const termHtml = term
     ? `<div class="ic-term-row"${rtl}>
          <span class="ic-term${cjk}" data-study-size="${_studySize(term)}" lang="${lc.ttsLang}">${lc.rtl?`<bdi dir="rtl">${term}</bdi>`:termForDisplay}</span>
@@ -1736,16 +1710,24 @@ function _tipMarkup(card,review){
        ${translit?`<div class="ic-translit" dir="ltr"${_tipTranslitAttrs(lc)}>${translit}</div>`:''}`
     : '';
   const note=card._kind==='tip'&&!term?_usageNote(enBody):null;
-  const prose=t=>note&&lc.type==='japanese'
-    ?WordCatalog.html(t).replace(/パンを食べる|コーヒーを飲みます|猫が二匹いる|ねこがにひきいる|パン|べる/g,
-      x=>'<span class="jp-unit" lang="ja">'+x+'</span>'):t;
+  // Use the Japanese in the English explanation to identify the same examples
+  // inside the Chinese explanation, without grouping surrounding Mandarin.
+  const jaWords=lc.type==='japanese'&&card._kind==='tip'
+    ?[...new Set((enBody||'').match(/[一-龯々ぁ-ゖァ-ヶー]+/gu)||[])].sort((a,b)=>b.length-a.length):[];
+  const terms=jaWords.length?new RegExp([...jaWords,'[ぁ-ゖァ-ヶー]+'].join('|'),'gu'):null;
+  const prose=t=>{
+    if(!terms)return t;
+    return WordCatalog.html(t||'').replace(terms,x=>x.length>16?x:
+      '<span class="jp-unit" lang="ja">'+ArkPron.layout(x,x)+'</span>');
+  };
+
   return `<div class="interstitial-card ic-${card._kind}${note?' ic-note':''}">
     <div class="ic-eyebrow">${eyebrow}</div>
     <div class="ic-emoji-badge"><div class="ic-emoji">${card.emoji}</div></div>
     ${termHtml}
     ${note?`<div class="ic-note-title" lang="en">${note[1]}</div>`:''}
-    <div class="ic-en${term||note?' ic-en-sub':''}">${prose(enBody)}</div>
-    <div class="ic-zh">${prose(zhBody)}</div>
+    <div class="ic-en${enBody?.length>78?" ic-long":""}${term||note?' ic-en-sub':''}">${prose(enBody)}</div>
+    <div class="ic-zh${zhBody?.length>30?" ic-long":""}">${prose(zhBody)}</div>
     ${review?TipShelf.nav():'<button class="ic-btn" onclick="G_continueFromInterstitial()">Continue →</button>'}
   </div>`;
 }
@@ -1912,15 +1894,15 @@ function _revCardHtml(r,lc){
   const hint=lc.rtl?_pronunciationLine(r.romaji,r.ipa):r.ipa;
   const reviewTts=r.ark?r.voice:lc.type==='ielts'?_englishSpeech(r):r.word;
   return `<div class="r-card${lc.type==='japanese'?' jp-card':''}" data-card-id="${WordCatalog.html(r.id)}" onclick="G_toggleRevCard(this)">
-    <div class="r-card-toggle">
+    <div class="r-card-toggle${r.saySample?' r-with-form':''}">
       <div style="flex:1;min-width:0;">
         <div class="r-word" lang="${lc.ttsLang}" dir="${lc.rtl?'rtl':'ltr'}">${r.ark?Ark39.label(r):lc.type==='japanese'?jpRuby(r.word,r.reading):reviewWord}</div>
         ${lc.type==='ielts'&&r.pos?`<div class="r-pos">${WordCatalog.html(r.pos)}</div>`:''}
         ${hint?`<div class="r-hint" dir="ltr">${WordCatalog.html(hint)}</div>`:''}
-        ${ArkPron.sample(r)}
         ${lc.type==='japanese'?
           (r.romaji?`<div class="r-hint jp-roman" dir="ltr"${getLc().type!=='japanese'||S.romaji?'':' style="display:none"'}>${r.romaji}</div>`:''):
           (!lc.rtl&&r.reading?`<div class="r-hint">${r.reading}${r.romaji?' · '+r.romaji:''}</div>`:'')}
+        ${ArkPron.sample(r)}
         <div class="r-meaning">${r.meaning||''}</div>
         ${r.zh?`<div class="r-zh" lang="zh-Hant">${r.zh}${r.zh_def?`<span class="r-zh-def"> — ${r.zh_def}</span>`:''}</div>`:''}
       </div>
@@ -2415,15 +2397,14 @@ const TipShelf=(()=>{
     by('back').textContent=sourceText();
     by('list').hidden=false;by('detail').hidden=true;by('tools').hidden=false;
     by('list').innerHTML=hits.map(({card,term,translit,enBody,zhBody,index,note},i)=>{
-      const jp=lc.type==='japanese'&&term&&card.reading;
-      const label=jp?jpRuby(term,card.reading):esc(term||note?.[1]||enBody);
+      const label=lc.type==='japanese'&&term?_tipJapanese(term,card.reading):esc(term||note?.[1]||enBody);
       return `<article class="rtip-item${note?' rtip-note':''}">
        <button class="rtip-preview" onclick="TipShelf.detail(${i})">
         <span class="rtip-icon" aria-hidden="true">${esc(card.emoji)}</span>
         <span class="rtip-text">
           <bdi class="rtip-term" dir="${term&&lc.rtl?'rtl':'ltr'}" lang="${term?lc.ttsLang:'en'}">${label}</bdi>
           ${translit?`<span class="rtip-pron" dir="ltr"${_tipTranslitAttrs(lc)}>${esc(translit)}</span>`:''}
-          <span class="rtip-zh" dir="ltr" lang="zh-Hant">${esc(note?.[2]||zhBody)}</span>
+          <span class="rtip-zh" dir="ltr" lang="zh-Hant">${esc(note?.[2]||_tipSummary(zhBody))}</span>
         </span>
        </button>
        ${term?`<button class="rtip-say" onclick="TipShelf.say(${i})" aria-label="Pronounce tip ${index+1}">🔊</button>`:''}
