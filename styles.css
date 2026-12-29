@@ -2933,30 +2933,69 @@ html.is-standalone #bot-bar{position:static;}
   #q-area:has(>.ready-dual){padding-block:10px}
 }
 
-/* Short spoken examples have a separate role from the phonetic transcription. */
-.word-audio-example{line-height:1.65;color:var(--learn-translation);overflow-wrap:anywhere}
-.word-audio-example>span{font:800 var(--ui-control)/1.4 var(--learn-copy);color:var(--ink2);margin-inline-end:3px}
-.word-audio-example bdi{font-weight:800;text-wrap:balance}
-.word-audio-example rt{color:inherit}
-.intro-card>.word-audio-example,.wcard>.word-audio-example,.mbtn .word-audio-example{
-  text-align:center;align-self:center;max-width:100%;margin:4px auto 6px
+/* A spoken form is a distinct role, shared by every card and match. */
+.word-audio-example{
+  display:flex;align-items:baseline;justify-content:center;gap:7px;
+  box-sizing:border-box;margin:6px auto 7px;padding:3px 12px 4px;
+  width:fit-content;max-width:100%;text-align:center;line-height:1.5;
+  background:#e2f6ff;border-radius:13px;color:#006c96;unicode-bidi:isolate;
 }
-.jp-unit{display:inline-block;vertical-align:baseline;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-.jp-card .wc-sent-row{position:relative}
-.jp-card .wc-sent-tts{position:absolute;top:9px;right:0}
-.jp-card .wc-sent-body{padding-inline:9px}
-.jp-card .wc-sent-toggle{max-width:calc(100% - 52px)}
-.rtip-note .rtip-preview{align-items:center}
+.word-audio-example>span{white-space:nowrap;font:800 var(--ui-control)/1.4 var(--learn-copy);color:#236383}
+.word-audio-example bdi{font-weight:800;min-width:0;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
+.word-audio-example bdi[lang|=ja]{line-height:1.92;line-break:strict;word-break:normal}
+.word-audio-example rt{color:inherit}
+.intro-card>.word-audio-example,.wcard>.word-audio-example{align-self:center;max-width:calc(100% - 18px)}
+.match-form,.match-value{display:block;min-width:0;width:100%;max-width:100%}
+.mbtn .word-audio-example{gap:5px;padding:3px 5px;margin:6px auto 0;pointer-events:none}
+.mbtn .word-audio-example>span{font-size:var(--ui-caption)}
+.match-form .word-audio-example bdi{hyphens:none}
+.match-form .word-audio-example:has(.jp-unit){flex-wrap:wrap;row-gap:0}
+.r-card-toggle.r-with-form{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;column-gap:6px;row-gap:2px;text-align:center}
+.r-card-toggle.r-with-form>div:first-child,.r-card-toggle.r-with-form>div:last-child{display:contents!important}
+.r-card-toggle.r-with-form>div>*{grid-column:1/-1;min-width:0;max-width:100%}
+.r-card-toggle.r-with-form .r-word{grid-row:1;grid-column:2;text-align:center;text-wrap:balance}
+.r-card-toggle.r-with-form .r-fav{grid-row:1;grid-column:1}
+.r-card-toggle.r-with-form .r-tts{grid-row:1;grid-column:3}
+.r-card-toggle.r-with-form :is(.r-meaning,.r-zh,.r-hint){text-align:center;text-wrap:balance}
+.r-card-toggle.r-with-form .word-audio-example{margin:5px auto}
+.r-card-toggle.r-with-form .r-word[dir=rtl]{text-align:center}
+.jp-unit,.match-unit{display:inline-block;max-width:100%;vertical-align:baseline;white-space:normal;
+  word-break:normal;line-break:strict;overflow-wrap:anywhere;hyphens:none}
+.jp-unit:has(>.jp-unit){text-wrap:balance}
+.jp-card :is(.r-word,.wc-word,.intro-word),.match-ja .match-head,.match-ja .match-kana{text-wrap:balance}
+.wcard.jp-card .wc-sent-row{position:relative}
+.wcard.jp-card .wc-sent-body>.wc-sent-tts{position:absolute;top:9px;right:0}
+.wcard.jp-card .wc-sent-body{padding-inline:9px}
+.wcard.jp-card .wc-sent-toggle{max-width:calc(100% - 52px)}
+.rtip-item{position:relative;gap:0;margin-bottom:10px;border-radius:16px}
+.rtip-item .rtip-preview{align-items:flex-start;gap:10px;padding:12px 12px 12px 11px}
+.rtip-item .rtip-text{gap:3px}
+.rtip-item .rtip-term{line-height:1.3;min-height:40px;margin-right:48px;text-wrap:balance;overflow-wrap:anywhere}
+.rtip-item .rtip-term[lang|=ja]{display:block;line-height:1.7;margin-right:0;overflow:visible;-webkit-line-clamp:unset;line-clamp:unset}
+.rtip-item .rtip-term[lang|=ja]::before{content:"";float:right;width:48px;height:39px}
+.rtip-item .rtip-pron{line-height:1.33;color:#626983;text-wrap:pretty}
+.rtip-item .rtip-zh{line-height:1.42;text-wrap:pretty}
+.rtip-item :is(.rtip-zh,.rtip-term:not([lang|=ja]),.rtip-pron:not([hidden])){
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.rtip-item .rtip-icon{height:34px;width:34px;border-radius:11px}
+.rtip-item .rtip-say,.rtip-more{position:absolute;top:7px;right:9px;margin:0;width:44px;height:44px}
+.rtip-note .rtip-preview{align-items:flex-start}
 .rtip-note .rtip-icon{background:var(--blue-lt)}
-.rtip-note .rtip-term{line-height:1.28;text-wrap:balance}
-.rtip-note .rtip-zh{text-wrap:pretty}
-.rtip-more{pointer-events:none;display:block;width:42px;margin-right:10px;text-align:center;
-  font:800 1.6rem/1 var(--learn-copy);color:var(--learn-translation)}
+.rtip-note .rtip-term{min-height:32px}
+.rtip-more{pointer-events:none;display:grid;place-items:center;border-radius:50%;
+ font:800 1.6rem/1 var(--learn-copy);color:var(--learn-translation)}
 .ic-note .ic-note-title{font:900 var(--learn-medium)/1.28 var(--learn-copy);color:var(--learn-ink);text-wrap:balance}
-.ic-note .ic-en.ic-en-sub,.ic-note .ic-zh{text-align:left;line-height:1.55;overflow-wrap:anywhere;text-wrap:pretty}
-.ic-note .ic-en.ic-en-sub{margin-top:12px}
-.ic-note .ic-zh{border-top:1.5px solid var(--border);padding-top:12px}
-
-
-.ic-note .ic-zh{color:var(--learn-zh)}
-.rtip-note .rtip-more{flex:none;width:24px;margin-right:12px}
+.ic-tip .ic-zh{color:var(--learn-zh);text-wrap:pretty}
+.ic-tip .ic-en.ic-en-sub,.ic-tip .ic-zh{width:100%;max-width:32rem;line-height:1.55;overflow-wrap:anywhere}
+.ic-tip .ic-en.ic-en-sub{margin-top:12px}
+.ic-tip .ic-zh{border-top:1.5px solid var(--border);padding-top:12px}
+.ic-note .ic-en.ic-en-sub,.ic-note .ic-zh,.ic-tip .ic-zh.ic-long,.ic-tip .ic-en.ic-en-sub.ic-long{text-align:start;text-wrap:pretty}
+@media (max-width:360px){
+ .rtip-item .rtip-icon{width:30px;height:30px}
+ .rtip-item .rtip-preview{padding:10px 8px;gap:7px}
+ .r-card.jp-card .r-sent{padding-inline:7px 0}
+ .match-ja .mbtn.meaning{padding-inline:3px;font-size:var(--ui-control)}
+ .rtip-item .rtip-say,.rtip-more{right:5px;top:5px}
+ .match-form .word-audio-example{padding-inline:4px;flex-wrap:wrap;row-gap:0}
+}
