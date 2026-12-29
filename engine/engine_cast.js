@@ -1062,17 +1062,17 @@ function tanukiArt(){
  const ear=i=>at(i?204:116,94,G('tea'+i,C(0,0,21,b)+C(1,1,13,'683721')+E(2,4,8,9,'a55033')));
 
  // A single pair of paws throughout the six actions.
- const upper=i=>G('shoulder'+i,P('M0 0',b));
- const lower=i=>G('cuff'+i,P('M0 0','a55c29'))+
+ const upper=i=>G('shoulder'+i,P('M0 0','a55c29'));
+ const lower=i=>G('overCheek'+i,P('M0 0','a55c29'))+G('cuff'+i,P('M0 0','a55c29'))+
   G('toeGroup'+i,P('M-9 8C-15 2 -15 -10 -10 -13Q-7 -16 -4 -14C-2 -18 4 -18 6 -14C14 -15 16 -5 13 3C10 14 -1 16 -9 8Z','71361d')+
     G('pads'+i,E(0,3.2,6.8,5,'b36844')+C(-6.6,-5,2.6,'bc7350')+C(.5,-8,2.75,'bc7350')+C(7,-4.6,2.45,'bc7350')));
  return shadow(73)+
  G('raccoon',G('tail',P('M201 234C232 256 291 232 273 184C261 149 233 162 231 188Q229 210 203 196Z',b)+
  P('M230 193Q232 154 260 169Q269 174 273 185Q259 179 230 193',m)+P('M221 199Q242 201 269 218Q261 231 248 236Q240 219 218 215Z',m))+
  [0,1].map(i=>at(131+58*i,257,G('leg'+i,P('M-12 -34L12 -34L12 -3L-11 -2Z',b)+E(-2+4*i,-6,15,7,m)))).join('')+
- [0,1].map(i=>upper(i)).join('')+
  G('tb',P('M104 221C103 182 122 149 160 149C201 149 216 185 217 220Q217 247 160 246Q105 247 104 221',b)+
  G('patch',E(160,207,34,36,cream)+G('belly',E(160,214,3,2,'d28e4f'))))+
+ [0,1].map(i=>upper(i)).join('')+
  G('th',ear(0)+ear(1)+P('M94 134C97 103 119 81 160 81Q221 81 226 141C230 184 194 183 160 184C111 184 88 174 94 134',b)+
  G('mask',P('M109 132C113 108 131 102 146 111Q160 120 174 111C194 100 208 117 212 136C219 164 191 168 176 155Q160 145 144 155C120 172 96 155 109 132',m))+
  G('buttonNose',E(160,156,19,15,'e1a062')+E(160,149,9,6,'251619')+L('M160 154V158Q154 167 149 159M160 158Q165 167 171 159',2.6,'421e18'))+pairEyes('252625','ffd494')+
@@ -1080,6 +1080,40 @@ function tanukiArt(){
  lower(0)+lower(1))+
  G('magic',at(160,164,at(-30,16,leaf('4aa04b','257436'),1.85)))+G('mist',cloud)+G('tanfx',spray('ts',160,88))+
  [0,1].map(i=>G('beat'+i,L('M-9 2V-16L7 -21V-3',3.2,'b35124')+E(-13,3,6,4.6,'b35124')+E(3,-2,6,4.6,'b35124'))).join('');
+}
+// A tapered contour from shoulder to paw. Use the same tangent on both
+// sides of the elbow, then roll around it when the paw folds over the arm.
+function tanukiFur(h,i,sx,sy,ex,ey,wx,wy,front){
+ const ux=(ex-sx)/31.5,uy=(ey-sy)/31.5;
+ const vx=(wx-ex)/32.5,vy=(wy-ey)/32.5;
+ const bend=Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy);
+ // Fade out the bisector before a fully folded arm can reverse it.
+ const tilt=.5*bend*ramp(Math.hypot(ux+vx,uy+vy),.22,1.27);
+ const a=cos(tilt),b=sin(tilt),r=13.95;
+ const space=(x,y,u,v)=>(along,across)=>
+  (x+u*along+v*across).toFixed(2)+' '+(y+v*along-u*across).toFixed(2);
+ const U=space(sx,sy,ux,uy),V=space(wx,wy,vx,vy);
+ const E=space(ex,ey,ux*a-uy*b,uy*a+ux*b);
+ const F=space(ex,ey,vx*a+vy*b,vy*a-vx*b);
+ const cap=(radius,pt)=>'A'+radius+' '+radius+' 0 0 1 '+pt;
+ function outline(p,end,r0,r1,fromElbow){
+  const side=s=>{
+   const w=b*s;
+   const start=fromElbow?11.7+6.4*w:12+4.4*w;
+   const finish=fromElbow?12.3+4.4*w:11.6+6.4*w;
+   const width=fromElbow?r0:17.3;
+   const taper=fromElbow?12.4:r1;
+   return [p(0,s*r0),p(start,s*width),end(-finish,s*taper),end(0,s*r1)];
+  };
+  const [u,c,d,v]=side(1),[x,f,g,y]=side(-1);
+  return 'M'+u+'C'+c+' '+d+' '+v+cap(r1,y)+'C'+g+' '+f+' '+x+cap(r0,u)+'Z';
+ }
+ const arm=outline(U,E,16.8,r,false);
+ h.path('shoulder'+i,arm);
+ // Bring the same contour over the cheek as the paw comes up to the eye.
+ if(front)h.path('overCheek'+i,arm);
+ h.show('overCheek'+i,front);
+ h.path('cuff'+i,outline(F,V,r,9.8,true));
 }
 function tanukiMove(h,m,t){
  const c=TAU*t/3.2,w=sin(c),wave=+(m===1),j=+(m===2),dr=+(m===3),r=+(m===4),peek=+(m===5);
@@ -1125,55 +1159,80 @@ function tanukiMove(h,m,t){
   const ex=20*yaw+side*23.5*(1-.26*yaw*yaw),ey=133+1.3*knock+.6*side*yaw-168;
   const eyeX=160+faceX+cos(roll)*ex-sin(roll)*ey;
   const eyeY=168+faceY+sin(roll)*ex+cos(roll)*ey;
-  // Swing both joints on arcs. Use the same shoulder and bone lengths
-  // to reach the moving eyes, the belly, or the top of the wave.
-  const upper=31.5,reach=32.5,shoulder=34,level=182;
-  const ox=160+dx,sy=level+bodyY;
+  // Local rotations measured outwards from the downward vertical. A small
+  // amount of shoulder travel lets the elbow stay below the cheek at rest.
+  const upper=31.5,reach=32.5,ox=160+dx;
   const hit=tap[i],phase=t-i*.067;
-  const rest=[68,201,-9],inward=[68,-159,-9];
-  let pose=rest,expose=0;
+  const breath=sin(c-.42*side);
+  const rest=[
+   25+2.3*breath-2.5*side*yaw,
+   -25+3.8*sin(c-.83-.42*side)-side*yaw*2,
+   -25+4.1*sin(c-1.12-.42*side)
+  ];
+  let shoulder=36-.95*side*yaw,level=164+.8*breath;
+  let pose=rest,expose=0,front=0;
   if(wave&&i){
-   const up=hold(t,.095,.62,1.94,2.553);
-   const handbeat=sin(12.55*(t-.63)),delay=sin(12.55*(t-.63)-.47);
-   const swing=hold(t,.405,.68,1.88,2.23);
-   pose=limbMix(rest,[101,32,-22],up);
-   pose[0]+=4.1*swing*delay;
-   pose[1]+=16*swing*handbeat;pose[2]+=14*swing*delay;
-   expose=hold(t,.27,.55,2.06,2.34);
+   const up=hold(t,.09,.53,1.920,2.515);
+   const lag=hold(t,.18,.635,1.985,2.578);
+   const palm=hold(t,.21,.666,2.03,2.642);
+   const sw=hold(t,.39,.68,1.87,2.25),ph=12.55*(t-.63);
+   const dip=pulse(t,.03,.16,.34);
+   shoulder+=3.1*up;level+=4.8*up+1.6*dip;
+   pose=[
+    mix(rest[0],73,up)-6*dip+sw*5.3*sin(ph+.72),
+    mix(rest[1],149,lag)-6*dip+sw*22*sin(ph),
+    mix(rest[2],164,palm)-5*dip+sw*31*sin(ph-.58)
+   ];
+   expose=hold(t,.27,.57,2.06,2.34);
+  }else if(wave){
+   const counter=hold(t,.13,.66,1.98,2.72);
+   pose=limbMix(rest,[33,-34,-43],counter);
   }else if(j){
-   const stretch=max(hold(t,.22,.688,.895,1.25),hold(t,1.31,1.69,1.84,2.3));
-   pose=limbMix(rest,[96,54,-16],stretch);
-   expose=stretch;
+   const step=t+.024*side*(1-2*ramp(t,1.215,1.49));
+   const lift=max(hold(step,.21,.65,.817,1.21),hold(step,1.226,1.67,1.807,2.253));
+   const fore=max(hold(step,.286,.74,.9,1.311),hold(step,1.312,1.752,1.88,2.336));
+   const paw=max(hold(step,.34,.791,.944,1.364),hold(step,1.368,1.817,1.943,2.39));
+   const lean=side*(jump1-jump2);
+   pose=[mix(rest[0],86+6*lean,lift)-4*low,mix(rest[1],130+6*lean,fore)-7.5*low,mix(rest[2],136+8*lean,paw)-12*low];
+   expose=fore;level+=1.8*low-3.2*fly;
   }else if(dr){
-   const poise=limbMix(inward,[40,-51,23],drums);
-   pose=limbMix(poise,[24,-81,21],hit);
-  }else if(r)pose=limbMix(rest,[61,145,-17],ready);
-  else if(peek){
+   const prepare=hold(t,.14,.5,2.39,2.94);
+   const beat=drums*(.5+.5*sin(16*phase));
+   level+=prepare*(13-5*hit);
+   shoulder-=prepare*(2+2*hit);
+   pose=limbMix(rest,[33+2*beat,-111-6*beat,-101-7*beat],prepare);
+   pose=limbMix(pose,[11,-62,-66],hit);
+  }else if(r){
+   pose=limbMix(rest,[46,24,12],ready);
+  }else if(peek){
+   const lift=hold(phase,.104,.657,1.94,2.52);
+   const opener=hold(t,.959,1.295,1.775,2.04)*i;
+   const cheek=hold(phase,2.025,2.341,2.495,2.97);
+   level+=lift*(15-10*opener);shoulder-=lift*(3-5*opener);
    const vx=side*(eyeX-ox)-shoulder,vy=eyeY-bodyY-level,n=Math.hypot(vx,vy);
    const back=(upper*upper+n*n-reach*reach)/(2*n);
    const alt=Math.sqrt(max(0,upper*upper-back*back));
    const tx=(vx*back-vy*alt)/n,ty=(vy*back+vx*alt)/n;
    const angle=Math.atan2(vx-tx,ty-vy)/rad5;
-   const target=[Math.atan2(tx,ty)/rad5,angle,-angle*.55];
-   const lift=hold(phase,.104,.657,1.94,2.52);
-   const opener=hold(t,.959,1.295,1.775,2.04)*i;
-   const cheek=hold(phase,2.025,2.341,2.495,2.97);
-   const prep=limbMix(inward,[45,-68,12],cheek);
+   const target=[Math.atan2(tx,ty)/rad5,-180-angle,-180-angle*.45];
+   const prep=limbMix(rest,[44,-79,-85],cheek);
    pose=limbMix(prep,target,lift);
-   pose=limbMix(pose,[65,28,-18],opener);
+   pose=limbMix(pose,[64,-213,-205],opener);
    expose=opener;
+   front=ramp(lift,.32,.86)*(1-ramp(opener,.24,.89));
   }
-  const [swing,ang,bend]=pose;
-  const bx=shoulder+upper*sin(swing*rad5),by=level+upper*cos(swing*rad5);
-  const [u,v]=toPalm(bx,by,ang,reach);
-  const startX=ox+side*shoulder,elbowX=ox+side*bx,elbowY=by+bodyY;
-  const px=ox+side*u,py=v+bodyY;
+  const [swing,ang,hand]=pose;
+  const startX=ox+side*shoulder,sy=level+bodyY;
+  const elbowX=startX+side*upper*sin(swing*rad5),elbowY=sy+upper*cos(swing*rad5);
+  const px=elbowX+side*reach*sin(ang*rad5),py=elbowY+reach*cos(ang*rad5);
   const size=1+.30*cover*(1-part)+.095*expose+.08*hit;
-  const rot=side*(ang+bend);
-  h.path('shoulder'+i,taperFur(startX,sy,mix(startX,elbowX,.53)+side*1.9,mix(sy,elbowY,.52)-1,elbowX,elbowY,15.9,12.68));
-  h.path('cuff'+i,taperFur(elbowX,elbowY,mix(elbowX,px,.5)+side*1.35,mix(elbowY,py,.5)+.75,px,py,12.65,10.2));
+  const rot=side*(180-hand);
+  tanukiFur(h,i,startX,sy,elbowX,elbowY,px,py,front);
   h.move('toeGroup'+i,px,py,rot,0,0,size,1.04*size);
-  h.move('pads'+i,0,1.1*(1-expose),0,0,0,ramp(expose,.07,.91),ramp(expose,.12,.75));
+  const palmFace=ramp(expose,.12,.88);
+  h.move('pads'+i,side*4*(1-palmFace),0,0,0,0,.48+.52*palmFace,1);
+  h.show('pads'+i,palmFace);
+
 
   const moment=t-(i?(t<1.46?beats[1]:t<2.08?beats[3]:beats[5]):(t<1.25?beats[0]:t<1.77?beats[2]:beats[4]));
   const q=sat(moment/.665);
