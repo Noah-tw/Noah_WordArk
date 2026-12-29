@@ -1,6 +1,6 @@
 // tips_finnish.js — standard schema: {term, en, zh, emoji}. No translit needed.
 window.LANG_TIPS_FINNISH = [
-  {term:"Sisu", en:"stoic determination and grit in the face of adversity — a defining Finnish trait.", zh:"面對逆境時的堅毅與韌性——芬蘭人的代表性格。", emoji:"🔥"},
+  {term:"Sisu", en:"Determination to keep going through hardship, even when you feel you have reached your limit.", zh:"身處逆境、覺得自己快撐不下去時，仍堅持下去的毅力。", emoji:"🔥"},
   {term:"Kalsarikännit", en:"Getting drunk at home in your underwear with no plans to go out.", zh:"穿著內衣褲在家喝到醉，沒有出門的打算。這個詞比單純「在家喝一杯」更強烈。", emoji:"🍺"},
   {term:"Ei tehdä kärpäsestä härkästä", en:"don't make a bull out of a fly — don't blow small things out of proportion.", zh:"別把蒼蠅說成公牛——別小題大作。", emoji:"🐂"},
   {en:"Finnish uses cases to show location. Talossa means “in the house” and talosta means “out of the house.”", zh:"芬蘭文用格尾表示位置。talossa 是「在屋裡」，talosta 是「從屋裡出來」。", emoji:"📚"},

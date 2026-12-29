@@ -15,7 +15,7 @@ window.LANG_TIPS_JAPANESE = [
   {term:"時は金なり", reading:"ときはかねなり", translit:"Toki wa kane nari", en:"time is money — a borrowed English idiom that became a common Japanese proverb.", zh:"時間就是金錢——從英文借來、後來變成常見日文諺語的說法。", emoji:"⏱️"},
   {term:"石の上にも三年", reading:"いしのうえにもさんねん", translit:"Ishi no ue ni mo san-nen", en:"three years on a stone — patience and perseverance eventually pay off.", zh:"石頭上坐三年——耐心與堅持終將有回報。", emoji:"🪨"},
   {term:"花より団子", reading:"はなよりだんご", translit:"Hana yori dango", en:"dumplings over flowers — substance over style, practicality over aesthetics.", zh:"糰子勝過花——重實用而非虛華。", emoji:"🍡"},
-  {en:"Japanese has no grammatical plural markers on most nouns — \"猫\" (neko) can mean \"cat\" or \"cats\" depending on context alone.", zh:"日語大部分名詞沒有複數標記——「猫」（neko）可以是「一隻貓」也可以是「好幾隻貓」，全靠上下文判斷。", emoji:"🔢"},
+  {en:"Most Japanese nouns have the same form in the singular and plural. 猫 can mean one cat or several. 猫が二匹いる means there are two cats.", zh:"日文多數名詞的單複數同形。猫 可以指一隻或好幾隻貓。猫が二匹いる（ねこがにひきいる）就是「有兩隻貓」。", emoji:"🔢"},
   {"term":"思い立ったが吉日","reading":"おもいたったがきちじつ","translit":"Omoitatta ga kichijitsu","en":"The day you think of it is a good day to start.","zh":"想到了就今天開始吧。想學游泳，乾脆馬上報名。","emoji":"🌱"},
   {"term":"甘いものは別腹","reading":"あまいものはべつばら","translit":"Amai mono wa betsubara","en":"There's a separate stomach for dessert. A joke when you're full.","zh":"甜點是裝在另一個胃裡的。明明吃飽了還想點蛋糕。","emoji":"🍰"},
   {"term":"噂をすれば…","reading":"うわさをすれば…","translit":"Uwasa o sureba…","en":"Speak of the devil… You can trail off when the person walks in.","zh":"才剛說到你呢……本人出現時，說到這裡就懂了。","emoji":"🚪"},

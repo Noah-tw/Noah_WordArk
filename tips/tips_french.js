@@ -3,7 +3,7 @@ window.LANG_TIPS_FRENCH = [
   {term:"L'appel du vide", en:"The call of the void. A name for a sudden, fleeting impulse at the edge of a high place.", zh:"「虛空的呼喚」。站在高處邊緣時，腦中一閃而過想往下跳的衝動。", emoji:"🌀"},
   {term:"Avoir le cafard", en:"To feel down or gloomy. In this expression, le cafard refers to a low mood.", zh:"感到鬱悶、心情低落。J’ai le cafard. 就是「我心情很低落」。cafard 單獨用也可以指蟑螂。", emoji:"🪳"},
   {term:"Il ne faut pas vendre la peau de l'ours avant de l'avoir tué", en:"don't sell the bear's skin before killing it — don't count your chickens before they hatch.", zh:"別在打死熊之前就賣熊皮——別高興得太早。", emoji:"🐻"},
-  {en:"French uses different words for \"you\" depending on formality: tu (informal) vs vous (formal/plural) — choosing wrong can seem rude.", zh:"法文的「你」依正式程度分 tu（非正式）跟 vous（正式／複數）——用錯會顯得失禮。", emoji:"🎩"},
+  {en:"With one person, tu is familiar and vous is more formal. Use vous for a group, even if everyone is a close friend.", zh:"對一位熟人常用 tu，較正式地稱呼一個人用 vous。對一群人也用 vous，就算他們全是好友。", emoji:"🎩"},
   {term:"Coup de foudre", en:"a bolt of lightning — love at first sight.", zh:"字面是「一道雷擊」。avoir un coup de foudre pour quelqu’un 表示「對某人一見鍾情」。", emoji:"⚡"},
   {term:"Avoir un chat dans la gorge", en:"to have a cat in the throat — to be hoarse.", zh:"喉嚨裡有隻貓——形容聲音沙啞。", emoji:"🐈"},
   {term:"Poser un lapin", en:"to place a rabbit on someone — to stand someone up.", zh:"放一隻兔子給人——放某人鴿子。", emoji:"🐇"},

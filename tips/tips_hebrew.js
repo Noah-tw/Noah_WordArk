@@ -3,7 +3,7 @@
 // he_0001.js's "melekh"). RTL layout is handled automatically by the engine
 // (lc.rtl) — no dir/alignment flags needed per entry.
 window.LANG_TIPS_HEBREW = [
-  {term:"דווקא", translit:"davka", en:"specifically/precisely — or, ironically/just to spite. Meaning flips with tone.", zh:"恰恰、偏偏——語氣不同意思會反過來，可以是「正是」也可以是「就是要跟你唱反調」。", emoji:"🎯"},
+  {term:"דווקא", translit:"davka", en:"Depending on the context, דווקא can mean “specifically,” “actually” or “on purpose.” It can also suggest doing something out of spite.", zh:"依上下文可表示「偏偏、恰好、其實」，也能指故意做某事，甚至故意唱反調。", emoji:"🎯"},
   {term:"סבבה", translit:"sababa", en:"cool, all good, no worries — a very common casual Hebrew slang word.", zh:"沒問題、酷、都好——很常見的口語俚語。", emoji:"👍"},
   {term:"יאללה", translit:"yalla", en:"come on / let's go — used constantly to hurry someone along.", zh:"快點、走吧——常用來催促別人。", emoji:"🏃"},
   {en:"Hebrew reads right to left, but numbers within Hebrew text still read left to right.", zh:"希伯來文由右至左書寫，但文中的數字仍然由左至右讀。", emoji:"🔢"},
@@ -54,7 +54,7 @@ window.LANG_TIPS_HEBREW = [
   {"term":"ביני לבינך","translit":"Beini leveinkha","en":"Between you and me. A quiet aside to one man you trust.","zh":"這件事就你跟我知道。這個讀法是對一位男性說。","emoji":"🤝"},
   {"term":"רחוק מהעין, רחוק מהלב","translit":"Rakhok meha'ayin, rakhok mehalev","en":"Out of sight, out of mind. Distance can weaken a bond.","zh":"久不見面，感情也可能慢慢淡了。","emoji":"👫"},
   {"term":"דברים טובים באים באריזות קטנות","translit":"Dvarim tovim ba'im ba'arizot ktanot","en":"Good things come in small packages. A playful compliment.","zh":"小包裝也有好東西。稱讚小巧又出色的事物。","emoji":"📦"},
-  {"term":"יפה שעה אחת קודם","translit":"Yafe sha'a akhat kodem","en":"The sooner the better. A push to act promptly.","zh":"越早越好。提醒人別再拖了。","emoji":"⏰"},
+  {"term":"יפה שעה אחת קודם","speak":"יָפָה שָׁעָה אַחַת קוֹדֶם","translit":"Yafa sha'a akhat kodem","en":"The sooner the better. Here יפה is pronounced yafa because it goes with שעה, a feminine noun.","zh":"越早越好。這句的 שעה（小時）是陰性名詞，前面的 יפה 讀作 yafa。","emoji":"⏰"},
   {"term":"תפסת מרובה לא תפסת","translit":"Tafasta merube lo tafasta","en":"Try to grab too much and you may end up with nothing. A traditional warning.","zh":"貪多反而什麼都抓不住。提醒自己別一次攬太多。","emoji":"🧩"},
   {"term":"מה שזורעים קוצרים","translit":"Ma shezor'im kotsrim","en":"You reap what you sow. Actions have consequences.","zh":"種什麼，收什麼。今天的結果跟當初的選擇有關。","emoji":"🌾"},
   {"term":"מפה לשם","translit":"Mipo lesham","en":"One thing led to another… A casual shortcut to the next part of a story.","zh":"結果聊著聊著、弄著弄著就⋯⋯說故事時順勢帶到後來的發展。","emoji":"🎬"},
@@ -80,7 +80,7 @@ window.LANG_TIPS_HEBREW = [
   {"term":"מכל הלב","translit":"Mikol halev","en":"With all my heart. Add warmth to a wish or an offer to help.","zh":"打從心底，滿心誠意。祝福或幫忙時表達真心。","emoji":"❤️"},
   {"term":"בידיים טובות","translit":"Beyadayim tovot","en":"In good hands. A reassuring way to speak of someone trustworthy.","zh":"交給可靠的人照顧，很放心。","emoji":"🤲"},
   {"term":"על לא דבר","translit":"Al lo davar","en":"Don't mention it. A courteous response to thanks.","zh":"別客氣。比較客氣地回應道謝。","emoji":"🫶"},
-  {"term":"עשית לי את היום!","translit":"Asita li et hayom!","en":"You made my day! Addressed to a man. To a woman, say asit.","zh":"你讓我今天都開心了！對男性說 asita，女性說 asit。","emoji":"🙌"},
+  {"term":"עשית לי את היום!","translit":"Asita li et hayom!","en":"You made my day! Say asita to a man and asit to a woman. Both forms are written עשית without vowel marks.","zh":"你讓我今天一整天都很開心！對男性說 asita，對女性說 asit。省略母音符號時，兩種讀法都寫作 עשית。","emoji":"🙌"},
   {"term":"איזה כיף!","translit":"Eize kef!","en":"What fun! A warm reaction to a happy plan or good news.","zh":"太開心了！聽到要一起出去玩時的反應。","emoji":"🌞"},
   {"term":"איזה קטע!","translit":"Eize keta!","en":"What a coincidence! React to an unexpected connection.","zh":"也太巧了吧！發現兩人以前住過同一棟樓。","emoji":"😮"},
   {"term":"סגור!","translit":"Sagur!","en":"Deal! Seal a plan with one word. Literally, closed.","zh":"就這麼說定了！字面是關上了，這裡是敲定約定。","emoji":"👍"},
@@ -99,7 +99,7 @@ window.LANG_TIPS_HEBREW = [
   {"term":"על קוצים","translit":"Al kotsim","en":"On pins and needles. Too restless to sit still while waiting.","zh":"坐立難安。等放榜或重要消息時，怎麼也坐不住。","emoji":"👟"},
   {"term":"ד״ש בבית","translit":"Dash babayit","en":"Give my regards to everyone at home. Dash abbreviates drishat shalom.","zh":"替我向家裡的人問好。常在道別時說。","emoji":"💌"},
   {"term":"על הכיפאק!","translit":"Al hakefak!","en":"Great, just fine! Cheerful Israeli slang with a slightly old-school feel.","zh":"棒極了！帶一點復古味的以色列口語。","emoji":"🎈"},
-  {"term":"שיחקת אותה!","translit":"Sikhakta ota!","en":"You nailed it! To a man. To a woman, say sikhakt ota.","zh":"你這次真有一手！男性用 sikhakta，女性用 sikhakt。","emoji":"🏅"},
+  {"term":"שיחקת אותה!","translit":"Sikhakta ota!","en":"You nailed it! Say sikhakta ota to a man and sikhakt ota to a woman.","zh":"你真有一手！對男性說 sikhakta ota，對女性說 sikhakt ota。","emoji":"🏅"},
   {"term":"שיהיה לבריאות","translit":"Sheyihye livri'ut","en":"Enjoy it in good health. A warm wish, or gently ironic with a different tone.","zh":"好好享用吧！語氣不同也能帶點打趣。","emoji":"🍽️"},
   {"term":"כמו דג במים","translit":"Kmo dag bamayim","en":"Like a fish in water. Perfectly at ease.","zh":"如魚得水，待在這種環境特別自在。","emoji":"🐟"},
   {"term":"עין טובה","translit":"Ayin tova","en":"A generous outlook. Seeing the good in others without envy.","zh":"懂得欣賞別人的好，也樂見別人成功。","emoji":"👀"},
