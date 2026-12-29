@@ -56,7 +56,10 @@ const ArkPron = (() => {
     if(v.id==='ja_2369')v.voice='させてくれる';
   }
   function sample(r){
-    return r?.saySample?'<div class="word-audio-example" dir="ltr">e.g. <bdi dir="auto">'+esc(r.saySample)+'</bdi></div>':'';
+    if(!r?.saySample)return '';
+    const jp=r.lang==='japanese';
+    const form=jp?ruby(r.saySample,r.voice):esc(r.saySample);
+    return '<div class="word-audio-example" dir="ltr"><span lang="en">e.g.</span> <bdi dir="auto"'+(jp?' lang="ja"':'')+'>'+form+'</bdi></div>';
   }
   // The ten original hand-written romanizations take precedence. Other
   // readings use the game's kana map with the same ou/uu notation.
@@ -166,8 +169,8 @@ const ArkPron = (() => {
   // An example has one source text, its own spoken form, and an optional
   // display layer. Never derive the audio or the accepted answer from HTML.
   function annotateExample(r,z){
-    const encoded=window.ArkSentenceKana?.[r.ark.id+String(z.j)];
-    if(!encoded)return;
+    const id=r.ark.id+String(z.j),cuts=window.ArkPhraseCuts?.[id]||'';
+    const encoded=window.ArkSentenceKana?.[id]||z.s;
     const spans=[],re=/\{([^{}|]+)\|([ぁ-ゖー]+)\}/g;
     let i=0,m,plain='';
     while((m=re.exec(encoded))){
@@ -187,23 +190,33 @@ const ArkPron = (() => {
       }
       return html+esc(z.s.slice(p,end));
     }
-    let p=0,hl='';
-    for(const [a,b] of z.sp){
-      hl+=range(p,a)+'<b>'+range(a,b)+'</b>';
-      p=b;
+    // Break hints must never split a reading or the highlighted answer.
+    const stops=[...cuts].map(c=>c.charCodeAt(0)-64).filter(x=>x>0&&x<z.s.length&&
+      !spans.some(([a,b])=>a<x&&x<b)&&!z.sp.some(([a,b])=>a<x&&x<b));
+    function compose(gap){
+      let p=0,html='',i=0;
+      for(const end of [...stops,z.s.length]){
+        let chunk='';
+        while(i<z.sp.length&&z.sp[i][1]<=end){
+          const [a,b]=z.sp[i++];
+          chunk+=range(p,a)+(gap?'___':'<b>'+range(a,b)+'</b>');
+          p=b;
+        }
+        chunk+=range(p,end);p=end;
+        html+=stops.length?'<span class="jp-unit">'+chunk+'</span>':chunk;
+      }
+      return html;
     }
-    z.hl=hl+range(p,z.s.length);
-    // A cloze removes the whole target, including any attached reading.
+    z.hl=compose(false);
     if(z.sp.length===1){
-      const [a,b]=z.sp[0];
-      z.rubyStem=range(0,a)+'___'+range(b,z.s.length);
-      z.rubyAnswer=range(a,b);
+      z.rubyStem=compose(true);
+      z.rubyAnswer=range(...z.sp[0]);
     }
   }
   // Older decks may have only the target reading. Keep that fallback separate.
   function example(row,z){
     if(!row||!z)return '';
-    if(z.hl?.includes('<ruby>'))return z.hl.replace(/<\/?b>/g,'');
+    if(z.hl?.includes('<ruby>')||z.hl?.includes('jp-unit'))return z.hl.replace(/<\/?b>/g,'');
     const [a,b]=z.sp[0],pre=z.s.slice(0,a),post=z.s.slice(b);
     const read=answer(row,z.form);
     if(z.sp.length===1&&read){
@@ -214,7 +227,17 @@ const ArkPron = (() => {
     if(!kanji.test(z.tts)&&z.tts!==z.s)return jpRuby(z.s,z.tts);
     return esc(z.s);
   }
-  return {apply,sample,ruby,answer,example,annotateExample};
+  function cue(row,z){
+    if(row.lang!=='japanese')return z.form;
+    // Use the reading of the actual span, including inflection and homographs.
+    const encoded=window.ArkSentenceKana?.[row.ark.id+String(z.j)];
+    if(encoded&&z.rubyAnswer){
+      const raw=z.rubyAnswer.replace(/<ruby>[^<>]+<rt>([^<>]+)<\/rt><\/ruby>/gu,'$1');
+      if(!/[&<>]/.test(raw))return raw;
+    }
+    return answer(row,z.form)||z.form;
+  }
+  return {apply,sample,ruby,answer,example,annotateExample,cue};
 })();
 
 
@@ -599,7 +622,8 @@ const Ark39=(()=>{
       }
     }
     option(answer,r);
-    q.speech[answer]=m==='blank'?z.tts:r.voice;
+    // The tap names the form in this sentence. The prompt and replay keep the full sentence.
+    q.speech[answer]=m==='blank'?ArkPron.cue(r,z):r.voice;
     const keys=new Set([clean(answer)]),others=[r];
     candidates(r,pool,x=>{
       if((wm||m==='spelling')&&!allowed(x,m))return;

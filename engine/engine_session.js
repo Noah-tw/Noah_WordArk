@@ -1,8 +1,9 @@
 /* ─── APP STATE ───────────────────────────────────────────── */
 // BUG FIX (TTS desync): global timer handle so rapid Next/Skip clicks can cancel
 // any pending audio from a skipped question before scheduling new audio.
-let _qTtsTimer = null;
+let _qTtsTimer = null, _speechEpoch = 0;
 function _cancelQueuedTTS(){
+  ++_speechEpoch; // invalidate a pending word completion, even before the pause timer exists
   _cancelListening();
   if(_qTtsTimer!==null)clearTimeout(_qTtsTimer);
   _qTtsTimer=null;

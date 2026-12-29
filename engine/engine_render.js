@@ -191,8 +191,8 @@ function showIntroCard(q,mode){
       <div class="intro-word" data-study-size="${_studySize(word)}" lang="${lc.ttsLang}"${rtl}>${wordHtml}</div>
       <button class="intro-tts" onclick="G_introSpeak()">🔊</button>
     </div>
-    ${ArkPron.sample(r)}
     ${pron?`<div class="intro-romaji" dir="ltr" style="${!isJP||S.romaji?'':'display:none'}">${pron}</div>`:''}
+    ${ArkPron.sample(r)}
     ${isIELTS?`
       <div class="intro-meta">
         ${ipa?`<span class="intro-ipa">${ipa}</span>`:''}
@@ -450,8 +450,8 @@ function wordCardHtml(q){
     </div>
     <div class="wc-word" data-study-size="${_studySize(display)}"${rtl} lang="${lc.ttsLang}">${lc.rtl?`<bdi dir="rtl">${primary}</bdi>`:primary}</div>
     ${kanjiLine}
-    ${readingLine}
     ${pronLine?`<div class="wc-pron" dir="ltr"${lc.type==='japanese'&&!S.romaji?' style="display:none"':''}>${pronLine}</div>`:''}
+    ${readingLine}
     ${meaningLine}
     ${q.ark&&(isSpelling||lc.type==='japanese'&&q.mode==='definition')&&q.zh?`<div class="tile-zh" lang="zh-Hant" dir="ltr">${WordCatalog.html(q.zh)}</div>`:''}
     ${sentBlock}
@@ -647,6 +647,26 @@ function renderQ(q){
 // Wrong answer: shake + red, player can try again. Correct: lock + green + next.
 
 
+// Grade immediately. Let the actual end of the learner's selection time the sentence.
+// A replay, navigation or a second selection invalidates both stages.
+function _answerThenSentence(q,record,word){
+  const epoch=_speechEpoch, lang=S.lang, code=getLc().ttsLang;
+  const full=q.z?.tts||q.tts;
+  let ended=false;
+  const active=()=>epoch===_speechEpoch&&S.q===q&&S.lang===lang&&S.phase==='done'&&
+    S.activeTab==='play'&&!S._introCard&&!S._interstitialQ&&!S._viewingLessonMap&&!document.hidden;
+  const complete=ok=>{
+    if(ended||!active())return;
+    ended=true;
+    if(!full||ok!==false&&word===full)return;
+    _qTtsTimer=setTimeout(()=>{
+      if(!active()){if(epoch===_speechEpoch)_qTtsTimer=null;return;}
+      _qTtsTimer=null;
+      _speakQuestion(q,full,.85);
+    },ok===false?0:240);
+  };
+  _sayLearning(record,word,code,.90,false,complete);
+}
 function G_onMC(btn){
   if(!S.q||S._introCard||!S.q.options||S.q.mode==='listeningWord'&&!S.q._heard)return;
   if(S.phase==='done')return;
@@ -672,10 +692,13 @@ function G_onMC(btn){
     _speakQuestion(S.q,S.q.tts,.85);
   }
   const speakModes=['spelling','blank','reading','listeningWord'];
+  let blankCue;
   if(speakModes.includes(S.q.mode)){
     const cleanText = ans.replace(/<rt>[^<]*<\/rt>/gi, '').replace(/<[^>]+>/g, '');
     const spoken=S.q.ark?(S.q.speech[ans]||cleanText):S.lang==='english_ielts'?(S.q.optSpeech?.[ans]||_englishSpeech(Store.getById(S.lang,S.q.wordId),cleanText)):cleanText;
-    _sayLearning(Store.getById(S.lang,S.q.optRecords?.[ans]||S.q.wordId),spoken,LC[S.lang].ttsLang,0.9);
+    const record=Store.getById(S.lang,S.q.optRecords?.[ans]||S.q.wordId);
+    if(ok&&S.q.mode==='blank')blankCue=()=>_answerThenSentence(S.q,record,spoken);
+    else _sayLearning(record,spoken,LC[S.lang].ttsLang,0.9);
   }
 
   if(ok){
@@ -723,6 +746,7 @@ function G_onMC(btn){
       showFeedback(true,null);
     }
     showNextBtn();
+    blankCue?.();
 
   } else {
     // Wrong — shake + red, keep other non-locked options active so player can retry
@@ -823,7 +847,7 @@ function G_stPut(i){
   const word=st.avail[i];
   if(!word)return;
   _cancelQueuedTTS();
-  TTS.say(S.q.ark?_getCoreWord(word):_displayLearningWord(word),LC[S.lang].ttsLang,0.9);
+  const tileCue=S.q.ark?_getCoreWord(word):_displayLearningWord(word);
 
   const q=S.q;
   // Use answerTiles (per-token array) when available; fall back to splitting answerClean
@@ -855,6 +879,7 @@ function G_stPut(i){
 
 
 
+  if(!isCorrect||nextIdx+1<totalCorrect)TTS.say(tileCue,getLc().ttsLang,.9);
   if(!isCorrect){
     // WRONG — shake just this tile red in the bank, keep all placed tiles
     SFX.wrong();
@@ -895,8 +920,8 @@ function G_stPut(i){
       return;
     }
     finishQuestion(true,q.wordId);
-    if(q.ark)TTS.say(q.z.tts,getLc().ttsLang,0.85);
     SFX.pop();
+    _answerThenSentence(q,null,tileCue);
     qsa('.tile.placed').forEach(t=>t.classList.add('tile-done'));
     showNextBtn();
   }
@@ -1621,6 +1646,33 @@ function _pickInterstitial(){
 // ({term, translit, en, zh, emoji}) need no parsing at all — just use them.
 // Legacy path: entries still in the old flat-string form ("'term' — explanation")
 // get best-effort split via regex, so un-migrated content keeps working.
+// Short bilingual index labels for notes without a pronounceable term.
+// Identify notes by their text so sorting the deck cannot relabel another card.
+const _usageNotes=[
+ ['Finnish uses cases','Talossa / talosta','在屋裡，還是從屋裡出來？'],
+ ['Compare tuli','Tuli, tuuli, tulli','長短音如何改變詞義？'],
+ ['The present tense can','Tulen huomenna','用現在式說明天的事'],
+ ['With one person','Tu / vous','該用哪個稱呼？'],
+ ['In les amis','Les amis','什麼時候要連音？'],
+ ['In France, 80','Quatre-vingts','法國人怎麼說八十和九十？'],
+ ['German nouns','Haus','名詞的首字母要大寫'],
+ ['German builds','Handschuh','拆開看德文複合名詞'],
+ ['After dass','Dass','子句裡的動詞放哪裡？'],
+ ['Hebrew reads','Reading numbers','希伯來文裡的數字往哪邊讀？'],
+ ['Many Hebrew words','Sefer / sifriya','書和圖書館的共同字根'],
+ ['Some everyday words','Ahlan','這句招呼來自阿拉伯語'],
+ ['Italian double','Caro / carro','雙子音怎麼念？'],
+ ['Italian comes','Luna','義大利文和拉丁文的淵源'],
+ ['A croissant at','Cornetto / brioche','到不同地區怎麼點可頌？'],
+ ['One sentence can mix','Three scripts','一句日文裡的三種文字'],
+ ['The verb usually comes','Verb position','日文動詞通常放在哪裡？'],
+ ['Most Japanese nouns','Singular or plural?','怎麼知道有幾隻貓？'],
+ ['Es listo means','Es listo / está listo','聰明，還是準備好了？'],
+ ['In Hola,','¿Cómo estás?','倒問號放在哪裡？'],
+ ['In Argentina','¿De dónde sos?','阿根廷常用的 vos 和 sos']
+];
+function _usageNote(text){return _usageNotes.find(([prefix])=>text?.startsWith(prefix))}
+
 function _getTipParts(card){
   if(card.term) return {term:card.term, translit:card.translit||null, enBody:card.en, zhBody:card.zh};
   return _splitTipCard(card.en, card.zh);
@@ -1683,12 +1735,17 @@ function _tipMarkup(card,review){
        </div>
        ${translit?`<div class="ic-translit" dir="ltr"${_tipTranslitAttrs(lc)}>${translit}</div>`:''}`
     : '';
-  return `<div class="interstitial-card ic-${card._kind}">
+  const note=card._kind==='tip'&&!term?_usageNote(enBody):null;
+  const prose=t=>note&&lc.type==='japanese'
+    ?WordCatalog.html(t).replace(/パンを食べる|コーヒーを飲みます|猫が二匹いる|ねこがにひきいる|パン|べる/g,
+      x=>'<span class="jp-unit" lang="ja">'+x+'</span>'):t;
+  return `<div class="interstitial-card ic-${card._kind}${note?' ic-note':''}">
     <div class="ic-eyebrow">${eyebrow}</div>
     <div class="ic-emoji-badge"><div class="ic-emoji">${card.emoji}</div></div>
     ${termHtml}
-    <div class="ic-en${term?' ic-en-sub':''}">${enBody}</div>
-    <div class="ic-zh">${zhBody}</div>
+    ${note?`<div class="ic-note-title" lang="en">${note[1]}</div>`:''}
+    <div class="ic-en${term||note?' ic-en-sub':''}">${prose(enBody)}</div>
+    <div class="ic-zh">${prose(zhBody)}</div>
     ${review?TipShelf.nav():'<button class="ic-btn" onclick="G_continueFromInterstitial()">Continue →</button>'}
   </div>`;
 }
@@ -2309,7 +2366,8 @@ const TipShelf=(()=>{
     const lc=getLc();
     items=_getLangTips(lang).map((card,index)=>{
       const d=_getTipParts(card);
-      return {card,...d,index,match:[d.term,d.enBody,d.zhBody,d.translit,card.reading].map(fold)};
+      const note=d.term?null:_usageNote(d.enBody);
+      return {card,...d,index,note,match:[d.term,d.enBody,d.zhBody,d.translit,card.reading,note?.[1],note?.[2]].map(fold)};
     });
     wordTop=eid('rev-list').scrollTop;
     eid('scr-game').classList.add('review-tips');
@@ -2356,19 +2414,20 @@ const TipShelf=(()=>{
     by('count').textContent=hits.length+' / '+items.length;
     by('back').textContent=sourceText();
     by('list').hidden=false;by('detail').hidden=true;by('tools').hidden=false;
-    by('list').innerHTML=hits.map(({card,term,translit,enBody,zhBody,index},i)=>{
+    by('list').innerHTML=hits.map(({card,term,translit,enBody,zhBody,index,note},i)=>{
       const jp=lc.type==='japanese'&&term&&card.reading;
-      const label=jp?jpRuby(term,card.reading):esc(term||enBody);
-      return `<article class="rtip-item">
+      const label=jp?jpRuby(term,card.reading):esc(term||note?.[1]||enBody);
+      return `<article class="rtip-item${note?' rtip-note':''}">
        <button class="rtip-preview" onclick="TipShelf.detail(${i})">
         <span class="rtip-icon" aria-hidden="true">${esc(card.emoji)}</span>
         <span class="rtip-text">
           <bdi class="rtip-term" dir="${term&&lc.rtl?'rtl':'ltr'}" lang="${term?lc.ttsLang:'en'}">${label}</bdi>
           ${translit?`<span class="rtip-pron" dir="ltr"${_tipTranslitAttrs(lc)}>${esc(translit)}</span>`:''}
-          <span class="rtip-zh" dir="ltr" lang="zh-Hant">${esc(zhBody)}</span>
+          <span class="rtip-zh" dir="ltr" lang="zh-Hant">${esc(note?.[2]||zhBody)}</span>
         </span>
        </button>
        ${term?`<button class="rtip-say" onclick="TipShelf.say(${i})" aria-label="Pronounce tip ${index+1}">🔊</button>`:''}
+       ${note?'<span class="rtip-more" aria-hidden="true">›</span>':''}
        </article>`;
     }).join('')||'<div class="rev-empty">No matching tips.<br><button class="word-filter-reset" onclick="TipShelf.clear()">Show all tips</button></div>';
     by('list').scrollTop=0;
