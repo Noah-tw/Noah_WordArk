@@ -53,6 +53,20 @@ function G_leaveResume(){
   else if(S.qi<S.queue.length){loadQ();}
   else{showComplete();}
 }
+function G_headerBack(){
+  if(TipShelf.active())return TipShelf.back();
+  if(S.activeTab==='play'&&S._viewingLessonMap)return G_closeLessonMap();
+  if(S.activeTab==='play'&&S._atResults)return G_leaveAndReady();
+  G_goHome();
+}
+function _backLabel(){
+  const title=TipShelf.active()?'Back to '+(TipShelf.inDetail()?'Tips list':TipShelf.origin()==='play'?'Game':'Review'):
+    S.activeTab==='play'&&(S._viewingLessonMap||S._atResults)?'Back to Game':'Home';
+  qsa('[data-nav-back]').forEach(button=>{
+    button.title=title;button.setAttribute('aria-label',title);
+  });
+}
+
 function G_leaveAndReady(){
   // Build a fresh queue and show the ready screen (not skip it)
   SFX.click();
@@ -71,7 +85,7 @@ function G_goHome(){
   S.q=null;S.queue=[];S._cardFlow=null;S._introCard=null;S.qi=0;
   SFX.click();_cancelQueuedTTS();TTS.stop();
   cancelSessionBuild();
-  S.lessonGroup=null;S._viewingLessonMap=false;S._lessonAutoStart=false;
+  S.lessonGroup=null;S._viewingLessonMap=false;S._lessonAutoStart=false;S._atResults=false;
   updateCatBtn();
   updateLandingStats();
   buildLandingLangs();
@@ -88,7 +102,7 @@ function _studyNav(t){
 function G_tab(t,openingTips=false){
   // Tips shares Review's read-only panel, never its word filters.
   if(t==='tips'){
-    if(TipShelf.active())return;
+    if(TipShelf.active()){if(TipShelf.inDetail())TipShelf.back();return;}
     if(!Store.isLoadedFor(S.lang)){toast('Wait for this language to load.');return;}
     const from=S.activeTab;
     if(from!=='review')G_tab('review',true);
@@ -116,6 +130,7 @@ function G_tab(t,openingTips=false){
   qsa('.g-panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+t));
   _syncTabChrome();
   if(previousTab!==t)window.WordSpotlight?.tabChanged(t,leavingTips);
+  if(S._atResults&&previousTab!==t)window.Mascot?.resume?.();
   if(t==='review'){if(!openingTips){buildRevTopics();renderReview(S.revFilter);}}
   else if(previousTab==='review'){
     const area=eid('q-area');
@@ -134,13 +149,51 @@ function _syncTabChrome(){
   if(sr)sr.style.display=review?'flex':'none';
   // The map hides the PARENT, so restoring only the Review child cannot work.
   if(sb){sb.style.display=map?'none':'';sb.classList.toggle('review-mode',review);}
-  if(bb)bb.style.display=review||map||S._interstitialQ?'none':'flex';
+  if(bb)bb.style.display=review||map||S._interstitialQ||S._atResults?'none':'flex';
+  _backLabel();
   // Review always has its full header, including when visited mid-round.
   eid('scr-game')?.classList.toggle('review-active',review);
 }
 function _resetSessionDisplay(){
   S.goal=0;S.score={ok:0,no:0};
   const strip=eid('game-strip');if(strip)strip.style.display='none';
+}
+// An open filter/mode sheet must not replace a live question or its score.
+function _poolChanged(snap){
+  return !!snap&&(snap.pool!==S.pool||snap.cleared!==S.catsCleared||
+    snap.cats.size!==S.cats.size||[...snap.cats].some(c=>!S.cats.has(c)));
+}
+function _previewWords(){
+  updateCatBtn();buildCatSheet();
+  if(!S._catsSnapshot){_resetSessionDisplay();startSession();}
+}
+function _applyGameSettings(){
+  _cancelQueuedTTS();TTS.stop();
+  _resetSessionDisplay();startSession(true);
+}
+function G_confirmWords(){
+  if(S.lang==='english_ielts'){G_applyWordBrowse('game');return;}
+  const changed=_poolChanged(S._catsSnapshot);
+  if(changed&&!_freePlayWords().length)return;
+  SFX.click();
+  S._catsSnapshot=null;
+  G_closeOv('ov-cats');
+  if(changed)_applyGameSettings();
+}
+function _modesChanged(){
+  return S._modeDraft&&(S._modeDraft.length!==S.modes.length||S.modes.some(k=>!S._modeDraft.includes(k)));
+}
+function G_confirmModes(){
+  SFX.click();
+  const changed=_modesChanged();
+  if(changed)S.modes=S._modeDraft;
+  G_closeOv('ov-modes');
+  if(changed)_applyGameSettings();
+}
+function _modesLabel(){
+  const b=eid('mode-done-btn');
+  if(b)b.classList.toggle('changed',!!_modesChanged());
+  if(b)b.textContent=S.lessonGroup!==null&&_modesChanged()?'Switch to Free Practice':'Done';
 }
 function G_toggleCat(c){
   SFX.click();
@@ -155,54 +208,59 @@ function G_toggleCat(c){
     if(S.cats.has(c)) S.cats.delete(c);
     else S.cats.add(c);
   }
-  updateCatBtn();buildCatSheet();_resetSessionDisplay();startSession();
+  _previewWords();
 }
 function G_setCat(c){
   // legacy single-select helper
   SFX.click();
   S.cats=c==='all'?new Set():new Set([c]);
-  updateCatBtn();buildCatSheet();_resetSessionDisplay();startSession();
+  _previewWords();
 }
 function G_selectAllCats(){
   SFX.click();
   S.cats=new Set(); // empty = all topics
   S.catsCleared=false;
-  updateCatBtn();buildCatSheet();_resetSessionDisplay();startSession();
+  _previewWords();
 }
 function G_clearAllCats(){
   SFX.click();
   S.cats=new Set(); // doesn't matter — catsCleared drives render
   S.catsCleared=true;
-  updateCatBtn();buildCatSheet();_resetSessionDisplay();startSession();
+  _previewWords();
 }
 function G_setPool(p){
   SFX.click();S.pool=p;
   // Reset topic selection to all when switching tabs — avoids stale cross-tab selection
   S.cats=new Set();
   S.catsCleared=false;
-  updatePoolBtn();
-  buildCatSheet();
-  S.goal=0; S.score={ok:0,no:0}; renderProg();
-  startSession();
+  _previewWords();
 }
 function G_toggleMode(id){
-  // BUG-FIX (silent mode chip): the Question Modes overlay's chips had no SFX at all.
   SFX.click();
   const lc=LC[S.lang];if(!lc.defaultModes.includes(id))return;
-  const i=S.modes.indexOf(id);
-  if(i>=0){if(S.modes.length<=1){toast('Keep at least one mode.');return;}S.modes.splice(i,1);}
-  else S.modes.push(id);
-  qsa('.mode-btn').forEach(b=>b.classList.toggle('on',S.modes.includes(b.dataset.id)));
-  startSession();
+  const modes=S._modeDraft||S.modes;
+  const i=modes.indexOf(id);
+  if(i>=0){if(modes.length<=1){toast('Keep at least one mode.');return;}modes.splice(i,1);}
+  else modes.push(id);
+  qsa('.mode-btn').forEach(b=>b.classList.toggle('on',modes.includes(b.dataset.id)));
+  if(S._modeDraft)_modesLabel();
+  else startSession();
 }
 function _syncRomajiBtn(){
+  const he=S.lang==='hebrew',jp=S.lang==='japanese';
+  const on=he?S.heLatin!==false:!!S.romaji;
+  eid('scr-game')?.classList.toggle('he-no-latin',he&&!on);
   const btn=eid('btn-romaji-toggle');if(!btn)return;
-  const isJP=S.lang==='japanese';
-  btn.style.display=isJP?'flex':'none';
-  if(isJP){
-    btn.classList.toggle('on',S.romaji);
+  btn.style.display=he||jp?'flex':'none';
+  if(he||jp){
+    const label=btn.querySelector('span');
+    if(label)label.textContent=he?'Latin':'Rōmaji';
+    btn.title=he?'Show Hebrew pronunciation in Latin letters':'Toggle romaji';
+    btn.setAttribute('aria-label',btn.title);
+    btn.setAttribute('aria-pressed',String(on));
+    btn.classList.toggle('on',on);
     const thumb=btn.querySelector('.romaji-thumb');
-    if(thumb) thumb.style.left=S.romaji?'14px':'2px';
+    if(thumb)thumb.style.left=on?'14px':'2px';
   }
 }
 function G_loadError(id){
@@ -248,7 +306,7 @@ function G_switchLang(id){
   // Reset romaji to ON whenever switching to Japanese
   if(id==='japanese') S.romaji=true;
   // BUG-FIX: clear lesson state on lang switch to prevent _doStartSession guard blocking
-  S.lessonGroup=null; S._viewingLessonMap=false; S._lessonAutoStart=false;
+  S.lessonGroup=null; S._viewingLessonMap=false; S._lessonAutoStart=false;S._atResults=false;
   S.queue=[];S.qi=0;S.q=null;S._introCard=null;S._cardFlow=null;
   G_closeOv('ov-lang');
 
@@ -357,13 +415,18 @@ function buildRevTopics(){
 function G_openOv(id){
   SFX.click();
   if(id==='ov-settings'){const box=eid('xp-box');if(box)box.value='';}
-  if(id==='ov-modes'){buildModeBtns();}
+  if(id==='ov-modes'){
+    S._modeDraft=[...S.modes];buildModeBtns();_modesLabel();
+    const label=eid('mode-title');
+    if(label)label.textContent=S.lessonGroup===null?'🎮 Question Types':'Free Practice · Question Types';
+  }
   if(id==='ov-topic'){beginWordBrowse('review');buildRevTopics();}
   if(id==='ov-cats'){
     beginWordBrowse('game');
     // Snapshot state so Done button can detect changes
-    S._catsSnapshot={cats:new Set(S.cats),cleared:S.catsCleared,browse:JSON.stringify(S.gameBrowse)};
+    S._catsSnapshot={lang:S.lang,cats:new Set(S.cats),cleared:S.catsCleared,pool:S.pool};
     buildCatSheet();
+    if(S.lessonGroup!==null&&eid('game-filter-title'))eid('game-filter-title').textContent='Free practice';
   }
   eid(id)?.classList.add('on');
   if((id==='ov-topic'||id==='ov-cats')&&S.lang==='english_ielts')eid(id)?.querySelector('.browse-dismiss')?.focus({preventScroll:true});
@@ -375,7 +438,14 @@ function G_closeOv(id){
   // Adding a click here would double-fire in those cases. The genuinely silent
   // call sites (backdrop-tap-to-dismiss + standalone Close/Done/Cancel buttons)
   // get SFX.click() added at the call site in index.html instead — see there.
-  if(id==='ov-cats') S._catsSnapshot=null; // clear snapshot on close
+  if(id==='ov-modes')S._modeDraft=null;
+  if(id==='ov-cats'){
+    const snap=S._catsSnapshot;
+    S._catsSnapshot=null;
+    if(snap&&S.lang!=='english_ielts'&&snap.lang===S.lang&&_poolChanged(snap)){
+      S.pool=snap.pool;S.cats=snap.cats;S.catsCleared=snap.cleared;updateCatBtn();
+    }
+  }
   eid(id)?.classList.remove('on');
   if(id==='ov-topic'||id==='ov-cats')endWordBrowse(id==='ov-topic'?'review':'game');
 }
@@ -465,15 +535,15 @@ function G_unlockListenMC(){
 }
 function G_toggleRomaji(){
   SFX.click();
+  if(S.lang==='hebrew'){
+    S.heLatin=S.heLatin===false;
+    _syncRomajiBtn();
+    window.WordSpotlight?.syncRomaji();
+    return;
+  }
   S.romaji=!S.romaji;
   window.WordSpotlight?.syncRomaji();
-  // Sync subbar toggle button
-  const btn=eid('btn-romaji-toggle');
-  if(btn){
-    btn.classList.toggle('on',S.romaji);
-    const thumb=btn.querySelector('.romaji-thumb');
-    if(thumb) thumb.style.left=S.romaji?'14px':'2px';
-  }
+  _syncRomajiBtn();
   // Update in-place without re-rendering — avoids jump
   const introRomaji=document.querySelector('.intro-romaji');
   if(introRomaji) introRomaji.style.display=S.romaji?'':'none';
@@ -497,7 +567,7 @@ function G_toggleSent(btn){
   body.classList.toggle('open',!open);
   btn.textContent=open?'📖 Example':'📖 Hide';
 }
-function G_doReset(){SFX.click();Prog.reset();S.lastSessionWords=new Set();S._roundWords=new Set();S.introSeen=new Set();S.lessonGroup=null;S._viewingLessonMap=false;S._lessonAutoStart=false;G_closeOv('ov-reset');updateLandingStats();startSession();toast(Prog.temporary()?'Reset for this session only. Storage unavailable.':'Progress reset.');}
+function G_doReset(){SFX.click();Prog.reset();S.lastSessionWords=new Set();S._roundWords=new Set();S.introSeen=new Set();S.lessonGroup=null;S._viewingLessonMap=false;S._lessonAutoStart=false;S._atResults=false;G_closeOv('ov-reset');updateLandingStats();startSession();toast(Prog.temporary()?'Reset for this session only. Storage unavailable.':'Progress reset.');}
 
 
 
@@ -541,6 +611,7 @@ function G_openLessonMap(){
   SFX.click();
   cancelSessionBuild(); // A queued ready screen must not overwrite the map.
   S._viewingLessonMap=true;
+  S._atResults=false;S._lessonAutoStart=false;S._interstitialQ=null;S.q=null;S._introCard=null;S._cardFlow=null;
   const strip=eid('game-strip'); if(strip) strip.style.display='none';
   _syncTabChrome();
   if(typeof updateLessonMapHeader==='function') updateLessonMapHeader();
@@ -548,7 +619,7 @@ function G_openLessonMap(){
 }
 function G_closeLessonMap(){
   SFX.click();
-  S.lessonGroup=null;
+  S.lessonGroup=null;S._lessonAutoStart=false;
   S._viewingLessonMap=false; // BUG-FIX: must clear BEFORE startSession or guard blocks it
   _syncTabChrome();
   updateCatBtn();
@@ -559,9 +630,10 @@ function G_startLesson(groupNum){
   S.q=null;S._introCard=null;S._cardFlow=null;
   SFX.click();
   S.lessonGroup=groupNum;
+  if(S._viewingLessonMap)S._mapPosition={lang:S.lang,y:eid('q-area')?.querySelector('.lm-wrap')?.scrollTop||0,group:groupNum};
   S._viewingLessonMap=false; // BUG-FIX: clear map view flag before startSession fires
-  S.cats=new Set(); S.catsCleared=false; S.pool='all';
-  S.modes=[...LC[S.lang].defaultModes];
+  // Lessons use their own pool and modes. Free practice keeps its settings.
+  S._atResults=false;
   S.goal=0; S.score={ok:0,no:0};
   S._lessonAutoStart=true;
   // G_tab() intentionally stops old audio, so it MUST run before unlock(). The previous
@@ -586,17 +658,18 @@ function buildLessonMap(){
   const offsets=[16,36,56,72,56,36,16,8];
   const dotRows=groups.map((g,i)=>{
     const off=offsets[i%offsets.length];
-    const statusCls=g.done?'lg-done':g.inProgress?'lg-active':'lg-locked';
+    const statusCls=g.done?'lg-done':g.inProgress?'lg-active':'lg-available';
     const lbl=g.done?'✓':String(g.group);
     const pct2=g.total?Math.round(g.mastered/g.total*100):0;
     const ring=g.inProgress
       ?`<svg class="lg-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" stroke-dasharray="${Math.round(pct2*1.195)} 120"/></svg>`:'';
     const connector=i<groups.length-1
       ?`<div class="lg-connector${g.done?' lg-conn-done':''}" style="margin-left:${off+20}px"></div>`:'';
-    return `<div class="lg-row" style="padding-left:${off}px">
-      <button class="lg-dot ${statusCls}" onclick="G_startLesson(${g.group})">${lbl}${ring}</button>
+    return `<button type="button" class="lg-row" data-lesson="${g.group}" style="padding-left:${off}px"
+      aria-label="Lesson ${g.group}, ${g.mastered} of ${g.total} mastered" onclick="G_startLesson(${g.group})">
+      <span class="lg-dot ${statusCls}" aria-hidden="true">${lbl}${ring}</span>
       <span class="lg-label">Lesson ${g.group}<span class="lg-sub">${g.mastered}/${g.total}</span></span>
-    </div>${connector}`;
+    </button>${connector}`;
   }).join('');
 
   area.innerHTML=`<div class="lm-wrap">
@@ -607,6 +680,10 @@ function buildLessonMap(){
     <div class="prog-track" style="margin:0 16px 16px"><div class="prog-fill" style="width:${pct}%"></div></div>
     <div class="lesson-map-list">${dotRows}</div>
   </div>`;
+  const last=S._mapPosition;
+  area.scrollTop=0;
+  const panel=area.querySelector('.lm-wrap');
+  if(panel&&last?.lang===S.lang)panel.scrollTop=last.y;
 }
 
 /* ─── BOOT ────────────────────────────────────────────────── */

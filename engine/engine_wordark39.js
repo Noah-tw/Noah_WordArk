@@ -42,6 +42,10 @@ const ArkPron = (() => {
   };
   function apply(v){
     const k=v.ark.id,ja=v.lang==='japanese';
+    if(v.lang==='hebrew'&&!v.romaji){
+      const pair=window.ArkHebrewLatin?.[k];
+      if(pair&&pair[0]===v.word)v.romaji=pair[1];
+    }
     if(ja&&!v.reading&&template[k])v.reading=template[k];
     if(ja&&!v.romaji)v.romaji=roman(v.reading||v.word,k);
     if(samples[v.id]){
@@ -203,7 +207,19 @@ const ArkPron = (() => {
     // Reject a stale mapping in its entirety if an example or its target changed.
     if(plain+encoded.slice(i)!==z.s||spans.some(([a,b])=>
       z.sp.some(([l,h])=>(a<l&&l<b)||(a<h&&h<b))))return;
+    // Keep the original answer span. Only its presentation can wrap on a small screen.
+    const narrow=[...(window.ArkNarrowCuts?.[id]||'')].map(c=>c.charCodeAt(0)-64);
     function range(start,end){
+      if(!narrow.length||end-start<7)return plainRange(start,end);
+      const divs=narrow.filter(x=>start+2<=x&&x<=end-2&&!spans.some(([a,b])=>a<x&&x<b));
+      if(!divs.length)return plainRange(start,end);
+      let result='',prev=start;
+      for(const pos of [...divs,end]){
+        result+='<span class="jp-unit">'+plainRange(prev,pos)+'</span>';prev=pos;
+      }
+      return result;
+    }
+    function plainRange(start,end){
       let p=start,html='';
       for(const [a,b,rt] of spans)if(a>=start&&b<=end){
         html+=esc(z.s.slice(p,a))+rt;p=b;
@@ -219,13 +235,21 @@ const ArkPron = (() => {
       let p=0,html='',i=0,clause='';
       const grouped=stops.some(end=>/[。！？][　 ]*$/u.test(z.s.slice(0,end)));
       for(const end of [...stops,z.s.length]){
+        // Group a long clause at its approved boundaries even where the
+        // focus starts/ends. Keep one contiguous bold span per answer.
         let chunk='';
-        while(i<z.sp.length&&z.sp[i][1]<=end){
-          const [a,b]=z.sp[i++];
-          chunk+=range(p,a)+(gap?'___':'<b>'+range(a,b)+'</b>');
-          p=b;
+        const extras=narrow.filter(x=>p+2<=x&&x<=end-2&&
+          !spans.some(([l,h])=>l<x&&x<h)&&!z.sp.some(([l,h])=>l<x&&x<h));
+        for(const to of [...extras,end]){
+          let piece='';
+          while(i<z.sp.length&&z.sp[i][1]<=to){
+            const [a,b]=z.sp[i++];
+            piece+=range(p,a)+(gap?'___':'<b>'+range(a,b)+'</b>');
+            p=b;
+          }
+          piece+=range(p,to);p=to;
+          chunk+=extras.length?'<span class="jp-unit">'+piece+'</span>':piece;
         }
-        chunk+=range(p,end);p=end;
         clause+=stops.length?'<span class="jp-unit">'+chunk+'</span>':chunk;
         if(end===z.s.length||/[。！？][　 ]*$/u.test(z.s.slice(0,end))){
           html+=grouped?'<span class="jp-unit">'+clause+'</span>':clause;clause='';
@@ -258,7 +282,7 @@ const ArkPron = (() => {
     // Use the reading of the actual span, including inflection and homographs.
     const encoded=window.ArkSentenceKana?.[row.ark.id+String(z.j)];
     if(encoded&&z.rubyAnswer){
-      const raw=z.rubyAnswer.replace(/<ruby>[^<>]+<rt>([^<>]+)<\/rt><\/ruby>/gu,'$1');
+      const raw=z.rubyAnswer.replace(/<span class="jp-unit">|<\/span>/g,'').replace(/<ruby>[^<>]+<rt>([^<>]+)<\/rt><\/ruby>/gu,'$1');
       if(!/[&<>]/.test(raw))return raw;
     }
     return answer(row,z.form)||z.form;

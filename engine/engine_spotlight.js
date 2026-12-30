@@ -75,6 +75,7 @@ const chevron='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" str
          </div>
          <div class="sp-details">
            ${jp&&r.romaji?`<div class="sp-roman" lang="ja-Latn" ${S.romaji?'':'hidden'}>${esc(r.romaji)}</div>`:''}
+           ${S.lang==='hebrew'&&r.romaji?`<div class="sp-roman" lang="he-Latn" dir="ltr">${esc(r.romaji)}</div>`:''}
            <div class="sp-trans" dir="ltr"><strong lang="en">${esc(r.meaning)}</strong>${zh}</div>
          </div>
        </div>
@@ -184,7 +185,7 @@ const chevron='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" str
  }
  function syncRomaji(){
    const text=live?.el.querySelector('.sp-roman');
-   if(text)text.hidden=!S.romaji;
+   if(text&&S.lang==='japanese')text.hidden=!S.romaji;
  }
  function toggleExample(card){
    if(!ready(card))return;

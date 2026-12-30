@@ -110,6 +110,11 @@ function cancelSessionBuild(){
 }
 
 function startSession(immediate){
+  // Only an explicit lesson start or replay can enter the curriculum.
+  if(!S._viewingLessonMap&&!S._lessonAutoStart&&S.lessonGroup!==null){
+    S.lessonGroup=null;
+    updateCatBtn();
+  }
   const buildSeq=++_sessionBuildSeq;
   clearTimeout(_sessionTimer);
   _sessionTimer=null;
@@ -120,6 +125,7 @@ function startSession(immediate){
   },180);
 }
 function G_playAgain(){
+  if(S.lessonGroup!==null){G_startLesson(S.lessonGroup);return;}
   // BUG-FIX (silent Play Again): the main CTA button on the round-complete screen
   // had no SFX at all.
   SFX.click();
@@ -164,6 +170,10 @@ function _doStartSession(buildSeq){
 
 
   _cancelQueuedTTS();S._interstitialQ=null;S.q=null;S.queue=[];S.qi=0;
+  S._atResults=false;S._interstitialCount=0;
+  if(typeof toastTimer!=='undefined'){clearTimeout(toastTimer);eid('toast')?.classList.remove('on');}
+  _syncTabChrome();
+  if(area)area.scrollTop=0;
   S.introSeen=new Set();
   S._roundKey=Date.now().toString(36)+'-'+(++_roundSequence)+'-'+Math.random().toString(36).slice(2,9);
   S._roundWords=new Set();
@@ -173,7 +183,7 @@ function _doStartSession(buildSeq){
   const fromRound=S.fromRound; // capture before resetting
   S.fromRound=false;
   const lc=LC[S.lang];
-  let valid=S.modes.filter(m=>lc.defaultModes.includes(m));
+  let valid=S.lessonGroup===null?S.modes.filter(m=>lc.defaultModes.includes(m)):[...lc.defaultModes];
   if(!valid.length){S.modes=[...lc.defaultModes];valid=[...lc.defaultModes];}
   let pool=Store.getAll();
   // BUG-18 NOTE (intentional behaviour, documented): _usedSentInSession lives on the
@@ -182,10 +192,8 @@ function _doStartSession(buildSeq){
   // all records anyway, so cross-language contamination is impossible. This is correct —
   // do not persist _usedSentInSession; per-session rotation is the intended behaviour.
   pool.forEach(r=>{r._usedSentInSession=null;});
-  pool=_freePlayWords();
-  // LESSON MODE: restrict pool to this group's words only
-  if(S.lessonGroup!==null) pool=Store.getAll().filter(r=>r._group===S.lessonGroup);
-  if(!pool.length){toast('No words here. Try "All Words".');showEmpty();return;}
+  pool=S.lessonGroup===null?_freePlayWords():pool.filter(r=>r._group===S.lessonGroup);
+  if(!pool.length){S._lessonAutoStart=false;toast('No words here. Try "All Words".');showEmpty();return;}
   // Build queue in background, then show ready screen
   setTimeout(()=>{
     if(buildSeq!==_sessionBuildSeq||S.lang!==buildLang||S._viewingLessonMap)return;
@@ -220,7 +228,7 @@ function _buildLessonCardHtml(){
   const totalGroups=groups.length;
   const doneGroups=groups.filter(g=>g.done).length;
   // Guard: vocab not yet loaded — show a minimal placeholder card
-  if(!totalGroups) return `<div class="ready-card-wrap lesson-wrap" onclick="G_openLessonMap()">
+  if(!totalGroups) return `<div class="ready-card-wrap lesson-wrap" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!event.repeat)this.click()}" onclick="G_openLessonMap()">
     <div class="ready-card-inner">
       <div class="ready-topic-label">Lessons</div>
       <div class="ready-title">By<br>Curriculum</div>
@@ -240,7 +248,7 @@ function _buildLessonCardHtml(){
     const line=i<previewGroups.length-1?`<div class="rmap-line" style="margin-left:${off+13}px"></div>`:'';
     return `<div class="rmap-row" style="padding-left:${off}px"><div class="${cls}">${lbl}</div><span class="rmap-txt">L${g.group}</span></div>${line}`;
   }).join('');
-  return `<div class="ready-card-wrap lesson-wrap" onclick="G_openLessonMap()">
+  return `<div class="ready-card-wrap lesson-wrap" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!event.repeat)this.click()}" onclick="G_openLessonMap()">
     <div class="ready-card-inner">
       <div class="ready-topic-label">${totalGroups} lessons total</div>
       <div class="ready-title">By<br>Curriculum</div>
@@ -280,21 +288,22 @@ function showReadyScreen(pool, fromRound=false){
   const roundReview=Math.max(0,roundWords-roundNew);
 
   // Category label
-  const catLabel=(S.lessonGroup!==null?'Lesson '+S.lessonGroup:'')||(S.lang==='english_ielts'&&WordCatalog.summary(S.gameBrowse))||(S.cats.size===1?_catIcon([...S.cats][0])+' '+[...S.cats][0]
-    :S.cats.size>1?S.cats.size+' topics'
-    :'All words');
+  const topic=S.lang==='english_ielts'?WordCatalog.summary(S.gameBrowse):
+    S.cats.size===1?_catIcon([...S.cats][0])+' '+[...S.cats][0]:S.cats.size>1?S.cats.size+' topics':'';
+  const status={new:'New',unfamiliar:'Practice',mastered:'Mastered',favorite:'Favorites'}[S.pool];
+  const catLabel=[status,topic].filter(Boolean).join(' · ')||'All words';
 
   const showBadge = fromRound;
 
   const area=eid('q-area');if(!area)return;
   area.innerHTML=`<div class="ready-dual">
-  <div class="ready-card-wrap random-wrap">
+  <div class="ready-card-wrap random-wrap" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!event.repeat)this.click()}" onclick="G_startRound()">
     <div class="ready-card-inner">
-      <div class="ready-topic-label">${catLabel} · ${totalPool.toLocaleString()} words</div>
-      <div class="ready-title">${S.lessonGroup!==null?'Lesson<br>'+S.lessonGroup:'Free<br>Practice'}</div>
-      <div class="ready-round-count"><span class="ready-round-num">${roundWords}</span><span class="ready-round-lbl"> words</span></div>
-      <div class="ready-question-count">${roundQuestions} questions this round</div>
-      <div class="coin-outer" onclick="G_startRound()">
+      <div class="ready-topic-label">${WordCatalog.html(catLabel)} · ${totalPool.toLocaleString()} ${totalPool===1?"word":"words"}</div>
+      <div class="ready-title">Free<br>Practice</div>
+      <div class="ready-round-count"><span class="ready-round-num">${roundWords}</span><span class="ready-round-lbl"> ${roundWords===1?"word":"words"}</span></div>
+      <div class="ready-question-count">${roundQuestions} ${roundQuestions===1?"question":"questions"} this round</div>
+      <div class="coin-outer">
         ${showBadge?`<span class="coin-fresh-badge">New mix!</span>`:''}
         <div class="coin-inner">
           <div class="coin-edge"></div>
@@ -359,36 +368,7 @@ function _statsDeltaHtml(){
 }
 
 function G_endRound(){
-  TTS.stop();SFX.click();_cancelQueuedTTS();
-  // Just show the results — same as finishing naturally.
-  // The only extra affordance is a small "go back" link if they tapped by accident.
-  const canResume=S.q&&S.qi<S.queue.length;
-  SFX.done();
-  const strip=eid('game-strip');if(strip)strip.style.display='none';
-  const st=Prog.stats(S.lang);
-  const answered=S.score.ok+S.score.no;
-  const pct=answered?Math.round(S.score.ok/answered*100):0;
-  const area=eid('q-area');if(!area)return;
-  area.innerHTML=`<div class="cc">
-    <div id="mascot-host" class="cc-mascot"></div>
-    <div class="cc-title">Round ended</div>
-    <div class="cc-score">${answered?S.score.ok+'/'+answered+' correct · '+pct+'%':'No questions answered'}</div>
-    ${_statsDeltaHtml()}
-    <div class="cc-stats">
-      <div class="ccs"><span class="ccs-v">${st.mastered}</span><span class="ccs-l">Mastered</span></div>
-      <div class="ccs"><span class="ccs-v">${st.unfamiliar}</span><span class="ccs-l">Practicing</span></div>
-      <div class="ccs"><span class="ccs-v">${st.new}</span><span class="ccs-l">New</span></div>
-    </div>
-    <button class="btn-cc p" onclick="G_playAgain()">Play Again</button>
-    ${S.lessonGroup!==null?`<button class="btn-cc s" onclick="G_openLessonMap()">📖 Back to Lessons</button>`:''}
-    ${canResume?`<button class="btn-cc s" onclick="G_leaveAndReady()">↩ Back</button>`:''}
-  </div>`;
-  // mountCelebrationMascot lives in engine_render.js (loaded after this file) — safe to
-  // call here since this only runs later, from a real tap, once every script is loaded.
-  mountCelebrationMascot(area);
-  eid('btn-next').style.display='none';
-  eid('btn-skip').style.display='none';
-  const bh=eid('btn-hint');if(bh)bh.style.display='none';
+  _roundResults(true);
 }
 
 function loadQ(preserveTTSUnlock=false){
@@ -413,7 +393,7 @@ function loadQ(preserveTTSUnlock=false){
   // Keep the original five-question cadence. When every item is new the
   // intro (or matching flow) must not swallow the scheduled break.
   S._interstitialQ=null;
-  S._interstitialCount=(S._interstitialCount||0)+1;
+  if(!q._skipCount)S._interstitialCount=(S._interstitialCount||0)+1;
   if(S._interstitialCount>=5){
     S._interstitialCount=0;
     S._interstitialQ=q;
@@ -674,7 +654,7 @@ function G_skip(){
   }
 
   loadQ();
-  toast('💡 沒關係，等一下再試一次這題');
+  if(!S._interstitialQ&&!S._atResults)toast('💡 沒關係，等一下再試一次這題');
 }
 
 /* ─── INTRO CARD ─────────────────────────────────────────── */

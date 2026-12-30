@@ -1484,11 +1484,12 @@ function mountCelebrationMascot(container){
   // leave the mascot (the first item on this page) above the visible viewport. Reset it
   // immediately and once more after layout, then mount into the newly-created host.
   container.scrollTop=0;
+  const expected=document.getElementById('mascot-host');
   let mascotMountAttempts=0;
   const tryMount=()=>{
     container.scrollTop=0;
     const mascotHost=document.getElementById('mascot-host');
-    if(!mascotHost) return;
+    if(!mascotHost||mascotHost!==expected)return;
     if(!window.Mascot || typeof window.Mascot.refreshHost!=='function'){
       // A stale iPhone/PWA page can finish rendering before the newly-versioned
       // mascot controller is ready. Give it a short window instead of silently
@@ -1505,6 +1506,7 @@ function mountCelebrationMascot(container){
       .then(()=>{
         // refreshHost() is asynchronous. Only celebrate after the SVG is really
         // inside the new host; retry if Safari has not committed the replacement yet.
+        if(document.getElementById('mascot-host')!==expected)return;
         if(!mascotHost.querySelector('svg')){
           if(mascotMountAttempts++<8){
             setTimeout(tryMount,100);
@@ -1523,30 +1525,40 @@ function mountCelebrationMascot(container){
   else setTimeout(tryMount,0);
 }
 
-function showComplete(){
-  SFX.done();
+function showComplete(){_roundResults(false);}
+function _roundResults(early){
+  const area=eid('q-area');if(!area)return;
+  _cancelQueuedTTS();TTS.stop();
+  S._atResults=true;
+  S.q=null;S._introCard=null;S._cardFlow=null;S._interstitialQ=null;
   const strip=eid('game-strip');if(strip)strip.style.display='none';
-  const st=Prog.stats(S.lang);
-  const pct=S.goal?Math.round(S.score.ok/S.goal*100):0;
-  const completeArea=eid('q-area');
-  completeArea.innerHTML=`<div class="cc">
-    <div id="mascot-host" class="cc-mascot"></div>
-    <div class="cc-title">Session Complete!</div>
-    <div class="cc-score">${S.score.ok}/${S.goal} correct · ${pct}%</div>
-    ${_statsDeltaHtml()}
-    <div class="cc-stats">
-      <div class="ccs"><span class="ccs-v">${st.mastered}</span><span class="ccs-l">Mastered</span></div>
-      <div class="ccs"><span class="ccs-v">${st.unfamiliar}</span><span class="ccs-l">Practicing</span></div>
-      <div class="ccs"><span class="ccs-v">${st.new}</span><span class="ccs-l">New</span></div>
+  for(const key of ['btn-next','btn-skip','btn-hint']){const b=eid(key);if(b)b.style.display='none';}
+  _syncTabChrome();
+  const st=Prog.stats(S.lang),lesson=S.lessonGroup;
+  const answered=early?S.score.ok+S.score.no:S.goal;
+  const pct=answered?Math.round(S.score.ok/answered*100):0;
+  area.innerHTML=`<div class="cc">
+    <div class="cc-summary">
+      <div id="mascot-host" class="cc-mascot"></div>
+      <div class="cc-title">${early?'Round ended':'Session Complete!'}</div>
+      <div class="cc-score" role="status">${answered?S.score.ok+'/'+answered+' correct · '+pct+'%':'No questions answered'}</div>
+      ${_statsDeltaHtml()}
+      <div class="cc-stats">
+        <div class="ccs"><span class="ccs-v">${st.mastered}</span><span class="ccs-l">Mastered</span></div>
+        <div class="ccs"><span class="ccs-v">${st.unfamiliar}</span><span class="ccs-l">Practicing</span></div>
+        <div class="ccs"><span class="ccs-v">${st.new}</span><span class="ccs-l">New</span></div>
+      </div>
     </div>
-    <button class="btn-cc p" onclick="G_playAgain()">Play Again</button>
-    ${S.lessonGroup!==null?`<button class="btn-cc s" onclick="G_openLessonMap()">📖 Back to Lessons</button>`:''}
+    <div class="cc-actions">
+      <button class="btn-cc p" onclick="G_playAgain()">${lesson!==null?'Replay Lesson '+lesson:'Play Again'}</button>
+      ${lesson!==null?'<button class="btn-cc s" onclick="G_openLessonMap()">Lessons</button>':''}
+      <button class="btn-cc s cc-back" onclick="G_leaveAndReady()">Back to Game</button>
+    </div>
   </div>`;
-  mountCelebrationMascot(completeArea);
-  eid('btn-next').style.display='none';
-  eid('btn-skip').style.display='none';
-  const _bh2=eid('btn-hint');if(_bh2)_bh2.style.display='none';
+  mountCelebrationMascot(area);
+  if(typeof SFX.finish==='function')SFX.finish();else SFX.done();
 }
+
 // ── INTERSTITIAL CARDS ────────────────────────────────────────────────────
 // Shown every 5 questions. Mix of soft encouragement + language fun facts.
 // Content arrays: { en, zh, emoji }
@@ -1976,12 +1988,14 @@ function _updateFilterBtn(){
   if(S.lessonGroup!==null)label='📖 Lesson '+S.lessonGroup;
   lbl.textContent=label;
   btn.className='btn-filter';
+  if(S.lessonGroup===null){
   if(S.catsCleared)         btn.classList.add('active','pool-cleared');
   else if(hasPool||hasCat||browseLabel)  btn.classList.add('active');
   if(S.pool==='new')        btn.classList.add('pool-new');
   if(S.pool==='unfamiliar') btn.classList.add('pool-unfamiliar');
   if(S.pool==='mastered')   btn.classList.add('pool-mastered');
   if(S.pool==='favorite')   btn.classList.add('pool-favorite');
+  }
   qsa('.fs-pool-chip').forEach(b=>b.classList.toggle('sel',b.dataset.p===S.pool));
   // Word count badge
   const wc=eid('filter-word-count');
@@ -2301,11 +2315,11 @@ function buildCatSheet(){
   // Light up Done button green when selection has changed since sheet opened
   const doneBtn=eid('cats-done-btn');
   if(doneBtn&&S._catsSnapshot&&S.lang!=='english_ielts'){
-    const snap=S._catsSnapshot;
-    const setsEqual=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
-    const changed=S.catsCleared!==snap.cleared||!setsEqual(S.cats,snap.cats)||JSON.stringify(S.gameBrowse)!==snap.browse;
+    const changed=_poolChanged(S._catsSnapshot);
+    doneBtn.disabled=changed&&!_freePlayWords().length;
     doneBtn.classList.toggle('changed',changed);
-    doneBtn.textContent=changed?'✓ Done':'Done';
+    doneBtn.textContent=doneBtn.disabled?'No matching words':
+      !changed?'Done':S.lessonGroup!==null?'Switch to Free Practice':'✓ Done';
   }
   updatePoolBtn();
   if(S.lang==='english_ielts')buildWordBrowseControls('game');
@@ -2363,7 +2377,7 @@ const TipShelf=(()=>{
   function close(focus=true){
     if(!lang)return;
     stop();
-    lang='';position=-1;items=[];hits=[];_studyNav(S.activeTab);
+    lang='';position=-1;items=[];hits=[];_studyNav(S.activeTab);_backLabel();
     eid('scr-game').classList.remove('review-tips');
     by('panel').hidden=true;by('list').innerHTML='';by('detail').innerHTML='';
     eid('rev-list').scrollTop=wordTop;
@@ -2384,9 +2398,15 @@ const TipShelf=(()=>{
     by('detail').hidden=true;by('detail').innerHTML='';
     by('list').hidden=false;by('tools').hidden=false;
     by('back').textContent=sourceText();
+    by('back').classList.remove('to-list');_backLabel();
     by('count').textContent=hits.length+' / '+items.length;
     by('list').scrollTop=top;
-    by('list').querySelectorAll('.rtip-preview')[was]?.focus?.({preventScroll:true});
+    const prev=by('list').querySelectorAll('.rtip-preview')[was];
+    prev?.focus?.({preventScroll:true});
+    if(prev&&typeof prev.getBoundingClientRect==='function'){
+      const box=prev.getBoundingClientRect(),list=by('list').getBoundingClientRect();
+      if(box.bottom<=list.top||box.top>=list.bottom)prev.scrollIntoView?.({block:'nearest'});
+    }
   }
   function filter(){
     if(!active()||position!==-1)return;
@@ -2395,6 +2415,7 @@ const TipShelf=(()=>{
     hits=items.filter(item=>!query||item.match.some(m=>m.includes(query)));
     by('count').textContent=hits.length+' / '+items.length;
     by('back').textContent=sourceText();
+    by('back').classList.remove('to-list');_backLabel();
     by('list').hidden=false;by('detail').hidden=true;by('tools').hidden=false;
     by('list').innerHTML=hits.map(({card,term,translit,enBody,zhBody,index,note},i)=>{
       const label=lc.type==='japanese'&&term?_tipJapanese(term,card.reading):esc(term||note?.[1]||enBody);
@@ -2420,7 +2441,8 @@ const TipShelf=(()=>{
     position=n;
     by('tools').hidden=true;by('list').hidden=true;by('detail').hidden=false;
     by('count').textContent=(n+1)+' / '+hits.length;
-    by('back').textContent='List';
+    by('back').textContent='Tips list';
+    by('back').classList.add('to-list');_backLabel();
     by('detail').innerHTML=_tipMarkup({...hits[n].card,_kind:'tip'},true);
     by('detail').scrollTop=0;
     by('detail').querySelector('.rtip-nav')?.focus?.({preventScroll:true});
@@ -2440,6 +2462,6 @@ const TipShelf=(()=>{
       if(!ok&&lang===context)toast('Audio unavailable. Tap 🔊 to retry.');
     });
   }
-  return {open,close,back,filter,say,detail,nav,active,origin:()=>source,step:d=>detail(position+d),
+  return {open,close,back,filter,say,detail,nav,active,inDetail:()=>active()&&position!==-1,origin:()=>source,step:d=>detail(position+d),
     clear(){by('search').value='';filter();}};
 })();

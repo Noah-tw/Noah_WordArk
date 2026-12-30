@@ -7,7 +7,7 @@
  const remaining=Object.create(null);
  const current=()=>typeof S==='object'&&S.lang||language||'finnish';
  const live=()=>host&&host.isConnected&&actor&&host.contains(actor.svg);
- const foreground=()=>live()&&!host.closest('.screen.hidden')&&!document.hidden;
+ const foreground=()=>live()&&!host.closest('.screen.hidden')&&!document.hidden&&(typeof S!=='object'||S.activeTab==='play');
  function stop(){
    if(job)cancelAnimationFrame(job);
    job=0;stamp=null;
@@ -76,7 +76,7 @@
  function celebrate(){
    if(!live())return;
    launch(choose(id),true);
-   if(foreground()&&typeof SFX!=='undefined')SFX.chime();
+   // The result screen owns the initial cue. Later visible cycles retain their chime.
  }
  const setLanguage=lang=>Promise.resolve(bind(lang));
  function onQuestion(lang){
@@ -97,6 +97,6 @@
  window.addEventListener('pageshow',resume);
  reduce?.addEventListener?.('change',resume);
  window.Mascot={characterFor:lang=>ids[lang],setLanguage,onQuestion,celebrate,refreshHost:()=>setLanguage(current()),
-   idle:()=>launch(0),sad:()=>launch(0),cheer:()=>launch(2),dance:()=>launch(2),play:()=>launch(3),airWall:()=>launch(4),
+   resume,idle:()=>launch(0),sad:()=>launch(0),cheer:()=>launch(2),dance:()=>launch(2),play:()=>launch(3),airWall:()=>launch(4),
    getState:()=>({language,character:id,state:live()?cast.modes[action]:null})};
 })();
