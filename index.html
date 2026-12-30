@@ -15,7 +15,7 @@
      time you ship an actual update after that point. -->
 <script>
   const CACHE_DEV_MODE = false;     // release: allow browser/PWA caching
-  const RELEASE_VERSION = '63-v72-study'; // Study cards, phrase boundaries and answer playback.
+  const RELEASE_VERSION = '64-v72-journeys'; // Return paths, lesson scope, completion and reading aids.
   window.APP_VERSION = CACHE_DEV_MODE ? Date.now() : RELEASE_VERSION;
 </script>
 <meta charset="UTF-8">
@@ -200,7 +200,7 @@
 
   <!-- Header: notch-safe -->
   <div class="g-header">
-    <button class="btn-cfg" onclick="G_goHome()" title="Home">←</button>
+    <button class="btn-cfg" onclick="G_headerBack()" title="Home" aria-label="Home" data-nav-back>←</button>
     <div class="g-tabs" role="group" aria-label="Study sections">
       <button class="g-tab on" aria-pressed="true" data-t="play"   onclick="G_tab('play')">Game</button>
       <button class="g-tab" aria-pressed="false" data-t="review" onclick="G_tab('review')">Review</button>
@@ -275,7 +275,7 @@
        #game-strip's display and needs no changes anywhere else in the engine
        files. -->
   <div id="g-mini">
-    <button class="gm-btn" onclick="G_goHome()" title="Home">←</button>
+    <button class="gm-btn" onclick="G_headerBack()" title="Home" aria-label="Home" data-nav-back>←</button>
     <button class="gm-btn gm-lang" onclick="G_openOv('ov-lang')" title="Language"><span id="gm-lang-flag">🇫🇮</span></button>
     <button class="gm-btn" onclick="G_openOv('ov-cats')" title="Words to practice"><span id="gm-pool-icon">📂</span></button>
     <span class="gm-spacer"></span>
@@ -374,7 +374,7 @@
     </div>
     <!-- Pinned bottom -->
     <div class="cat-sheet-bottom">
-      <button class="btn-close" id="cats-done-btn" onclick="G_applyWordBrowse('game')">Done</button>
+      <button class="btn-close" id="cats-done-btn" onclick="G_confirmWords()">Done</button>
     </div>
   </div>
 </div>
@@ -383,9 +383,12 @@
 <div class="ov" id="ov-modes" onclick="if(event.target===this){SFX.click();G_closeOv('ov-modes')}">
   <div class="sheet">
     <div class="sh-handle"></div>
-    <div class="sh-title">🎮 Question Types</div>
+    <div class="browse-sheet-heading">
+      <span class="fs-section-label" id="mode-title">🎮 Question Types</span>
+      <button class="browse-dismiss" aria-label="Cancel question types" onclick="SFX.click();G_closeOv('ov-modes')">×</button>
+    </div>
     <div id="mode-btns"></div>
-    <button class="btn-close" onclick="SFX.click();G_closeOv('ov-modes')" style="margin-top:8px;">Done</button>
+    <button class="btn-close" id="mode-done-btn" onclick="G_confirmModes()" style="margin-top:8px;">Done</button>
   </div>
 </div>
 

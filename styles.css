@@ -2999,3 +2999,88 @@ html.is-standalone #bot-bar{position:static;}
  .rtip-item .rtip-say,.rtip-more{right:5px;top:5px}
  .match-form .word-audio-example{padding-inline:4px;flex-wrap:wrap;row-gap:0}
 }
+
+/* The main Back control follows Tips navigation, including a filtered list. */
+#rtip-back{min-height:44px;padding-inline:12px;white-space:nowrap}
+#rtip-back.to-list{background:var(--blue-lt);color:#076a9a;border-color:#8ad9fa;box-shadow:0 2px #8ad9fa}
+#rtip-back.to-list:active{box-shadow:none}
+#rtip-back.to-list:before{margin-right:6px}
+#rtip-panel .rtip-head{gap:6px}
+#rtip-title{line-height:1.2;min-width:0}
+@media(max-width:360px){
+ #rtip-back{padding-inline:8px}
+ #rtip-title{font-size:var(--ui-control)}
+}
+button.lg-row{border:0;background:none;cursor:pointer;min-height:50px;text-align:left;width:100%;border-radius:16px}
+.lg-dot.lg-available{border-color:#9dddfa;color:#087eb3;background:#f3fbff}
+.lg-row:active,.lg-row:focus-visible{background:var(--blue-lt)}
+.lg-row:active .lg-dot{transform:scale(.94)}
+.lm-back-btn{min-height:44px;min-width:74px;text-align:left}
+.lm-topbar{position:sticky;top:0;z-index:2;background:var(--bg)}
+/* Summary can scroll independently. Its actions remain in normal flow. */
+#q-area:has(>.cc){padding-block:12px max(var(--sab),16px)}
+#q-area>.cc{container:results / size;display:flex;flex:1 0 0;min-height:0;min-width:0;
+ margin:0 auto;padding:0;gap:0;max-width:580px;justify-content:flex-start;overflow:hidden}
+.cc-summary{display:flex;flex:1 1 0;flex-direction:column;align-items:center;min-height:0;min-width:0;width:100%;
+ padding:12px 12px 10px;gap:10px;overflow-y:auto;overscroll-behavior:contain}
+.cc-summary #mascot-host.cc-mascot{flex:1 1 220px;max-height:260px;min-height:90px;width:min(100%,288px);height:auto;margin:auto}
+.cc-summary #mascot-host.cc-mascot svg{min-height:0}
+.cc-summary>*{flex:none}
+.cc-title{line-height:1.16;text-wrap:balance}
+.cc-score{line-height:1.28}
+.cc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 0}
+.ccs{min-width:0;padding:12px 2px}
+.ccs-l{font-size:var(--ui-caption);text-transform:none;color:var(--ink2);letter-spacing:0}
+.ccs-v{line-height:1.14;font-size:1.5rem}
+.cc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:none;gap:15px 9px;width:100%;padding:9px 12px 14px}
+.cc-actions .p,.cc-actions .p+.cc-back{grid-column:1/-1}
+.cc-actions .btn-cc{padding:10px 4px;min-width:0}
+.cc-actions .btn-cc.s{font-size:var(--ui-tab);color:var(--ink2);line-height:1.2}
+@container results (max-width:320px){
+ .cc-summary{padding-inline:7px}
+ .cc-stats{gap:4px}
+ .ccs-l{font-size:.88rem}
+ .cc-actions{padding-inline:8px}
+ .cc-title{font-size:1.52rem}
+}
+@container results (max-height:510px){
+ .cc-summary{gap:5px;padding-block:6px}
+ .cc-summary #mascot-host.cc-mascot{min-height:65px}
+ .cc-actions{padding-block:6px 10px;gap:11px 8px}
+ .cc-actions .btn-cc{min-height:46px}
+ .ccs{padding-block:7px}
+ .cc-title{font-size:1.45rem}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #q-area:has(>.cc){padding-block:6px max(var(--sab),8px)}
+ #q-area>.cc{flex-direction:row;max-width:840px}
+ .cc-summary{height:100%}
+ .cc-actions{width:35%;grid-template-columns:minmax(0,1fr);max-height:100%;overflow-y:auto}
+ .cc-actions .btn-cc{min-height:44px}
+ .cc-summary #mascot-host.cc-mascot{min-height:48px}
+}
+@container results (max-height:210px){
+ .cc-summary #mascot-host.cc-mascot{display:none}
+ .ccs{padding-block:4px}
+ .cc-actions{gap:8px;padding:5px}
+ .cc-actions .btn-cc{padding-block:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .cc-summary{padding-inline:6px;gap:5px}
+ .cc-stats{grid-template-columns:1fr 1.14fr .82fr;gap:4px}
+ .ccs-l{font-size:.86rem}
+ .ccs{padding:7px 0}
+ .cc-actions{padding-inline:6px}
+ .cc-actions .btn-cc{font-size:var(--ui-control)}
+}
+.lm-topbar{padding-top:3px}
+
+/* Keep the two reading aids independent, including open cards. */
+#scr-game.he-no-latin :is(.intro-romaji,.wc-pron,.r-hint,.sp-roman,.rtip-pron,.ic-translit){display:none!important}
+.sp-roman[lang="he-Latn"]{overflow-wrap:anywhere;white-space:normal;unicode-bidi:isolate}
+/* Short final lines can orphan punctuation even inside a highlighted phrase. */
+.jp-unit, :is(.intro-sent,.wc-sent-text,.r-sent,.sp-sen,.blank-box,.listen-sent,.st-foreign)[lang|=ja]:has(>b>.jp-unit){text-wrap:balance}
+.ready-card-wrap[role="button"]{cursor:pointer;touch-action:manipulation}
+.ready-card-wrap[role="button"]:focus-visible{outline:3px solid var(--ink2);outline-offset:1px}
+#cats-done-btn:disabled{box-shadow:none;border-color:var(--border);color:var(--ink2);background:var(--bg);cursor:default}
+#ov-cats .browse-dismiss,#ov-modes .browse-dismiss{height:44px;width:44px}
