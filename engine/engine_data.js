@@ -1509,6 +1509,9 @@ const TTS = (() => {
   function recoverFromGesture(event){
     if(event&&event.isTrusted===false)return false;
     if(!needsGestureRecovery||isPlaying||unlockPromise)return false;
+    // The final tap is already playing the award. Defer the silent speech
+    // probe to a subsequent gesture to keep that media slot free.
+    if(typeof S==='object'&&S._atResults&&S.activeTab==='play')return false;
     if(navigator.userActivation&&navigator.userActivation.isActive===false)return false;
     try{void unlock(_activeTtsLang());return true;}catch(e){return false;}
   }
@@ -1568,30 +1571,138 @@ const SFX = (() => {
     }
     return ctx;
   }
-  function finish(){
-    const c=_c(),key=S._roundKey,lang=S.lang;
-    if(!c)return;
-    const play=()=>{
-      if(c!==ctx||c.state!=='running'||document.hidden||S._roundKey!==key||S.lang!==lang||
-          !S._atResults||S.activeTab!=='play'||!eid('mascot-host'))return;
-      // A single completion cue, after the tap. The mascot does not start a second one.
-      SFX.done(.08);
-    };
-    if(resuming)resuming.then(play);
-    else play();
+  // These are the original game tones [frequency, length, level, offset].
+  // Share them between Web Audio and the one-shot local media version.
+  const win=[[523,.08,.3,0],[659,.08,.3,.09],[784,.08,.3,.18],[1047,.22,.35,.27]];
+  const sparkle=[[1318,.12,.18,0],[1568,.14,.16,.08],[2093,.2,.14,.16]];
+  const winAt=.08, mascotAt=.64; // last win note ends at .57s
+  const preferMedia=()=>/iP(?:hone|ad|od)/.test(navigator.userAgent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const clips=[];
+  let output=null,result=null;
+  function tones(notes,delay,owner){
+    for(const [hz,dur,vol,offset] of notes)_t(hz,'sine',dur,vol,delay+offset,owner);
   }
-  function _t(f,type,dur,vol,d=0){
+  // On iOS play both cues from ONE local media clip, within the End/Next
+  // gesture after TTS.stop(). No network, new speech player or audio-session changes.
+  function resultClip(loop){
+    const key=loop?1:0;
+    if(clips[key])return clips[key];
+    const rate=24000,n=Math.round(rate*(loop ? .39 : 1.03));
+    const data=new Uint8Array(44+2*n),v=new DataView(data.buffer);
+    const put=(i,t)=>{for(let k=0;k<t.length;k++)data[i+k]=t.charCodeAt(k)};
+    put(0,'RIFF');put(8,'WAVEfmt ');put(36,'data');
+    for(const [i,x] of [[4,36+2*n],[16,16],[24,rate],[28,rate*2],[40,2*n]])v.setUint32(i,x,true);
+    for(const [i,x] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(i,x,true);
+    function add(notes,delay){
+      for(const [hz,dur,level,offset] of notes){
+        const start=Math.round((delay+offset)*rate),len=Math.round(dur*rate);
+        const fade=Math.pow(.001/level,1/len),step=Math.PI*2*hz/rate;
+        let gain=32767*level;
+        for(let i=0;i<len;i++,gain*=fade){
+          const p=44+2*(start+i);
+          v.setInt16(p,v.getInt16(p,true)+Math.round(gain*Math.sin(i*step)),true);
+        }
+      }
+    }
+    if(!loop)add(win,winAt);
+    add(sparkle,loop?0:mascotAt);
+    let raw='';
+    for(let i=0;i<data.length;i+=4096)raw+=String.fromCharCode(...data.subarray(i,i+4096));
+    return clips[key]='data:audio/wav;base64,'+btoa(raw);
+  }
+  function stopResult(){
+    const ticket=result;if(!ticket)return;
+    result=null;clearTimeout(ticket.timer);
+    if(ticket.media){
+      ticket.media.onplaying=ticket.media.onerror=ticket.media.onended=null;
+      try{ticket.media.pause()}catch{}
+    }
+    for(const o of ticket.nodes){try{o.stop()}catch{}}
+    ticket.nodes.clear();
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopResult()});
+  window.addEventListener('pagehide',stopResult);
+
+  function playResult(loop){
+    stopResult();
+    const host=eid('mascot-host'),round=S._roundKey,lang=S.lang;
+    const ticket=result={nodes:new Set(),media:null,timer:null};
+    const live=()=>result===ticket&&host&&eid('mascot-host')===host&&!document.hidden&&
+      S._atResults&&S.activeTab==='play'&&S._roundKey===round&&S.lang===lang;
+    if(!live()){stopResult();return;}
+    let attemptedMedia=false;
+    function web(){
+      if(!live())return;
+      const c=_c();
+      function start(){
+        if(!live()||ticket.media||ticket.scheduled)return;
+        clearTimeout(ticket.timer);
+        if(!c||c!==ctx||c.state!=='running'){
+          if(!attemptedMedia)media();
+          return;
+        }
+        ticket.scheduled=true;
+        if(!loop)SFX.done(winAt,ticket);
+        SFX.chime(loop?0:mascotAt,ticket);
+      }
+      if(c&&resuming){
+        if(!attemptedMedia)ticket.timer=setTimeout(()=>{if(live())media()},260);
+        resuming.then(start);
+      }else start();
+    }
+    function media(){
+      if(!live()||attemptedMedia)return;
+      attemptedMedia=true;
+      let begun=false,failed=false;
+      const fallback=()=>{
+        if(!live()||failed||begun)return;
+        failed=true;clearTimeout(ticket.timer);
+        if(ticket.media){
+          ticket.media.onplaying=ticket.media.onerror=ticket.media.onended=null;
+          try{ticket.media.pause()}catch{}
+          ticket.media=null;
+        }
+        web();
+      };
+      try{
+        if(!output){
+          output=new Audio();
+          output.setAttribute?.('playsinline','');
+          output.preload='auto';
+        }
+        const el=ticket.media=output;
+        el.onplaying=()=>{if(live()&&!failed){begun=true;clearTimeout(ticket.timer)}};
+        el.onerror=fallback;
+        el.onended=()=>{if(result===ticket)stopResult()};
+        const src=resultClip(loop);
+        if(el.src!==src||el.error){el.src=src;el.load()}
+        else el.currentTime=0;
+        ticket.timer=setTimeout(()=>{
+          if(!live()||begun||failed)return;
+          if(!el.paused&&el.currentTime>0)begun=true;
+          else fallback();
+        },550);
+        el.play()?.catch(fallback);
+      }catch{fallback()}
+    }
+    if(preferMedia())media();else web();
+  }
+  function finish(){playResult(false)}
+  function mascotLoop(){playResult(true)}
+  function _t(f,type,dur,vol,d=0,owner=null){
     const c=_c(); if(!c)return;
     const o=c.createOscillator(),g=c.createGain();
     o.connect(g);g.connect(c.destination);
     o.type=type;o.frequency.value=f;
     const t=c.currentTime+d;
     g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    owner?.nodes.add(o);
     o.start(t);o.stop(t+dur);
     // BUG-FIX (iOS Safari AudioNode leak): nodes stopped but still connected accumulate
     // in the Audio Engine on old Safari, causing glitching and eventual audio crash.
     // disconnect() after stop() allows GC to reclaim them immediately.
-    o.onended = () => { try{o.disconnect();g.disconnect();}catch{} };
+    o.onended = () => { owner?.nodes.delete(o);try{o.disconnect();g.disconnect();}catch{} };
   }
   function _n(dur,vol){
     const c=_c();if(!c)return;
@@ -1608,18 +1719,18 @@ const SFX = (() => {
   }
 
   // A second HTMLAudioElement for a delayed click competed with speech.
-  // Keep all feedback on one Web Audio context and reserve media for speech.
+  // Keep ordinary button feedback on Web Audio. Only the results can use a media clip.
   return {
     pop()  { _t(523,'sine',.1,.3);_t(784,'sine',.1,.25,.06);_t(1047,'sine',.1,.2,.12); },
     // Wrong-answer UI and audio are sufficient; the optional mascot stays neutral.
     wrong(){ _n(.06,.18);_t(160,'sawtooth',.15,.2,.02); },
-    click(){ _t(1100,'sine',.06,.2); },
-    finish,
-    done(delay=0) { _t(523,'sine',.08,.3,delay);_t(659,'sine',.08,.3,delay+.09);_t(784,'sine',.08,.3,delay+.18);_t(1047,'sine',.22,.35,delay+.27); },
+    click(){ stopResult();_t(1100,'sine',.06,.2); },
+    finish,mascotLoop,
+    done(delay=0,owner=null){ tones(win,delay,owner); },
     hint() { _t(880,'sine',.15,.18);_t(660,'sine',.15,.14,.1); },
     // Soft ascending sparkle — plays when an interstitial (tip/cheer) card appears.
     // Deliberately quieter/gentler than pop() so it reads as "reveal", not "correct".
-    chime(){ _t(1318,'sine',.12,.18);_t(1568,'sine',.14,.16,.08);_t(2093,'sine',.2,.14,.16); },
+    chime(delay=0,owner=null){ tones(sparkle,delay,owner); },
     // BUG-FIX #122: called by foreground-resume listeners below
     resumeCtx(){if(ctx)_c();}
   };

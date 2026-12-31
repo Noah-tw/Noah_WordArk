@@ -30,7 +30,7 @@
    if(carry>=cast.seconds*1000){
      carry%=cast.seconds*1000;
      if(!repeat){action=0;announce()}
-     else if(typeof SFX!=='undefined')SFX.chime();
+     else if(typeof SFX!=='undefined')SFX.mascotLoop();
    }
    actor.seek(action,carry/1000);
    job=requestAnimationFrame(tick);
@@ -76,7 +76,8 @@
  function celebrate(){
    if(!live())return;
    launch(choose(id),true);
-   // The result screen owns the initial cue. Later visible cycles retain their chime.
+   // SFX.finish() already queued BOTH sounds in the original tap.
+   // Only later visible animation cycles need another mascot chime.
  }
  const setLanguage=lang=>Promise.resolve(bind(lang));
  function onQuestion(lang){
